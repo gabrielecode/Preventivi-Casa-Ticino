@@ -28,9 +28,8 @@ export function FaqSection({ onJumpToForm }: FaqSectionProps) {
               <span className="font-extrabold">prima di ristrutturare in Ticino</span>
             </h2>
             <p className="mt-3 text-[15px] leading-[1.6] text-[#6a6961]">
-              Tempi di posa, incentivi cantonali, garanzia svizzera o smaltimento dei vecchi
-              infissi: trovi qui le risposte chiare. Se hai un edificio in nucleo storico o esigenze
-              particolari, indicalo nelle note del modulo.
+              Qui trovi risposte chiare su tempi, incentivi cantonali e garanzie svizzere. Se la tua
+              casa si trova in un nucleo storico, indicalo nelle note del modulo.
             </p>
             <motion.button
               type="button"

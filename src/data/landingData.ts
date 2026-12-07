@@ -14,6 +14,8 @@ export interface ServiceItem {
   shortLabel: string;
   summary: string;
   image: string;
+  imageWidth: number;
+  imageHeight: number;
   imageAlt: string;
   details: string[];
   idealFor: string;
@@ -54,94 +56,106 @@ export const SERVICES: ServiceItem[] = [
     title: 'Finestre, serramenti e persiane ad alto isolamento',
     shortLabel: 'Serramenti e finestre',
     summary:
-      'Finestre, portefinestre e persiane su misura in PVC, alluminio a taglio termico o legno-alluminio per tagliare i costi di riscaldamento, eliminare gli spifferi e migliorare il comfort acustico in casa.',
+      'Scegli finestre e persiane su misura in PVC, alluminio o legno-alluminio. Riduci subito i costi di riscaldamento, fermi gli spifferi e isoli la casa dai rumori.',
     image: '/assets/aistudio/service_persiane_19b577a6.webp',
+    imageWidth: 1024,
+    imageHeight: 1024,
     imageAlt:
       'Finestre e persiane su misura ad alto isolamento su casa in pietra a Lugano, Canton Ticino',
     details: [
-      'Tripli vetri basso emissivi conformi agli standard svizzeri per risparmio energetico e accesso a incentivi cantonali ove applicabile',
-      'Abbattimento acustico certificato contro il traffico urbano e ferramenta antieffrazione RC2',
-      'Posa pulita senza opere murarie invasive e smaltimento certificato dei vecchi infissi e persiane',
+      'Tripli vetri basso emissivi conformi alla norma SIA 331 e idonei agli incentivi del Programma Edifici Ticino',
+      'Vetro fonoisolante contro il traffico urbano e ferramenta antieffrazione RC2',
+      'Montaggio pulito senza opere murarie invasive e ritiro dei vecchi infissi',
     ],
     idealFor:
-      'Case unifamiliari, appartamenti in ristrutturazione e stabili a Lugano, Bellinzona, Locarno e Mendrisiotto.',
+      'Case, appartamenti e stabili a Lugano, Bellinzona, Locarno, Mendrisio e Chiasso.',
   },
   {
     id: 'Lamelle a pacco',
     title: 'Lamelle a pacco e frangisole orientabili',
     shortLabel: 'Lamelle a pacco',
     summary:
-      'Tende a lamelle impacchettabili in alluminio su misura per finestre e grandi vetrate: moduli la luce naturale con precisione, blocchi il surriscaldamento estivo e aumenti privacy e isolamento.',
-    image: 'data:,',
+      'Installa tende a lamelle in alluminio su misura. Regoli la luce naturale tutto il giorno, blocchi il caldo estivo e proteggi la tua privacy.',
+    image: '/assets/aistudio/service_55f0a1fa.webp',
+    imageWidth: 1376,
+    imageHeight: 768,
     imageAlt:
-      'Installazione lamelle a pacco motorizzate e frangisole in alluminio a Lugano e Bellinzona, Canton Ticino',
+      'Schermature solari e frangisole orientabili su facciata moderna in Canton Ticino',
     details: [
-      'Lamelle profilate o oscuranti con guarnizione silenziatrice antirumore contro vento e intemperie',
-      'Guide laterali a vista o da incasso con sollevamento rinforzato e sistema antisollevamento',
-      'Motorizzazione silenziosa con interruttore, domotica o sensori sole-vento per massimo risparmio energetico',
+      'Lamelle oscuranti con guarnizione antirumore contro vento e pioggia',
+      'Guide laterali rinforzate con blocco antisollevamento di sicurezza',
+      'Motore silenzioso con telecomando, domotica o sensori sole-vento',
     ],
     idealFor:
-      'Abitazioni moderne, appartamenti, facciate esposte al sole e ristrutturazioni in tutto il Canton Ticino.',
+      'Abitazioni moderne, grandi vetrate, uffici e ristrutturazioni in Ticino.',
   },
   {
     id: 'Porte blindate e tagliafuoco',
     title: 'Porte blindate e tagliafuoco certificate',
     shortLabel: 'Porte blindate e tagliafuoco',
     summary:
-      'Porte d’ingresso antieffrazione ad alta tenuta termica e chiusure tagliafuoco certificate per proteggere la tua famiglia, migliorare l’isolamento del vano scale e mettere a norma garage e locali tecnici.',
+      'Proteggi la tua famiglia con porte blindate ad alta tenuta termica. Metti a norma garage, cantine e locali tecnici con porte tagliafuoco certificate.',
     image: '/assets/aistudio/porte_blindate_3f37ea34.webp',
+    imageWidth: 1200,
+    imageHeight: 896,
     imageAlt: 'Installazione porte blindate di sicurezza e tagliafuoco EI30 EI60 in Canton Ticino',
     details: [
-      'Classi di sicurezza RC3/RC4 con cilindro europeo protetto per ingressi indipendenti e appartamenti',
-      'Porte tagliafuoco certificate EI30 ed EI60 secondo le normative antincendio svizzere',
-      'Pannelli esterni personalizzabili in legno, alluminio o vetro per integrarsi con la facciata',
+      'Classi di sicurezza RC3 ed RC4 con cilindro europeo protetto',
+      'Porte tagliafuoco EI30 ed EI60 omologate secondo le norme antincendio svizzere VKF/AICAA',
+      'Rivestimenti esterni in legno, alluminio o vetro in linea con la facciata',
     ],
-    idealFor: 'Ingressi principali, accessi da autorimessa, cantine, locali caldaia e vani scala.',
+    idealFor: 'Ingressi principali, autorimesse, cantine, locali caldaia e vani scala.',
   },
   {
     id: 'Parapetti e ringhiere in vetro',
     title: 'Parapetti e ringhiere in vetro di sicurezza',
     shortLabel: 'Parapetti e ringhiere',
     summary:
-      'Parapetti in vetro stratificato e temperato conformi alle norme SIA svizzere per balconi, terrazze panoramiche e scale interne, con massima luminosità e zero manutenzione.',
+      'Rinnova balconi, terrazze e scale con parapetti in vetro stratificato temperato. Ottieni massima luce, sicurezza certificata SIA 358 e zero manutenzione.',
     image: '/assets/aistudio/parapetti_33806d2c.webp',
+    imageWidth: 1200,
+    imageHeight: 896,
     imageAlt: 'Posa parapetti e ringhiere in vetro stratificato per balconi a Locarno e Lugano, Ticino',
     details: [
-      'Vetro stratificato temperato ad alta portata, resistente a urti e sbalzi termici alpini',
-      'Profili minimali in alluminio anodizzato a incasso o fissaggio puntuale con borchie inox',
-      'Dimensionamento e collaudo conformi alle severe norme di sicurezza SIA in Svizzera',
+      'Vetro temperato stratificato ad alta resistenza contro urti, vento e gelo',
+      'Profili minimali in alluminio anodizzato oppure borchie in acciaio inox',
+      'Progettazione e collaudo conformi alle norme svizzere SIA 358',
     ],
-    idealFor: 'Balconi panoramici, terrazze vista lago, attici, scale moderne e soppalchi.',
+    idealFor: 'Balconi panoramici, terrazze vista lago, attici e scale interne.',
   },
   {
     id: 'Tende da sole e tende zip',
     title: 'Tende da sole e tende zip antivento',
     shortLabel: 'Tende da sole e zip',
     summary:
-      'Schermature solari su misura a bracci estensibili, a cassonetto integrale o verticali zip antivento per rinfrescare naturalmente gli ambienti e ridurre l’uso del climatizzatore d’estate.',
+      'Ombreggia balconi e vetrate con tende a bracci, a cassonetto o verticali zip antivento. Tieni fresca la casa in estate e riduci l’uso del climatizzatore.',
     image: '/assets/aistudio/service_tende_645cad81.webp',
+    imageWidth: 1024,
+    imageHeight: 1024,
     imageAlt:
       'Installazione tenda da sole a cassonetto motorizzata su terrazza a Bellinzona, Canton Ticino',
     details: [
-      'Tessuti tecnici anti-UV e idrorepellenti con cassonetto protettivo per resistere tutto l’anno',
-      'Guide laterali con sistema zip antivento ideali per grandi vetrate e zone esposte sul lago',
-      'Motorizzazione Somfy silenziosa con telecomando, app o sensore automatico sole-vento',
+      'Tessuti tecnici anti-UV e idrorepellenti con cassonetto chiuso tutto l’anno',
+      'Guide laterali zip antivento ideali sulle zone ventilate dei laghi ticinesi',
+      'Motore Somfy silenzioso con sensore automatico sole e vento',
     ],
-    idealFor: 'Balconi esposti a sud, grandi vetrate e terrazze tra Mendrisio, Chiasso e Locarno.',
+    idealFor: 'Balconi esposti a sud, vetrate e terrazze tra Mendrisio, Chiasso e Locarno.',
   },
   {
     id: 'Pergole e lamelle',
     title: 'Pergole bioclimatiche e coperture a lamelle',
     shortLabel: 'Pergole e lamelle',
     summary:
-      'Pergole in alluminio con lamelle orientabili motorizzate per vivere il giardino o il terrazzo 10 mesi l’anno, con protezione da sole, pioggia e vento e valore aggiunto per l’immobile.',
+      'Vivi il giardino o il terrazzo dieci mesi l’anno. Le pergole in alluminio con lamelle orientabili proteggono da sole, pioggia e vento e aumentano il valore della casa.',
     image: '/assets/aistudio/service_pergole_9083462e.webp',
+    imageWidth: 1024,
+    imageHeight: 1024,
     imageAlt:
       'Montaggio pergola bioclimatica in alluminio con lamelle orientabili a Mendrisio, Canton Ticino',
     details: [
-      'Lamelle orientabili fino a 135° per modulare ombra, ventilazione naturale e tenuta alla pioggia',
-      'Drenaggio dell’acqua piovana invisibile integrato direttamente nei pilastri portanti',
-      'Predisposizione per vetrate panoramiche scorrevoli, tende zip e illuminazione LED integrata',
+      'Lamelle orientabili motorizzate per regolare ombra e ricambio d’aria naturale',
+      'Scarico nascosto dell’acqua piovana integrato nei pilastri',
+      'Possibilità di aggiungere vetrate scorrevoli, tende zip e luci LED',
     ],
     idealFor: 'Giardini privati, patii e terrazzi abitabili in tutto il Canton Ticino.',
   },
@@ -150,15 +164,17 @@ export const SERVICES: ServiceItem[] = [
     title: 'Zanzariere su misura antipolline e ad alta trasparenza',
     shortLabel: 'Zanzariere',
     summary:
-      'Zanzariere plissettate, a rullo o a telaio fisso realizzate al millimetro per dormire con le finestre aperte in estate, bloccando zanzare, cimici e pollini senza togliere luce.',
+      'Dormi con le finestre aperte tutta l’estate. Realizziamo zanzariere plissettate, a rullo o fisse al millimetro contro zanzare, cimici e pollini.',
     image: '/assets/aistudio/zanzariera_23f08b58.webp',
+    imageWidth: 1200,
+    imageHeight: 896,
     imageAlt: 'Installazione zanzariere plissettate su misura per portefinestre in Canton Ticino',
     details: [
-      'Modelli plissettati con guida a pavimento ribassata da 4 mm anti-inciampo per portefinestre',
-      'Reti ad alta visibilità o certificate antipolline per proteggere chi soffre di allergie',
-      'Telai in alluminio verniciato esattamente nella tinta RAL dei tuoi serramenti esistenti',
+      'Guida a pavimento ribassata da 4 mm anti-inciampo sulle portefinestre',
+      'Reti trasparenti ad alta visibilità o certificate antipolline',
+      'Telai in alluminio verniciati nello stesso colore RAL delle tue finestre',
     ],
-    idealFor: 'Camere da letto, soggiorni e abitazioni vicino a laghi, boschi e zone verdi.',
+    idealFor: 'Camere da letto, soggiorni e case vicino a laghi, boschi e giardini.',
   },
 ];
 
@@ -166,41 +182,41 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: '01',
     title: 'Richiesta rapida in 60 secondi',
-    subtitle: 'Selezioni l’intervento e il tuo Comune in Ticino',
+    subtitle: 'Scegli il servizio e indichi il tuo Comune in Ticino',
     description:
-      'Indichi il tipo di lavoro e il tuo NPA in Canton Ticino. Il portale abbina subito la tua richiesta a un installatore locale qualificato e specializzato nella tua zona, senza costi né vincoli.',
+      'Selezioni il lavoro desiderato e scrivi il tuo NPA ticinese. Abbiniamo subito la richiesta a un installatore qualificato attivo nella tua zona. Il servizio è gratuito e non crea alcun vincolo.',
     deliverables: [
-      'Selezione mirata di un’azienda o artigiano attivo nella tua regione ticinese',
-      'Nessun call center invadente: vieni contattato solo per il tuo progetto',
-      'Servizio 100% gratuito e senza alcun impegno contrattuale',
+      'Contatto diretto con un’azienda o artigiano della tua regione ticinese',
+      'Zero call center: ti chiama solo il tecnico incaricato del tuo lavoro',
+      'Servizio gratuito al 100% senza obbligo di acquisto',
     ],
-    homeownerNote: 'Non ti servono misure precise o planimetrie: bastano poche note indicative.',
+    homeownerNote: 'Non servono misure esatte: bastano poche note indicative.',
   },
   {
     number: '02',
     title: 'Sopralluogo gratuito e preventivo entro 24h',
-    subtitle: 'Valutazione tecnica diretta con lo specialista della tua zona',
+    subtitle: 'Valutazione tecnica diretta a domicilio',
     description:
-      'Entro 24 ore lavorative vieni ricontattato per fissare un sopralluogo gratuito a domicilio. Il tecnico rileva le misure reali, verifica isolamenti e fissaggi, e ti consegna un preventivo scritto chiaro in CHF.',
+      'Un tecnico ti contatta entro 24 ore lavorative. Fissate insieme un sopralluogo gratuito a casa tua. L’artigiano prende le misure esatte e ti invia un preventivo chiaro in CHF.',
     deliverables: [
-      'Rilievo misure professionale e verifica di ponti termici, cassonetti e ancoraggi',
-      'Consulenza su materiali, vetri isolanti e possibili incentivi energetici cantonali',
-      'Preventivo trasparente voce per voce, senza costi nascosti né sorprese',
+      'Rilievo misure esatto e controllo di cassonetti, soglie e ponti termici',
+      'Consulenza pratica su materiali, vetri e incentivi cantonali disponibili',
+      'Offerta scritta trasparente con tutte le voci incluse in CHF',
     ],
-    homeownerNote: 'Valuti comodamente prezzi, tempi e campioni di finitura prima di decidere.',
+    homeownerNote: 'Confronti prezzi, tempi e campioni con calma prima di decidere.',
   },
   {
     number: '03',
     title: 'Posa a regola d’arte e garanzia svizzera',
-    subtitle: 'Installazione pulita, collaudo e smaltimento vecchi infissi',
+    subtitle: 'Montaggio pulito e smaltimento vecchi infissi',
     description:
-      'Se l’offerta ti convince, confermi l’incarico in piena libertà. L’installatore locale scelto si occupa della produzione su misura, del montaggio rapido e pulito, del ritiro dei vecchi serramenti e della garanzia svizzera.',
+      'Se accetti il preventivo, confermi il lavoro direttamente con l’installatore. Il team produce i componenti su misura, esegue il montaggio rapido e ritira i vecchi telai.',
     deliverables: [
-      'Montaggio eseguito da posatori qualificati senza opere murarie invasive',
-      'Smaltimento certificato dei vecchi telai, persiane o schermature su richiesta',
-      'Garanzia svizzera su prodotti, guarnizioni, motorizzazioni e posa in opera',
+      'Posa certificata senza lavori murari invasivi né polvere inutile',
+      'Smaltimento ecologico dei vecchi serramenti su richiesta',
+      'Garanzia svizzera secondo il Codice delle Obbligazioni e norme SIA',
     ],
-    homeownerNote: 'Paghi solo se e quando approvi il preventivo scritto dell’installatore.',
+    homeownerNote: 'Paghi solo se approvi il preventivo scritto dell’artigiano.',
   },
 ];
 
@@ -209,42 +225,42 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'costo-sopralluogo',
     question: 'La richiesta di preventivo e il sopralluogo in Ticino sono davvero gratuiti?',
     answer:
-      'Sì, inviare la richiesta tramite Preventivi Casa Ticino è 100% gratuito e senza impegno. L’installatore locale ti contatta entro 24 ore lavorative per valutare il lavoro, effettuare il sopralluogo tecnico e rilasciarti un preventivo scritto in CHF prima che tu prenda qualsiasi decisione.',
+      'Sì. Inviare la richiesta su Preventivi Casa Ticino è gratuito al 100% e senza impegno. L’installatore locale ti chiama entro 24 ore lavorative, effettua il sopralluogo e prepara un preventivo scritto in CHF.',
   },
   {
     id: 'incentivi-cantonali',
     question: 'Ci sono incentivi cantonali o detrazioni fiscali per cambiare le finestre in Ticino?',
     answer:
-      'In Canton Ticino, gli interventi di risanamento energetico dell’involucro edilizio (come la sostituzione di vecchi serramenti con finestre a triplo vetro ad alte prestazioni termiche) possono beneficiare di contributi cantonali tramite il Programma Edifici, ove applicabile secondo i requisiti vigenti e il valore Uw raggiunto, oltre alla deducibilità fiscale delle spese di manutenzione e risparmio energetico. Durante il sopralluogo gli installatori partner ti forniscono le schede tecniche necessarie.',
+      'Sì. Il Programma Edifici del Canton Ticino eroga contributi per il risanamento energetico con finestre ad alte prestazioni (valore Uw conforme). Inoltre puoi dedurre i costi di manutenzione dalle imposte cantonali. L’installatore ti consegna le schede tecniche durante il sopralluogo.',
   },
   {
     id: 'tempi-posa-smaltimento',
     question: 'Quanto tempo serve per la posa e chi gestisce lo smaltimento dei vecchi infissi?',
     answer:
-      'Dopo la conferma dell’ordine, i tempi medi di produzione su misura variano generalmente tra 4 e 7 settimane, mentre la posa in un appartamento o casa unifamiliare richiede di solito 1 o 2 giorni lavorativi. Nella maggior parte dei casi gli installatori includono nel preventivo il ritiro e lo smaltimento ecologico dei vecchi serramenti e persiane.',
+      'La produzione su misura richiede in media 4–7 settimane dall’ordine. Il montaggio in appartamento o casa richiede di solito 1 o 2 giorni. Quasi tutti gli installatori includono nel preventivo il ritiro e lo smaltimento dei vecchi serramenti.',
   },
   {
     id: 'opere-murarie',
     question: 'Per sostituire finestre o porte blindate servono opere murarie invasive?',
     answer:
-      'No nella maggior parte delle ristrutturazioni: i posatori qualificati in Ticino utilizzano tecniche di montaggio su telaio esistente o sostituzione rapida con minima polvere e senza rompere l’intonaco o le piastrelle. Eventuali adattamenti vengono sempre segnalati e quotati con chiarezza già al sopralluogo.',
+      'No nella maggior parte dei casi. I posatori in Ticino montano i nuovi infissi sul telaio esistente oppure sostituiscono il blocco senza rompere intonaco o piastrelle. Eventuali opere accessorie vengono sempre indicate prima nel preventivo.',
   },
   {
     id: 'garanzia-svizzera',
     question: 'Che tipo di garanzia viene offerta su serramenti, pergole e montaggio?',
     answer:
-      'Tutti i lavori eseguiti dagli installatori partner in Ticino sono coperti dalla garanzia svizzera secondo il Codice delle Obbligazioni e le norme SIA applicabili, oltre alle garanzie del produttore su profili, tenuta dei vetri camera, ferramenta e motorizzazioni per tende e pergole.',
+      'Tutti i lavori seguono la garanzia svizzera prevista dal Codice delle Obbligazioni e dalle norme SIA. Restano inoltre valide le garanzie dei produttori su profili, vetri camera, guarnizioni e motori.',
   },
   {
     id: 'permessi-pergole',
     question: 'Servono permessi comunali in Ticino per tende da sole, pergole o parapetti?',
     answer:
-      'Dipende dal regolamento edilizio del singolo Comune ticinese, soprattutto nei nuclei storici o in caso di sporgenze fisse su facciata. Già in fase di sopralluogo l’installatore locale verifica l’eventuale necessità di notifica comunale o domanda di costruzione per evitarti sanzioni o ritardi.',
+      'Dipende dal regolamento edilizio del tuo Comune, soprattutto nei nuclei storici o per strutture fisse. Durante il sopralluogo il tecnico verifica subito se serve una notifica comunale o una domanda di costruzione.',
   },
   {
     id: 'chi-esegue-lavori',
     question: 'Chi esegue i lavori e quali zone del Canton Ticino sono coperte?',
     answer:
-      'Questo portale ti mette in contatto diretto con aziende e installatori partner indipendenti qualificati e attivi in tutto il Canton Ticino: Lugano e Luganese, Bellinzona e Tre Valli, Locarno e Ascona, Mendrisio, Chiasso e tutto il Mendrisiotto. Non ci sono intermediari opachi in cantiere: tratti e contrattualizzi direttamente con l’artigiano locale.',
+      'Collaboriamo con aziende e installatori indipendenti di tutto il Canton Ticino: Lugano, Bellinzona, Locarno, Mendrisio, Chiasso e Tre Valli. Parli e firmi il contratto direttamente con l’artigiano locale della tua zona.',
   },
 ];

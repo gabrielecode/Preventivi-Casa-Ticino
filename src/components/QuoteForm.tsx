@@ -6,6 +6,8 @@ import { SERVICE_OPTIONS, type ServiceOptionId } from '../data/landingData';
 interface QuoteFormProps {
   selectedService: ServiceOptionId;
   onServiceChange: (service: ServiceOptionId) => void;
+  prefillCity?: string;
+  cityTrigger?: number;
   focusTrigger: number;
   phoneFocusTrigger: number;
   onOpenPrivacy: () => void;
@@ -58,6 +60,8 @@ function validateClientFields(fields: FormFields): Record<string, string> {
 export function QuoteForm({
   selectedService,
   onServiceChange,
+  prefillCity,
+  cityTrigger = 0,
   focusTrigger,
   phoneFocusTrigger,
   onOpenPrivacy,
@@ -70,7 +74,7 @@ export function QuoteForm({
     serviceType: selectedService,
     fullName: '',
     phone: '',
-    cityZip: '',
+    cityZip: prefillCity || '',
     email: '',
     notes: '',
     privacyAccepted: false,
@@ -86,6 +90,12 @@ export function QuoteForm({
   useEffect(() => {
     setFields((prev) => ({ ...prev, serviceType: selectedService }));
   }, [selectedService]);
+
+  useEffect(() => {
+    if (cityTrigger > 0 && prefillCity) {
+      setFields((prev) => ({ ...prev, cityZip: prefillCity }));
+    }
+  }, [cityTrigger, prefillCity]);
 
   useEffect(() => {
     if (focusTrigger > 0 && !submitted) {

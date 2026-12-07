@@ -1,0 +1,241 @@
+import { useState } from 'react';
+import {
+  ShieldCheck,
+  ExternalLink,
+  MapPin,
+  Share2,
+  Check,
+  UserCheck,
+  ArrowRight,
+} from 'lucide-react';
+import { SIA_STANDARDS, TECHNICAL_SPECS, TICINO_CITIES } from '../data/localPagesData';
+
+interface TrustAndZonesSectionProps {
+  onNavigate: (path: string) => void;
+  onJumpToForm: () => void;
+}
+
+export function TrustAndZonesSection({
+  onNavigate,
+  onJumpToForm,
+}: TrustAndZonesSectionProps) {
+  const [copied, setCopied] = useState(false);
+
+  const shareUrl = 'https://preventivicasaticino.vercel.app/';
+  const shareText =
+    'Preventivi Casa Ticino: finestre, serramenti, persiane, tende e pergole con sopralluogo gratuito in 24h.';
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      // Fallback ignored in restricted contexts
+    }
+  };
+
+  return (
+    <section
+      id="normative-e-zone"
+      className="border-t border-[#ccc094]/40 bg-[#fefdfc] py-[64px] sm:py-[80px]"
+    >
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 space-y-14">
+        {/* 1. Normative svizzere SIA & Citazioni autorevoli */}
+        <div>
+          <div className="max-w-[740px]">
+            <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#6a6961]">
+              Qualità certificata e normative svizzere
+            </p>
+            <h2 className="mt-2 text-balance text-[30px] font-semibold leading-[1.18] tracking-[-0.01em] text-[#1a190e] sm:text-[36px]">
+              Standard <span className="font-extrabold">SIA, VKF e incentivi Canton Ticino</span>
+            </h2>
+            <p className="mt-3 text-[15px] leading-[1.6] text-[#6a6961]">
+              Ogni installatore partner opera nel pieno rispetto delle norme edilizie svizzere. Qui
+              sotto trovi i riferimenti tecnici ufficiali e i tempi medi di esecuzione in Ticino.
+            </p>
+          </div>
+
+          <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {SIA_STANDARDS.map((item) => (
+              <article
+                key={item.code}
+                className="flex flex-col justify-between rounded-[6px] border border-[#ccc094]/60 bg-[#f5f5f5] p-5"
+              >
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#312e1e] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[#ffde3c]">
+                    <ShieldCheck className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                    {item.code}
+                  </span>
+                  <h3 className="mt-3 text-[17px] font-bold leading-[1.3] text-[#1a190e]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-[1.55] text-[#312e1e]">
+                    {item.description}
+                  </p>
+                </div>
+                <a
+                  href={item.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1a190e] underline underline-offset-[3px] hover:text-[#6a6961]"
+                >
+                  <span>{item.sourceLabel}</span>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                </a>
+              </article>
+            ))}
+          </div>
+
+          {/* 2. Tabella comparativa tecnica per aumentare contenuto utile e leggibilità */}
+          <div className="mt-8 overflow-x-auto rounded-[6px] border border-[#ccc094]/60 bg-white">
+            <table className="w-full min-w-[640px] border-collapse text-left text-[14px]">
+              <caption className="sr-only">
+                Riepilogo norme svizzere, tempi medi di posa e incentivi in Canton Ticino
+              </caption>
+              <thead>
+                <tr className="border-b border-[#ccc094]/50 bg-[#312e1e] text-[#fefdfc]">
+                  <th scope="col" className="px-4 py-3 font-bold">
+                    Intervento
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-bold">
+                    Norma / Standard
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-bold">
+                    Tempi medi in Ticino
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-bold">
+                    Incentivi / Aspetti fiscali
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#ccc094]/40 text-[#1a190e]">
+                {TECHNICAL_SPECS.map((row) => (
+                  <tr key={row.service} className="hover:bg-[#f5f5f5]/60">
+                    <td className="px-4 py-3 font-bold">{row.service}</td>
+                    <td className="px-4 py-3 text-[#312e1e]">{row.standard}</td>
+                    <td className="px-4 py-3 text-[#312e1e]">{row.leadTime}</td>
+                    <td className="px-4 py-3 text-[#312e1e]">{row.incentive}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* 3. Zone coperte e Pagine Locali reali per città */}
+        <div className="border-t border-[#ccc094]/40 pt-10">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#6a6961]">
+                Copertura Canton Ticino
+              </p>
+              <h2 className="mt-1 text-[28px] font-semibold leading-[1.2] text-[#1a190e] sm:text-[32px]">
+                Guide e preventivi locali per <span className="font-extrabold">città e distretto</span>
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={onJumpToForm}
+              className="inline-flex h-[44px] items-center gap-2 self-start rounded-[4px] bg-[#ffde3c] px-4 text-[14px] font-bold text-[#1a190e] hover:bg-[#f2cf2a] cursor-pointer"
+            >
+              <span>Richiedi sopralluogo nella tua zona</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {TICINO_CITIES.map((city) => (
+              <a
+                key={city.slug}
+                href={`/${city.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/${city.slug}`);
+                }}
+                className="group flex flex-col justify-between rounded-[6px] border border-[#ccc094]/60 bg-[#f5f5f5] p-4 transition-colors duration-150 hover:border-[#1a190e] hover:bg-white"
+              >
+                <div>
+                  <div className="flex items-center gap-1.5 text-[12px] font-bold text-[#6a6961]">
+                    <MapPin className="h-3.5 w-3.5 text-[#1a190e]" strokeWidth={2} aria-hidden="true" />
+                    <span>NPA {city.npaRange}</span>
+                  </div>
+                  <h3 className="mt-1.5 text-[18px] font-extrabold text-[#1a190e] group-hover:underline">
+                    {city.name}
+                  </h3>
+                  <p className="mt-1 text-[13px] leading-[1.45] text-[#6a6961]">{city.region}</p>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold text-[#1a190e]">
+                  <span>Dettagli e permessi</span>
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* 4. Byline Autore, Date pubblicazione/aggiornamento e Share */}
+        <div className="flex flex-col gap-4 rounded-[6px] border border-[#ccc094]/60 bg-[#f5f5f5] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-[#312e1e] text-[#ffde3c]">
+              <UserCheck className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+            </div>
+            <div className="text-[13px] leading-[1.55] text-[#312e1e]">
+              <p>
+                <strong className="font-bold text-[#1a190e]">
+                  Redazione Tecnica: Gabriele Sestito
+                </strong>{' '}
+                — Coordinatore rete artigiani Ticino (Connect &amp; Create, 6834 Morbio Inferiore).
+                Contenuti verificati sulle direttive{' '}
+                <a
+                  href="/termini-di-servizio"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/termini-di-servizio');
+                  }}
+                  className="font-semibold underline underline-offset-[2px] hover:text-[#1a190e]"
+                >
+                  editoriali e di trasparenza
+                </a>
+                .
+              </p>
+              <p className="mt-1 text-[#6a6961]">
+                Pubblicato il <time dateTime="2026-06-01">1 giugno 2026</time> · Aggiornato il{' '}
+                <time dateTime="2026-12-07">7 dicembre 2026</time>
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <span className="inline-flex items-center gap-1 text-[12px] font-bold uppercase tracking-[0.06em] text-[#6a6961]">
+              <Share2 className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+              Condividi:
+            </span>
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-[36px] items-center rounded-[4px] border border-[#ccc094] bg-white px-3 text-[13px] font-semibold text-[#1a190e] hover:bg-[#fefdfc]"
+            >
+              WhatsApp
+            </a>
+            <a
+              href={`mailto:?subject=${encodeURIComponent('Preventivi Casa Ticino')}&body=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`}
+              className="inline-flex h-[36px] items-center rounded-[4px] border border-[#ccc094] bg-white px-3 text-[13px] font-semibold text-[#1a190e] hover:bg-[#fefdfc]"
+            >
+              Email
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              className="inline-flex h-[36px] items-center gap-1.5 rounded-[4px] border border-[#ccc094] bg-white px-3 text-[13px] font-semibold text-[#1a190e] hover:bg-[#fefdfc] cursor-pointer"
+            >
+              {copied && <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />}
+              <span>{copied ? 'Link copiato' : 'Copia link'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

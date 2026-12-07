@@ -1,9 +1,11 @@
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { type ServiceOptionId } from '../data/landingData';
+import { TICINO_CITIES } from '../data/localPagesData';
 
 interface FooterSectionProps {
   selectedService: ServiceOptionId;
+  onNavigate: (path: string) => void;
   onJumpToForm: () => void;
   onOpenPrivacy: () => void;
   onOpenCookieSettings: () => void;
@@ -11,78 +13,109 @@ interface FooterSectionProps {
 
 export function FooterSection({
   selectedService,
+  onNavigate,
   onJumpToForm,
   onOpenPrivacy,
   onOpenCookieSettings,
 }: FooterSectionProps) {
   const prefersReduced = useReducedMotion();
 
+  const handleRouteLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    e.preventDefault();
+    onNavigate(path);
+  };
+
   return (
     <footer className="bg-[#312e1e] py-[64px] text-[#fefdfc]">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          {/* Column 1: Brand & service area */}
-          <div className="md:col-span-5">
+          {/* Column 1: Brand, NAP & service area */}
+          <div className="md:col-span-4">
             <p className="text-[22px] font-extrabold tracking-[-0.02em] text-[#fefdfc]">
               Preventivi Casa Ticino
             </p>
-            <p className="mt-3 max-w-[44ch] text-[14px] leading-[1.65] text-[#ccc094]">
-              Servizio gratuito per richiedere un preventivo su misura a installatori qualificati
-              in tutto il Canton Ticino per finestre, serramenti, persiane, lamelle a pacco, porte
-              blindate, parapetti in vetro, tende da sole, pergole e zanzariere: Lugano, Bellinzona,
-              Locarno, Mendrisio, Chiasso e Tre Valli.
+            <p className="mt-3 max-w-[44ch] text-[14px] leading-[1.6] text-[#ccc094]">
+              Servizio gratuito in Canton Ticino per finestre, serramenti, persiane, porte
+              blindate, parapetti, tende da sole, pergole e zanzariere.
+            </p>
+            <p className="mt-3 text-[13px] leading-[1.55] text-[#fefdfc]/85">
+              Connect &amp; Create di G. Sestito · 6834 Morbio Inferiore (TI), Svizzera
             </p>
           </div>
 
-          {/* Column 2: Quick links */}
-          <div className="md:col-span-3">
+          {/* Column 2: Informazioni & E-E-A-T */}
+          <div className="md:col-span-2">
             <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#ccc094]">
-              Sezioni
+              Informazioni
             </p>
-            <ul className="mt-3 space-y-2.5 text-[14px]">
+            <ul className="mt-3 space-y-2 text-[14px]">
               <li>
                 <a
-                  href="#servizi"
+                  href="/chi-siamo"
+                  onClick={(e) => handleRouteLink(e, '/chi-siamo')}
                   className="text-[#fefdfc] transition-colors duration-200 hover:text-[#ffde3c]"
                 >
-                  Servizi e soluzioni
+                  Chi siamo
                 </a>
               </li>
               <li>
                 <a
-                  href="#come-funziona"
+                  href="/contatti"
+                  onClick={(e) => handleRouteLink(e, '/contatti')}
                   className="text-[#fefdfc] transition-colors duration-200 hover:text-[#ffde3c]"
                 >
-                  Come funziona (3 fasi)
+                  Contatti
                 </a>
               </li>
               <li>
                 <a
-                  href="#domande"
+                  href="/termini-di-servizio"
+                  onClick={(e) => handleRouteLink(e, '/termini-di-servizio')}
                   className="text-[#fefdfc] transition-colors duration-200 hover:text-[#ffde3c]"
                 >
-                  Domande frequenti
+                  Termini di servizio
                 </a>
               </li>
               <li>
                 <a
-                  href="#modulo-preventivo"
+                  href="/termini-di-servizio"
+                  onClick={(e) => handleRouteLink(e, '/termini-di-servizio')}
                   className="text-[#fefdfc] transition-colors duration-200 hover:text-[#ffde3c]"
                 >
-                  Modulo preventivo
+                  Politica editoriale
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Repeated primary action */}
+          {/* Column 3: Zone Ticino */}
+          <div className="md:col-span-2">
+            <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#ccc094]">
+              Zone servite
+            </p>
+            <ul className="mt-3 space-y-2 text-[14px]">
+              {TICINO_CITIES.map((city) => (
+                <li key={city.slug}>
+                  <a
+                    href={`/${city.slug}`}
+                    onClick={(e) => handleRouteLink(e, `/${city.slug}`)}
+                    className="text-[#fefdfc] transition-colors duration-200 hover:text-[#ffde3c]"
+                  >
+                    {city.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Primary action & Direct contact */}
           <div className="md:col-span-4">
             <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#ccc094]">
               Preventivo gratuito in 24h
             </p>
             <p className="mt-3 text-[14px] leading-[1.6] text-[#fefdfc]/90">
-              Vuoi risparmiare sul riscaldamento o valorizzare terrazzo e facciata? Ricevi un
-              preventivo gratuito da un installatore locale, senza impegno.
+              Vuoi risparmiare sul riscaldamento o valorizzare il terrazzo? Ricevi un preventivo
+              gratuito da un installatore locale, senza impegno.
             </p>
             <motion.button
               type="button"
@@ -95,7 +128,7 @@ export function FooterSection({
               <span>Ricevi il tuo preventivo gratuito in 24h</span>
               <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </motion.button>
-            <div className="mt-3">
+            <div className="mt-3 flex flex-wrap items-center gap-4">
               <a
                 href={`mailto:info@sititicino.ch?subject=${encodeURIComponent(
                   'Richiesta preventivo – ' + selectedService
@@ -103,7 +136,13 @@ export function FooterSection({
                 className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#ffde3c] underline underline-offset-[3px] transition-colors duration-200 hover:text-[#f2cf2a]"
               >
                 <Mail className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                <span>Scrivici via email</span>
+                <span>info@sititicino.ch</span>
+              </a>
+              <a
+                href="/llms.txt"
+                className="text-[13px] font-semibold text-[#ccc094] underline underline-offset-[3px] hover:text-[#ffde3c]"
+              >
+                llms.txt
               </a>
             </div>
           </div>
@@ -118,7 +157,7 @@ export function FooterSection({
             Informativa sulla privacy (LPD — Svizzera)
           </h2>
           <p className="mt-2 max-w-[92ch] text-[13px] leading-[1.65] text-[#ccc094]">
-            Titolare del trattamento: Connect & Create di G. Sestito, Morbio Inferiore (TI),
+            Titolare del trattamento: Connect &amp; Create di G. Sestito, 6834 Morbio Inferiore (TI),
             Svizzera,{' '}
             <a
               href="mailto:info@sititicino.ch"
@@ -126,20 +165,18 @@ export function FooterSection({
             >
               info@sititicino.ch
             </a>
-            . I dati
-            inseriti nel modulo (servizio, nome, telefono, Comune o NPA, e-mail e note) sono
-            memorizzati e inoltrati tramite servizi Google (Fogli e Apps Script) usati come
-            fornitore, prima di essere comunicati a installatori partner selezionati per zona e
-            servizio, solo per preventivo e sopralluogo, in conformità alla Legge federale sulla
-            protezione dei dati (LPD). Il sito
-            è un servizio di intermediazione e non è parte del contratto tra cliente e installatore;
-            l’intermediario può ricevere una commissione dall’installatore. Conservazione limitata
-            al tempo necessario alla gestione della richiesta; diritti LPD di accesso, rettifica e
-            cancellazione sempre esercitabili.
+            . I dati del modulo (servizio, nome, telefono, Comune o NPA, e-mail e note) sono
+            gestiti tramite servizi Google (Fogli e Apps Script) e trasmessi a installatori partner
+            della tua zona solo per sopralluogo e preventivo, secondo la LPD svizzera. Il portale
+            svolge intermediazione gratuita e può ricevere una commissione dal partner. Puoi
+            chiedere in ogni momento accesso, rettifica o cancellazione dei dati.
           </p>
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4 text-[12px] text-[#ccc094]/80">
-            <p>© {new Date().getFullYear()} Preventivi Casa Ticino · Canton Ticino, Svizzera</p>
+            <p>
+              © {new Date().getFullYear()} Preventivi Casa Ticino · Aggiornato il{' '}
+              <time dateTime="2026-12-07">7 dicembre 2026</time>
+            </p>
             <div className="flex flex-wrap items-center gap-5">
               <button
                 type="button"

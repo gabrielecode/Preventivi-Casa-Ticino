@@ -3,17 +3,20 @@ import { Menu, X, FileText } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 
 interface TopBarProps {
+  currentPath: string;
+  onNavigate: (path: string, scrollTop?: boolean) => void;
   onJumpToForm: () => void;
 }
 
 const NAV_LINKS = [
-  { href: '#servizi', label: 'Servizi' },
-  { href: '#come-funziona', label: 'Come funziona' },
-  { href: '#domande', label: 'Domande' },
-  { href: '#privacy', label: 'Privacy' },
+  { href: '/#servizi', path: '/', hash: '#servizi', label: 'Servizi' },
+  { href: '/#normative-e-zone', path: '/', hash: '#normative-e-zone', label: 'Zone e SIA' },
+  { href: '/#domande', path: '/', hash: '#domande', label: 'Domande' },
+  { href: '/chi-siamo', path: '/chi-siamo', label: 'Chi siamo' },
+  { href: '/contatti', path: '/contatti', label: 'Contatti' },
 ];
 
-export function TopBar({ onJumpToForm }: TopBarProps) {
+export function TopBar({ currentPath, onNavigate, onJumpToForm }: TopBarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const prefersReduced = useReducedMotion();
@@ -27,8 +30,24 @@ export function TopBar({ onJumpToForm }: TopBarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavClick = () => {
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    link: (typeof NAV_LINKS)[number]
+  ) => {
+    e.preventDefault();
     setMobileOpen(false);
+    if (link.hash) {
+      if (currentPath !== '/') {
+        onNavigate('/', false);
+        window.setTimeout(() => {
+          document.querySelector(link.hash!)?.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      } else {
+        document.querySelector(link.hash)?.scrollIntoView({ behavior: 'smooth' });
+      }
+      return;
+    }
+    onNavigate(link.path);
   };
 
   return (
@@ -40,7 +59,12 @@ export function TopBar({ onJumpToForm }: TopBarProps) {
       <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8">
         {/* Zone 1: Single text wordmark */}
         <a
-          href="#top"
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            setMobileOpen(false);
+            onNavigate('/');
+          }}
           className="text-[19px] sm:text-[21px] font-extrabold tracking-[-0.02em] text-[#1a190e] whitespace-nowrap shrink-0"
         >
           Preventivi Casa Ticino
@@ -49,12 +73,13 @@ export function TopBar({ onJumpToForm }: TopBarProps) {
         {/* Zone 2: Clean single-line navigation */}
         <nav
           aria-label="Navigazione principale"
-          className="hidden md:flex items-center gap-6 lg:gap-8"
+          className="hidden md:flex items-center gap-5 lg:gap-7"
         >
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
+              onClick={(e) => handleLinkClick(e, link)}
               className="group relative py-1 text-[15px] font-semibold text-[#1a190e] whitespace-nowrap shrink-0 transition-colors duration-200 hover:text-[#6a6961]"
             >
               <span>{link.label}</span>
@@ -111,7 +136,7 @@ export function TopBar({ onJumpToForm }: TopBarProps) {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={handleNavClick}
+                  onClick={(e) => handleLinkClick(e, link)}
                   className="rounded-[4px] px-3 py-3 text-[16px] font-semibold text-[#1a190e] hover:bg-[#f5f5f5]"
                 >
                   {link.label}

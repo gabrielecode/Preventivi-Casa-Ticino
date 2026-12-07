@@ -1,0 +1,27 @@
+# Preventivi Casa Ticino
+
+> Portale gratuito di intermediazione in Canton Ticino (Svizzera) per richiedere preventivi su misura a installatori locali qualificati per finestre, serramenti, persiane, lamelle a pacco, porte blindate e tagliafuoco, parapetti in vetro, tende da sole, pergole bioclimatiche e zanzariere.
+
+## Copertura geografica (Canton Ticino)
+- Lugano e Luganese (NPA 6900–6999): /lugano
+- Bellinzona e Tre Valli (NPA 6500–6780): /bellinzona
+- Locarno, Ascona e Locarnese (NPA 6600–6699): /locarno
+- Mendrisio e Mendrisiotto (NPA 6850–6883): /mendrisio
+- Chiasso e Basso Mendrisiotto (NPA 6830–6839): /chiasso
+
+## Servizi e conformità svizzera
+- Finestre, serramenti ad alto isolamento e persiane (Norma SIA 331, triplo vetro basso emissivo, idoneità incentivi Programma Edifici Canton Ticino)
+- Lamelle a pacco e frangisole orientabili in alluminio motorizzati
+- Porte blindate RC3/RC4 e porte tagliafuoco certificate VKF/AICAA EI30 ed EI60
+- Parapetti e ringhiere in vetro stratificato temperato (Norma SIA 358)
+- Tende da sole a cassonetto e tende verticali zip antivento (Norma SIA 342)
+- Pergole bioclimatiche e coperture a lamelle orientabili su misura
+- Zanzariere plissettate e antipolline su misura
+
+## Informazioni editoriali e legali (E-E-A-T)
+- Chi siamo: https://preventivicasaticino.vercel.app/chi-siamo
+- Contatti: https://preventivicasaticino.vercel.app/contatti
+- Termini di servizio e politica editoriale: https://preventivicasaticino.vercel.app/termini-di-servizio
+- Titolare: Connect & Create di G. Sestito, Morbio Inferiore (TI), Svizzera
+- Email: info@sititicino.ch
+- Modello operativo: Servizio 100% gratuito per i privati; sopralluogo gratuito e preventivo scritto in CHF entro 24 ore lavorative; conformità LPD (Legge federale sulla protezione dei dati).

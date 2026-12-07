@@ -3,15 +3,18 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { MotionConfig } from 'motion/react';
 import { type ServiceOptionId } from './data/landingData';
+import { TICINO_CITIES } from './data/localPagesData';
 import { TopBar } from './components/TopBar';
 import { HeroSection } from './components/HeroSection';
 import { TrustStrip } from './components/TrustStrip';
 import { ServicesBand } from './components/ServicesBand';
 import { HowItWorksSection } from './components/HowItWorksSection';
+import { TrustAndZonesSection } from './components/TrustAndZonesSection';
 import { FaqSection } from './components/FaqSection';
+import { SubPageView } from './components/SubPageView';
 import { FooterSection } from './components/FooterSection';
 import { PrivacyModal } from './components/PrivacyModal';
 import {
@@ -20,10 +23,35 @@ import {
   type CookieConsentPreferences,
 } from './components/CookieBanner';
 
+const SUB_ROUTES = new Set([
+  '/chi-siamo',
+  '/contatti',
+  '/termini-di-servizio',
+  '/lugano',
+  '/bellinzona',
+  '/locarno',
+  '/mendrisio',
+  '/chiasso',
+]);
+
+function normalizePath(rawPath: string): string {
+  const clean = rawPath.replace(/\/+$/, '') || '/';
+  return SUB_ROUTES.has(clean) ? clean : '/';
+}
+
+const DEFAULT_TITLE = 'Finestre, Serramenti, Persiane, Tende e Pergole Ticino';
+const DEFAULT_DESCRIPTION =
+  'Preventivi gratuiti per finestre, serramenti, persiane, tende da sole e pergole in Canton Ticino: Lugano, Bellinzona, Locarno, Mendrisio e Chiasso.';
+
 export default function App() {
+  const [currentPath, setCurrentPath] = useState<string>(() =>
+    typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
+  );
   const [selectedService, setSelectedService] = useState<ServiceOptionId>(
     'Serramenti e finestre'
   );
+  const [prefillCity, setPrefillCity] = useState<string>('');
+  const [cityTrigger, setCityTrigger] = useState(0);
   const [focusTrigger, setFocusTrigger] = useState(0);
   const [phoneFocusTrigger, setPhoneFocusTrigger] = useState(0);
   const [privacyOpen, setPrivacyOpen] = useState(false);
@@ -34,18 +62,83 @@ export default function App() {
     () => readStoredCookieConsent() === null
   );
 
-  const scrollToForm = (focusPhone = false) => {
-    const el = document.getElementById('modulo-preventivo');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  useEffect(() => {
+    const onPopState = () => {
+      setCurrentPath(normalizePath(window.location.pathname));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    const city = TICINO_CITIES.find((c) => `/${c.slug}` === currentPath);
+    let nextTitle = DEFAULT_TITLE;
+    let nextDescription = DEFAULT_DESCRIPTION;
+
+    if (city) {
+      nextTitle = city.metaTitle;
+      nextDescription = city.metaDescription;
+    } else if (currentPath === '/chi-siamo') {
+      nextTitle = 'Chi siamo | Preventivi Casa Ticino';
+      nextDescription =
+        'Scopri come selezioniamo gli installatori locali qualificati in Canton Ticino per finestre, serramenti, tende e pergole.';
+    } else if (currentPath === '/contatti') {
+      nextTitle = 'Contatti e sede in Ticino | Preventivi Casa Ticino';
+      nextDescription =
+        'Recapiti ufficiali di Connect & Create (Morbio Inferiore, TI) per richieste di preventivo e partnership installatori in Ticino.';
+    } else if (currentPath === '/termini-di-servizio') {
+      nextTitle = 'Termini di servizio e politica editoriale | Preventivi Casa Ticino';
+      nextDescription =
+        'Condizioni d’uso del servizio gratuito di intermediazione, fonti SIA/cantonali e protezione dati LPD.';
+    }
+
+    document.title = nextTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', nextDescription);
+    }
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute(
+        'href',
+        `https://preventivicasaticino.vercel.app${currentPath === '/' ? '/' : currentPath}`
+      );
+    }
+  }, [currentPath]);
+
+  const navigate = (path: string, scrollTop = true) => {
+    const next = normalizePath(path);
+    if (window.location.pathname !== next) {
+      window.history.pushState({}, '', next);
+    }
+    setCurrentPath(next);
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const scrollToForm = (focusPhone = false, cityHint?: string) => {
+    if (cityHint) {
+      setPrefillCity(cityHint);
+      setCityTrigger((n) => n + 1);
+    }
+    if (currentPath !== '/') {
+      window.history.pushState({}, '', '/');
+      setCurrentPath('/');
     }
     window.setTimeout(() => {
-      if (focusPhone) {
-        setPhoneFocusTrigger((n) => n + 1);
-      } else {
-        setFocusTrigger((n) => n + 1);
+      const el = document.getElementById('modulo-preventivo');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
-    }, 320);
+      window.setTimeout(() => {
+        if (focusPhone) {
+          setPhoneFocusTrigger((n) => n + 1);
+        } else {
+          setFocusTrigger((n) => n + 1);
+        }
+      }, 320);
+    }, currentPath !== '/' ? 100 : 0);
   };
 
   const handleSelectServiceAndJump = (service: ServiceOptionId) => {
@@ -53,33 +146,66 @@ export default function App() {
     scrollToForm(false);
   };
 
+  const isSubPage = currentPath !== '/';
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#fefdfc] text-[#1a190e]">
-        <TopBar onJumpToForm={() => scrollToForm(false)} />
-        <main>
-          <HeroSection
-            selectedService={selectedService}
-            onServiceChange={setSelectedService}
-            focusTrigger={focusTrigger}
-            phoneFocusTrigger={phoneFocusTrigger}
-            onOpenPrivacy={() => setPrivacyOpen(true)}
-          />
-          <TrustStrip />
-          <ServicesBand
-            selectedService={selectedService}
-            onSelectServiceAndJump={handleSelectServiceAndJump}
-            onJumpToPhone={() => scrollToForm(true)}
-          />
-          <HowItWorksSection onJumpToForm={() => scrollToForm(false)} />
-          <FaqSection onJumpToForm={() => scrollToForm(false)} />
+        <a
+          href="#contenuto-principale"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-[4px] focus:bg-[#ffde3c] focus:px-4 focus:py-2 focus:text-[14px] focus:font-bold focus:text-[#1a190e] focus:shadow-md"
+        >
+          Vai al contenuto principale
+        </a>
+
+        <TopBar
+          currentPath={currentPath}
+          onNavigate={navigate}
+          onJumpToForm={() => scrollToForm(false)}
+        />
+
+        <main id="contenuto-principale" tabIndex={-1}>
+          {isSubPage ? (
+            <SubPageView
+              path={currentPath}
+              onNavigate={navigate}
+              onJumpToFormFromSubpage={(city) => scrollToForm(false, city)}
+            />
+          ) : (
+            <>
+              <HeroSection
+                selectedService={selectedService}
+                onServiceChange={setSelectedService}
+                prefillCity={prefillCity}
+                cityTrigger={cityTrigger}
+                focusTrigger={focusTrigger}
+                phoneFocusTrigger={phoneFocusTrigger}
+                onOpenPrivacy={() => setPrivacyOpen(true)}
+              />
+              <TrustStrip />
+              <ServicesBand
+                selectedService={selectedService}
+                onSelectServiceAndJump={handleSelectServiceAndJump}
+                onJumpToPhone={() => scrollToForm(true)}
+              />
+              <HowItWorksSection onJumpToForm={() => scrollToForm(false)} />
+              <TrustAndZonesSection
+                onNavigate={navigate}
+                onJumpToForm={() => scrollToForm(false)}
+              />
+              <FaqSection onJumpToForm={() => scrollToForm(false)} />
+            </>
+          )}
         </main>
+
         <FooterSection
           selectedService={selectedService}
+          onNavigate={navigate}
           onJumpToForm={() => scrollToForm(false)}
           onOpenPrivacy={() => setPrivacyOpen(true)}
           onOpenCookieSettings={() => setCookieBannerOpen(true)}
         />
+
         <PrivacyModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
         <CookieBanner
           open={cookieBannerOpen}

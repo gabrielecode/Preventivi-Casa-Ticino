@@ -49,9 +49,9 @@ export function ServicesBand({
             </h2>
 
             <p className="mt-3 max-w-[65ch] text-[15px] leading-[1.6] text-[#6a6961]">
-              Riduci i consumi di riscaldamento, proteggi la tua abitazione dal rumore e valorizza
-              gli spazi esterni. Ricevi un’offerta diretta su misura da un installatore qualificato
-              in Ticino, pronto a valutare anche eventuali incentivi cantonali applicabili.
+              Riduci i consumi di riscaldamento e proteggi la casa dal rumore. Ricevi un’offerta
+              diretta da un installatore qualificato in Ticino, che verifica anche gli incentivi
+              cantonali disponibili.
             </p>
 
             {/* Vertical stack of service rows */}
@@ -84,7 +84,9 @@ export function ServicesBand({
                           <img
                             src={service.image}
                             alt={service.imageAlt}
-                            loading="lazy"
+                            width={72}
+                            height={72}
+                            loading={idx < 2 ? 'eager' : 'lazy'}
                             decoding="async"
                             referrerPolicy="no-referrer"
                             onError={() => markImageFailed(service.id)}
@@ -207,6 +209,8 @@ export function ServicesBand({
                 <img
                   src={CRAFTSMAN_IMAGE}
                   alt="Installatore locale qualificato durante il rilievo misure per finestre e persiane a Lugano, Canton Ticino"
+                  width={1200}
+                  height={896}
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
@@ -221,9 +225,8 @@ export function ServicesBand({
                 Preventivo gratuito da un artigiano del Ticino
               </h3>
               <p className="mt-2.5 text-[14px] leading-[1.6] text-[#6a6961]">
-                Risparmia tempo e denaro: inoltriamo la tua richiesta a un installatore qualificato
-                della tua zona per offrirti sopralluogo gratuito e un preventivo chiaro in 24h,
-                senza impegno.
+                Risparmia tempo e denaro. Inoltriamo la richiesta a un installatore qualificato della
+                tua zona per sopralluogo gratuito e preventivo in 24 ore.
               </p>
 
               <div className="mt-5 space-y-3">

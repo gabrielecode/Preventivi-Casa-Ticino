@@ -6,6 +6,8 @@ import { QuoteForm } from './QuoteForm';
 interface HeroSectionProps {
   selectedService: ServiceOptionId;
   onServiceChange: (service: ServiceOptionId) => void;
+  prefillCity?: string;
+  cityTrigger?: number;
   focusTrigger: number;
   phoneFocusTrigger: number;
   onOpenPrivacy: () => void;
@@ -14,6 +16,8 @@ interface HeroSectionProps {
 export function HeroSection({
   selectedService,
   onServiceChange,
+  prefillCity,
+  cityTrigger,
   focusTrigger,
   phoneFocusTrigger,
   onOpenPrivacy,
@@ -40,6 +44,8 @@ export function HeroSection({
         <img
           src={HERO_IMAGE}
           alt="Villa moderna nel Canton Ticino con finestre isolanti, persiane e pergola bioclimatica su misura"
+          width={1376}
+          height={768}
           fetchPriority="high"
           loading="eager"
           decoding="async"
@@ -78,8 +84,8 @@ export function HeroSection({
             </h1>
 
             <p className="mt-5 max-w-[58ch] text-[17px] font-normal leading-[1.65] text-[#fefdfc]/90">
-              Taglia le dispersioni termiche e aumenta il comfort acustico della tua casa: ricevi un
-              preventivo gratuito in 24h da un installatore locale qualificato, senza impegno.
+              Riduci i costi di riscaldamento e migliora il comfort di casa. Ricevi un preventivo
+              gratuito in 24 ore da un posatore locale qualificato, senza impegno.
             </p>
 
             {/* Quick interactive service pre-selection infinite carousel */}
@@ -103,18 +109,27 @@ export function HeroSection({
                         (service) => service !== 'Altro / più interventi'
                       ).map((service) => {
                         const isActive = selectedService === service;
+                        const pillClasses = `inline-flex h-[40px] items-center rounded-[4px] border px-3.5 text-[14px] font-semibold transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                          isActive
+                            ? 'border-[#ffde3c] bg-[#ffde3c] text-[#1a190e]'
+                            : 'border-[#ccc094]/60 bg-[#312e1e]/75 text-[#fefdfc] hover:border-[#ffde3c]'
+                        }`;
+
+                        if (copyIndex === 1) {
+                          return (
+                            <span key={`${copyIndex}-${service}`} className={pillClasses}>
+                              {service}
+                            </span>
+                          );
+                        }
+
                         return (
                           <button
                             key={`${copyIndex}-${service}`}
                             type="button"
-                            tabIndex={copyIndex === 1 ? -1 : undefined}
                             onClick={() => onServiceChange(service)}
-                            aria-pressed={copyIndex === 0 ? isActive : undefined}
-                            className={`h-[40px] rounded-[4px] border px-3.5 text-[14px] font-semibold transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
-                              isActive
-                                ? 'border-[#ffde3c] bg-[#ffde3c] text-[#1a190e]'
-                                : 'border-[#ccc094]/60 bg-[#312e1e]/75 text-[#fefdfc] hover:border-[#ffde3c]'
-                            }`}
+                            aria-pressed={isActive}
+                            className={`${pillClasses} cursor-pointer`}
                           >
                             {service}
                           </button>
@@ -151,6 +166,8 @@ export function HeroSection({
             <QuoteForm
               selectedService={selectedService}
               onServiceChange={onServiceChange}
+              prefillCity={prefillCity}
+              cityTrigger={cityTrigger}
               focusTrigger={focusTrigger}
               phoneFocusTrigger={phoneFocusTrigger}
               onOpenPrivacy={onOpenPrivacy}
