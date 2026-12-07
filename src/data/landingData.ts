@@ -43,8 +43,8 @@ export const SERVICE_OPTIONS: ServiceOptionId[] = [
   'Altro / più interventi',
 ];
 
-export const HERO_IMAGE = '/src/assets/images/hero_ticino_villa_1796390995844.jpg';
-export const CRAFTSMAN_IMAGE = '/src/assets/images/craftsman_measurement_1796390995668.jpg';
+export const HERO_IMAGE = '/assets/aistudio/hero_55f0a1fa.webp';
+export const CRAFTSMAN_IMAGE = '/assets/aistudio/craftsman_17c1613a.webp';
 
 export const SERVICES: ServiceItem[] = [
   {
@@ -53,9 +53,9 @@ export const SERVICES: ServiceItem[] = [
     shortLabel: 'Serramenti e finestre',
     summary:
       'Finestre, portefinestre e persiane su misura in PVC, alluminio a taglio termico o legno-alluminio per tagliare i costi di riscaldamento, eliminare gli spifferi e migliorare il comfort acustico in casa.',
-    image: '/src/assets/images/service_finestre_1796390996217.jpg',
+    image: '/assets/aistudio/service_persiane_19b577a6.webp',
     imageAlt:
-      'Installazione finestre PVC triplo vetro ad alto isolamento termico a Lugano, Canton Ticino',
+      'Finestre e persiane su misura ad alto isolamento su casa in pietra a Lugano, Canton Ticino',
     details: [
       'Tripli vetri basso emissivi conformi agli standard svizzeri per risparmio energetico e accesso a incentivi cantonali ove applicabile',
       'Abbattimento acustico certificato contro il traffico urbano e ferramenta antieffrazione RC2',
@@ -70,7 +70,7 @@ export const SERVICES: ServiceItem[] = [
     shortLabel: 'Porte blindate e tagliafuoco',
     summary:
       'Porte d’ingresso antieffrazione ad alta tenuta termica e chiusure tagliafuoco certificate per proteggere la tua famiglia, migliorare l’isolamento del vano scale e mettere a norma garage e locali tecnici.',
-    image: 'data:,',
+    image: '/assets/aistudio/porte_blindate_3f37ea34.webp',
     imageAlt: 'Installazione porte blindate di sicurezza e tagliafuoco EI30 EI60 in Canton Ticino',
     details: [
       'Classi di sicurezza RC3/RC4 con cilindro europeo protetto per ingressi indipendenti e appartamenti',
@@ -85,7 +85,7 @@ export const SERVICES: ServiceItem[] = [
     shortLabel: 'Parapetti e ringhiere',
     summary:
       'Parapetti in vetro stratificato e temperato conformi alle norme SIA svizzere per balconi, terrazze panoramiche e scale interne, con massima luminosità e zero manutenzione.',
-    image: 'data:,',
+    image: '/assets/aistudio/parapetti_33806d2c.webp',
     imageAlt: 'Posa parapetti e ringhiere in vetro stratificato per balconi a Locarno e Lugano, Ticino',
     details: [
       'Vetro stratificato temperato ad alta portata, resistente a urti e sbalzi termici alpini',
@@ -100,7 +100,7 @@ export const SERVICES: ServiceItem[] = [
     shortLabel: 'Tende da sole e zip',
     summary:
       'Schermature solari su misura a bracci estensibili, a cassonetto integrale o verticali zip antivento per rinfrescare naturalmente gli ambienti e ridurre l’uso del climatizzatore d’estate.',
-    image: '/src/assets/images/service_tende_1796390996748.jpg',
+    image: '/assets/aistudio/service_tende_645cad81.webp',
     imageAlt:
       'Installazione tenda da sole a cassonetto motorizzata su terrazza a Bellinzona, Canton Ticino',
     details: [
@@ -116,7 +116,7 @@ export const SERVICES: ServiceItem[] = [
     shortLabel: 'Pergole e lamelle',
     summary:
       'Pergole in alluminio con lamelle orientabili motorizzate per vivere il giardino o il terrazzo 10 mesi l’anno, con protezione da sole, pioggia e vento e valore aggiunto per l’immobile.',
-    image: '/src/assets/images/service_pergole_1796390997846.jpg',
+    image: '/assets/aistudio/service_pergole_9083462e.webp',
     imageAlt:
       'Montaggio pergola bioclimatica in alluminio con lamelle orientabili a Mendrisio, Canton Ticino',
     details: [
@@ -132,7 +132,7 @@ export const SERVICES: ServiceItem[] = [
     shortLabel: 'Zanzariere',
     summary:
       'Zanzariere plissettate, a rullo o a telaio fisso realizzate al millimetro per dormire con le finestre aperte in estate, bloccando zanzare, cimici e pollini senza togliere luce.',
-    image: 'data:,',
+    image: '/assets/aistudio/zanzariera_23f08b58.webp',
     imageAlt: 'Installazione zanzariere plissettate su misura per portefinestre in Canton Ticino',
     details: [
       'Modelli plissettati con guida a pavimento ribassata da 4 mm anti-inciampo per portefinestre',
