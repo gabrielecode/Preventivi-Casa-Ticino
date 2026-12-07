@@ -1,5 +1,6 @@
 export type ServiceOptionId =
   | 'Serramenti e finestre'
+  | 'Lamelle a pacco'
   | 'Porte blindate e tagliafuoco'
   | 'Parapetti e ringhiere in vetro'
   | 'Tende da sole e tende zip'
@@ -35,6 +36,7 @@ export interface FaqItem {
 
 export const SERVICE_OPTIONS: ServiceOptionId[] = [
   'Serramenti e finestre',
+  'Lamelle a pacco',
   'Porte blindate e tagliafuoco',
   'Parapetti e ringhiere in vetro',
   'Tende da sole e tende zip',
@@ -63,6 +65,23 @@ export const SERVICES: ServiceItem[] = [
     ],
     idealFor:
       'Case unifamiliari, appartamenti in ristrutturazione e stabili a Lugano, Bellinzona, Locarno e Mendrisiotto.',
+  },
+  {
+    id: 'Lamelle a pacco',
+    title: 'Lamelle a pacco e frangisole orientabili',
+    shortLabel: 'Lamelle a pacco',
+    summary:
+      'Tende a lamelle impacchettabili in alluminio su misura per finestre e grandi vetrate: moduli la luce naturale con precisione, blocchi il surriscaldamento estivo e aumenti privacy e isolamento.',
+    image: 'data:,',
+    imageAlt:
+      'Installazione lamelle a pacco motorizzate e frangisole in alluminio a Lugano e Bellinzona, Canton Ticino',
+    details: [
+      'Lamelle profilate o oscuranti con guarnizione silenziatrice antirumore contro vento e intemperie',
+      'Guide laterali a vista o da incasso con sollevamento rinforzato e sistema antisollevamento',
+      'Motorizzazione silenziosa con interruttore, domotica o sensori sole-vento per massimo risparmio energetico',
+    ],
+    idealFor:
+      'Abitazioni moderne, appartamenti, facciate esposte al sole e ristrutturazioni in tutto il Canton Ticino.',
   },
   {
     id: 'Porte blindate e tagliafuoco',
@@ -149,9 +168,9 @@ export const PROCESS_STEPS: ProcessStep[] = [
     title: 'Richiesta rapida in 60 secondi',
     subtitle: 'Selezioni l’intervento e il tuo Comune in Ticino',
     description:
-      'Indichi il tipo di lavoro e il tuo NPA in Canton Ticino. Il portale abbina subito la tua richiesta fino a 3 installatori locali qualificati e specializzati nella tua zona, senza costi né vincoli.',
+      'Indichi il tipo di lavoro e il tuo NPA in Canton Ticino. Il portale abbina subito la tua richiesta a un installatore locale qualificato e specializzato nella tua zona, senza costi né vincoli.',
     deliverables: [
-      'Selezione mirata di aziende e artigiani attivi nella tua regione ticinese',
+      'Selezione mirata di un’azienda o artigiano attivo nella tua regione ticinese',
       'Nessun call center invadente: vieni contattato solo per il tuo progetto',
       'Servizio 100% gratuito e senza alcun impegno contrattuale',
     ],
@@ -160,13 +179,13 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: '02',
     title: 'Sopralluogo gratuito e preventivo entro 24h',
-    subtitle: 'Confronto diretto con gli specialisti della tua zona',
+    subtitle: 'Valutazione tecnica diretta con lo specialista della tua zona',
     description:
-      'Entro 24 ore lavorative vieni ricontattato per fissare un sopralluogo gratuito a domicilio. I tecnici rilevano le misure reali, verificano isolamenti e fissaggi, e ti consegnano preventivi scritti chiari in CHF.',
+      'Entro 24 ore lavorative vieni ricontattato per fissare un sopralluogo gratuito a domicilio. Il tecnico rileva le misure reali, verifica isolamenti e fissaggi, e ti consegna un preventivo scritto chiaro in CHF.',
     deliverables: [
       'Rilievo misure professionale e verifica di ponti termici, cassonetti e ancoraggi',
       'Consulenza su materiali, vetri isolanti e possibili incentivi energetici cantonali',
-      'Preventivi trasparenti voce per voce, facili da confrontare senza sorprese',
+      'Preventivo trasparente voce per voce, senza costi nascosti né sorprese',
     ],
     homeownerNote: 'Valuti comodamente prezzi, tempi e campioni di finitura prima di decidere.',
   },
@@ -175,7 +194,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     title: 'Posa a regola d’arte e garanzia svizzera',
     subtitle: 'Installazione pulita, collaudo e smaltimento vecchi infissi',
     description:
-      'Scegli in piena libertà l’offerta migliore per te. L’installatore locale scelto si occupa della produzione su misura, del montaggio rapido e pulito, del ritiro dei vecchi serramenti e della garanzia svizzera.',
+      'Se l’offerta ti convince, confermi l’incarico in piena libertà. L’installatore locale scelto si occupa della produzione su misura, del montaggio rapido e pulito, del ritiro dei vecchi serramenti e della garanzia svizzera.',
     deliverables: [
       'Montaggio eseguito da posatori qualificati senza opere murarie invasive',
       'Smaltimento certificato dei vecchi telai, persiane o schermature su richiesta',
@@ -188,9 +207,9 @@ export const PROCESS_STEPS: ProcessStep[] = [
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'costo-sopralluogo',
-    question: 'La richiesta di preventivi e il sopralluogo in Ticino sono davvero gratuiti?',
+    question: 'La richiesta di preventivo e il sopralluogo in Ticino sono davvero gratuiti?',
     answer:
-      'Sì, inviare la richiesta tramite Preventivi Casa Ticino è 100% gratuito e senza impegno. Gli installatori locali ti contattano entro 24 ore lavorative per valutare il lavoro, effettuare il sopralluogo tecnico e rilasciarti un preventivo scritto in CHF prima che tu prenda qualsiasi decisione.',
+      'Sì, inviare la richiesta tramite Preventivi Casa Ticino è 100% gratuito e senza impegno. L’installatore locale ti contatta entro 24 ore lavorative per valutare il lavoro, effettuare il sopralluogo tecnico e rilasciarti un preventivo scritto in CHF prima che tu prenda qualsiasi decisione.',
   },
   {
     id: 'incentivi-cantonali',

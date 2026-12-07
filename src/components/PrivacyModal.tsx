@@ -143,6 +143,19 @@ export function PrivacyModal({ open, onClose }: PrivacyModalProps) {
                   .
                 </p>
               </div>
+
+              <div>
+                <h3 className="text-[15px] font-bold text-[#1a190e]">
+                  6. Cookie e preferenze di consenso (LPD / LTC)
+                </h3>
+                <p className="mt-1">
+                  Il sito utilizza cookie tecnici e archiviazione locale strettamente necessari al
+                  funzionamento e alla memorizzazione delle tue scelte. Eventuali categorie
+                  facoltative (analisi o misurazione) restano disattivate fino al tuo consenso
+                  esplicito e possono essere modificate o revocate in qualsiasi momento tramite il
+                  pulsante «Gestisci cookie» nel piè di pagina.
+                </p>
+              </div>
             </div>
 
             <div className="mt-6 border-t border-[#ccc094]/50 pt-4 text-right">

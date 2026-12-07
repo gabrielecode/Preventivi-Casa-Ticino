@@ -44,14 +44,14 @@ export function ServicesBand({
             <h2 className="text-balance text-[32px] font-semibold leading-[1.15] tracking-[-0.01em] text-[#1a190e] sm:text-[38px]">
               Soluzioni su misura per{' '}
               <span className="font-extrabold">
-                finestre, serramenti, persiane, porte, tende e pergole
+                finestre, serramenti, persiane, lamelle a pacco, tende e pergole
               </span>
             </h2>
 
             <p className="mt-3 max-w-[65ch] text-[15px] leading-[1.6] text-[#6a6961]">
               Riduci i consumi di riscaldamento, proteggi la tua abitazione dal rumore e valorizza
-              gli spazi esterni. Confronta fino a 3 offerte dirette di installatori qualificati in
-              Ticino, pronti a valutare anche eventuali incentivi cantonali applicabili.
+              gli spazi esterni. Ricevi un’offerta diretta su misura da un installatore qualificato
+              in Ticino, pronto a valutare anche eventuali incentivi cantonali applicabili.
             </p>
 
             {/* Vertical stack of service rows */}
@@ -218,12 +218,12 @@ export function ServicesBand({
 
             <div className="rounded-[6px] bg-white p-6 shadow-[0_2px_8px_rgba(26,25,14,0.08)]">
               <h3 className="text-[18px] font-bold leading-[1.3] text-[#1a190e]">
-                Confronta fino a 3 preventivi da artigiani del Ticino
+                Preventivo gratuito da un artigiano del Ticino
               </h3>
               <p className="mt-2.5 text-[14px] leading-[1.6] text-[#6a6961]">
-                Risparmia tempo e denaro: inoltriamo la tua richiesta a installatori qualificati
-                della tua zona per offrirti sopralluogo gratuito e un’offerta chiara in 24h, senza
-                impegno.
+                Risparmia tempo e denaro: inoltriamo la tua richiesta a un installatore qualificato
+                della tua zona per offrirti sopralluogo gratuito e un preventivo chiaro in 24h,
+                senza impegno.
               </p>
 
               <div className="mt-5 space-y-3">
@@ -235,7 +235,7 @@ export function ServicesBand({
                   transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
                   className="flex h-[56px] w-full items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-5 text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.12)] transition-colors duration-200 hover:bg-[#f2cf2a] hover:shadow-[0_4px_12px_rgba(26,25,14,0.16)] cursor-pointer"
                 >
-                  <span>Ricevi 3 preventivi gratuiti in 24h</span>
+                  <span>Ricevi il tuo preventivo gratuito in 24h</span>
                   <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
                 </motion.button>
 

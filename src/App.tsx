@@ -14,6 +14,11 @@ import { HowItWorksSection } from './components/HowItWorksSection';
 import { FaqSection } from './components/FaqSection';
 import { FooterSection } from './components/FooterSection';
 import { PrivacyModal } from './components/PrivacyModal';
+import {
+  CookieBanner,
+  readStoredCookieConsent,
+  type CookieConsentPreferences,
+} from './components/CookieBanner';
 
 export default function App() {
   const [selectedService, setSelectedService] = useState<ServiceOptionId>(
@@ -22,6 +27,12 @@ export default function App() {
   const [focusTrigger, setFocusTrigger] = useState(0);
   const [phoneFocusTrigger, setPhoneFocusTrigger] = useState(0);
   const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [cookieConsent, setCookieConsent] = useState<CookieConsentPreferences | null>(() =>
+    readStoredCookieConsent()
+  );
+  const [cookieBannerOpen, setCookieBannerOpen] = useState<boolean>(
+    () => readStoredCookieConsent() === null
+  );
 
   const scrollToForm = (focusPhone = false) => {
     const el = document.getElementById('modulo-preventivo');
@@ -67,8 +78,20 @@ export default function App() {
           selectedService={selectedService}
           onJumpToForm={() => scrollToForm(false)}
           onOpenPrivacy={() => setPrivacyOpen(true)}
+          onOpenCookieSettings={() => setCookieBannerOpen(true)}
         />
         <PrivacyModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+        <CookieBanner
+          open={cookieBannerOpen}
+          initialPreferences={cookieConsent}
+          canCloseWithoutSaving={cookieConsent !== null}
+          onSave={(prefs) => {
+            setCookieConsent(prefs);
+            setCookieBannerOpen(false);
+          }}
+          onClose={() => setCookieBannerOpen(false)}
+          onOpenPrivacy={() => setPrivacyOpen(true)}
+        />
       </div>
     </MotionConfig>
   );

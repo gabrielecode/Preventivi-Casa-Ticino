@@ -12,7 +12,7 @@ const TRUST_ITEMS = [
   },
   {
     icon: Wrench,
-    label: 'Sopralluogo e preventivi gratuiti in CHF',
+    label: 'Sopralluogo e preventivo gratuito in CHF',
   },
   {
     icon: ShieldCheck,

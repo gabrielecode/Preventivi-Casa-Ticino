@@ -6,12 +6,14 @@ interface FooterSectionProps {
   selectedService: ServiceOptionId;
   onJumpToForm: () => void;
   onOpenPrivacy: () => void;
+  onOpenCookieSettings: () => void;
 }
 
 export function FooterSection({
   selectedService,
   onJumpToForm,
   onOpenPrivacy,
+  onOpenCookieSettings,
 }: FooterSectionProps) {
   const prefersReduced = useReducedMotion();
 
@@ -25,10 +27,10 @@ export function FooterSection({
               Preventivi Casa Ticino
             </p>
             <p className="mt-3 max-w-[44ch] text-[14px] leading-[1.65] text-[#ccc094]">
-              Servizio gratuito per confrontare preventivi di installatori qualificati in tutto il
-              Canton Ticino per finestre, serramenti, persiane, porte blindate, parapetti in vetro,
-              tende da sole, pergole e zanzariere: Lugano, Bellinzona, Locarno, Mendrisio, Chiasso e
-              Tre Valli.
+              Servizio gratuito per richiedere un preventivo su misura a installatori qualificati
+              in tutto il Canton Ticino per finestre, serramenti, persiane, lamelle a pacco, porte
+              blindate, parapetti in vetro, tende da sole, pergole e zanzariere: Lugano, Bellinzona,
+              Locarno, Mendrisio, Chiasso e Tre Valli.
             </p>
           </div>
 
@@ -79,8 +81,8 @@ export function FooterSection({
               Preventivo gratuito in 24h
             </p>
             <p className="mt-3 text-[14px] leading-[1.6] text-[#fefdfc]/90">
-              Vuoi risparmiare sul riscaldamento o valorizzare terrazzo e facciata? Ricevi fino a 3
-              preventivi gratuiti da installatori locali, senza impegno.
+              Vuoi risparmiare sul riscaldamento o valorizzare terrazzo e facciata? Ricevi un
+              preventivo gratuito da un installatore locale, senza impegno.
             </p>
             <motion.button
               type="button"
@@ -90,7 +92,7 @@ export function FooterSection({
               transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
               className="mt-4 inline-flex h-[52px] items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-6 text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.2)] transition-colors duration-200 hover:bg-[#f2cf2a] cursor-pointer"
             >
-              <span>Ricevi 3 preventivi gratuiti in 24h</span>
+              <span>Ricevi il tuo preventivo gratuito in 24h</span>
               <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </motion.button>
             <div className="mt-3">
@@ -138,13 +140,22 @@ export function FooterSection({
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4 text-[12px] text-[#ccc094]/80">
             <p>© {new Date().getFullYear()} Preventivi Casa Ticino · Canton Ticino, Svizzera</p>
-            <button
-              type="button"
-              onClick={onOpenPrivacy}
-              className="font-semibold text-[#ffde3c] underline underline-offset-[3px] hover:text-[#f2cf2a] cursor-pointer"
-            >
-              Leggi l’informativa completa
-            </button>
+            <div className="flex flex-wrap items-center gap-5">
+              <button
+                type="button"
+                onClick={onOpenCookieSettings}
+                className="font-semibold text-[#ffde3c] underline underline-offset-[3px] hover:text-[#f2cf2a] cursor-pointer"
+              >
+                Gestisci cookie
+              </button>
+              <button
+                type="button"
+                onClick={onOpenPrivacy}
+                className="font-semibold text-[#ffde3c] underline underline-offset-[3px] hover:text-[#f2cf2a] cursor-pointer"
+              >
+                Leggi l’informativa completa
+              </button>
+            </div>
           </div>
         </div>
       </div>

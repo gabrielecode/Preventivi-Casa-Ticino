@@ -61,7 +61,7 @@ export function HeroSection({
             initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
             animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}
-            className="flex flex-col justify-center lg:col-span-7"
+            className="flex min-w-0 flex-col justify-center lg:col-span-7"
           >
             {/* Unboxed locality marker */}
             <div className="mb-4 inline-flex flex-wrap items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] text-[#fefdfc]/90">
@@ -78,34 +78,51 @@ export function HeroSection({
             </h1>
 
             <p className="mt-5 max-w-[58ch] text-[17px] font-normal leading-[1.65] text-[#fefdfc]/90">
-              Taglia le dispersioni termiche e aumenta il comfort acustico della tua casa: ricevi
-              fino a 3 preventivi gratuiti in 24h da installatori locali qualificati, senza impegno.
+              Taglia le dispersioni termiche e aumenta il comfort acustico della tua casa: ricevi un
+              preventivo gratuito in 24h da un installatore locale qualificato, senza impegno.
             </p>
 
-            {/* Quick interactive service pre-selection buttons */}
-            <div className="mt-7">
+            {/* Quick interactive service pre-selection infinite carousel */}
+            <div className="mt-7 min-w-0">
               <p className="mb-2.5 text-[12px] font-bold uppercase tracking-[0.08em] text-[#ccc094]">
                 Seleziona l’intervento nel modulo
               </p>
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Tipo di servizio">
-                {SERVICE_OPTIONS.filter((service) => service !== 'Altro / più interventi').map((service) => {
-                  const isActive = selectedService === service;
-                  return (
-                    <button
-                      key={service}
-                      type="button"
-                      onClick={() => onServiceChange(service)}
-                      aria-pressed={isActive}
-                      className={`h-[40px] rounded-[4px] border px-3.5 text-[14px] font-semibold transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
-                        isActive
-                          ? 'border-[#ffde3c] bg-[#ffde3c] text-[#1a190e]'
-                          : 'border-[#ccc094]/60 bg-[#312e1e]/75 text-[#fefdfc] hover:border-[#ffde3c]'
-                      }`}
+              <div
+                role="group"
+                aria-label="Tipo di servizio"
+                className="services-marquee-viewport relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_20px,black_calc(100%-20px),transparent)]"
+              >
+                <div className="animate-services-marquee flex w-max items-center">
+                  {[0, 1].map((copyIndex) => (
+                    <div
+                      key={copyIndex}
+                      aria-hidden={copyIndex === 1 || undefined}
+                      className="flex shrink-0 items-center gap-2 pr-2"
                     >
-                      {service}
-                    </button>
-                  );
-                })}
+                      {SERVICE_OPTIONS.filter(
+                        (service) => service !== 'Altro / più interventi'
+                      ).map((service) => {
+                        const isActive = selectedService === service;
+                        return (
+                          <button
+                            key={`${copyIndex}-${service}`}
+                            type="button"
+                            tabIndex={copyIndex === 1 ? -1 : undefined}
+                            onClick={() => onServiceChange(service)}
+                            aria-pressed={copyIndex === 0 ? isActive : undefined}
+                            className={`h-[40px] rounded-[4px] border px-3.5 text-[14px] font-semibold transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                              isActive
+                                ? 'border-[#ffde3c] bg-[#ffde3c] text-[#1a190e]'
+                                : 'border-[#ccc094]/60 bg-[#312e1e]/75 text-[#fefdfc] hover:border-[#ffde3c]'
+                            }`}
+                          >
+                            {service}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
