@@ -27,7 +27,7 @@ export function HeroSection({
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-[#312e1e] py-12 sm:py-16 lg:min-h-[82vh] lg:flex lg:items-center"
+      className="relative overflow-hidden bg-[#312e1e] py-8 sm:py-14 lg:min-h-[82vh] lg:flex lg:items-center lg:py-16"
     >
       {/* Ambient motion layer: subtle slow architectural photograph drift */}
       <motion.div
@@ -70,8 +70,8 @@ export function HeroSection({
             className="flex min-w-0 flex-col justify-center lg:col-span-7"
           >
             {/* Unboxed locality marker */}
-            <div className="mb-4 inline-flex flex-wrap items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] text-[#fefdfc]/90">
-              <MapPin className="h-4 w-4 text-[#ffde3c]" strokeWidth={2} aria-hidden="true" />
+            <div className="mb-3 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.07em] text-[#fefdfc]/90">
+              <MapPin className="h-4 w-4 shrink-0 text-[#ffde3c]" strokeWidth={2} aria-hidden="true" />
               <span>Canton Ticino</span>
               <span aria-hidden="true" className="text-[#ccc094]">
                 ·
@@ -79,24 +79,24 @@ export function HeroSection({
               <span>Lugano, Bellinzona, Locarno, Mendrisio e Chiasso</span>
             </div>
 
-            <h1 className="max-w-[650px] text-balance text-[38px] font-extrabold leading-[1.06] tracking-[-0.02em] text-[#fefdfc] sm:text-[50px] lg:text-[58px]">
+            <h1 className="max-w-[650px] text-balance text-[30px] min-[390px]:text-[34px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#fefdfc] sm:text-[48px] lg:text-[56px]">
               Finestre, serramenti, persiane, tende e pergole in Canton Ticino.
             </h1>
 
-            <p className="mt-5 max-w-[58ch] text-[17px] font-normal leading-[1.65] text-[#fefdfc]/90">
+            <p className="mt-4 sm:mt-5 max-w-[58ch] text-[16px] sm:text-[17px] font-normal leading-[1.6] text-[#fefdfc]/90">
               Riduci i costi di riscaldamento e migliora il comfort di casa. Ricevi un preventivo
               gratuito in 24 ore da un posatore locale qualificato, senza impegno.
             </p>
 
             {/* Quick interactive service pre-selection infinite carousel */}
-            <div className="mt-7 min-w-0">
-              <p className="mb-2.5 text-[12px] font-bold uppercase tracking-[0.08em] text-[#ccc094]">
+            <div className="mt-5 sm:mt-7 min-w-0">
+              <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.08em] text-[#ccc094]">
                 Seleziona l’intervento nel modulo
               </p>
               <div
                 role="group"
                 aria-label="Tipo di servizio"
-                className="services-marquee-viewport relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_20px,black_calc(100%-20px),transparent)]"
+                className="services-marquee-viewport relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-16px),transparent)]"
               >
                 <div className="animate-services-marquee flex w-max items-center">
                   {[0, 1].map((copyIndex) => (
@@ -109,7 +109,7 @@ export function HeroSection({
                         (service) => service !== 'Altro / più interventi'
                       ).map((service) => {
                         const isActive = selectedService === service;
-                        const pillClasses = `inline-flex h-[40px] items-center rounded-[4px] border px-3.5 text-[14px] font-semibold transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                        const pillClasses = `inline-flex min-h-[44px] items-center rounded-[4px] border px-3.5 text-[14px] font-semibold transition-colors duration-200 whitespace-nowrap shrink-0 ${
                           isActive
                             ? 'border-[#ffde3c] bg-[#ffde3c] text-[#1a190e]'
                             : 'border-[#ccc094]/60 bg-[#312e1e]/75 text-[#fefdfc] hover:border-[#ffde3c]'

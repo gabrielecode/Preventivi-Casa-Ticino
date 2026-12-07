@@ -149,22 +149,26 @@ export function HowItWorksSection({ onJumpToForm }: HowItWorksSectionProps) {
   return (
     <section
       id="come-funziona"
-      className="border-t border-[#ccc094]/40 bg-[#fefdfc] py-[72px] sm:py-[88px]"
+      className="border-t border-[#ccc094]/40 bg-[#fefdfc] py-12 sm:py-[72px] lg:py-[88px]"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div className="max-w-[680px]">
           <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#6a6961]">
             Come funziona in Ticino
           </p>
-          <h2 className="mt-2 text-balance text-[32px] font-semibold leading-[1.15] tracking-[-0.01em] text-[#1a190e] sm:text-[38px]">
+          <h2 className="mt-2 text-balance text-[26px] min-[390px]:text-[28px] font-semibold leading-[1.16] tracking-[-0.01em] text-[#1a190e] sm:text-[38px]">
             Dalla richiesta al preventivo in 24h,{' '}
             <span className="font-extrabold">senza stress e zero impegno</span>
           </h2>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-          {/* Left Column: Sequential 3-step selector */}
-          <div className="flex flex-col justify-between gap-3 lg:col-span-5" role="tablist" aria-label="Fasi del servizio">
+        <div className="mt-7 sm:mt-10 grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12 lg:items-stretch">
+          {/* Left Column: Compact 3-col tab selector on mobile, stacked cards on lg+ */}
+          <div
+            className="grid grid-cols-3 gap-2 sm:gap-3 lg:flex lg:flex-col lg:justify-between lg:col-span-5"
+            role="tablist"
+            aria-label="Fasi del servizio"
+          >
             {PROCESS_STEPS.map((step, index) => {
               const isActive = activeIndex === index;
               return (
@@ -174,14 +178,14 @@ export function HowItWorksSection({ onJumpToForm }: HowItWorksSectionProps) {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveIndex(index)}
-                  className={`relative flex w-full items-start gap-4 rounded-[4px] border p-5 text-left transition-colors duration-200 cursor-pointer ${
+                  className={`relative flex w-full flex-col items-center justify-start gap-2 rounded-[4px] border p-2.5 text-center transition-colors duration-200 cursor-pointer sm:p-4 lg:flex-row lg:items-start lg:gap-4 lg:p-5 lg:text-left ${
                     isActive
                       ? 'border-[#1a190e] bg-[#f5f5f5]'
                       : 'border-[#ccc094]/60 bg-[#fefdfc] hover:bg-[#f5f5f5]/60'
                   }`}
                 >
                   <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] text-[14px] font-extrabold tabular-nums transition-colors duration-200 ${
+                    className={`flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-[4px] text-[13px] sm:text-[14px] font-extrabold tabular-nums transition-colors duration-200 ${
                       isActive
                         ? 'bg-[#ffde3c] text-[#1a190e]'
                         : 'bg-[#312e1e] text-[#fefdfc]'
@@ -189,11 +193,11 @@ export function HowItWorksSection({ onJumpToForm }: HowItWorksSectionProps) {
                   >
                     {step.number}
                   </span>
-                  <div>
-                    <h3 className="text-[18px] font-bold leading-[1.3] text-[#1a190e]">
+                  <div className="min-w-0">
+                    <h3 className="text-[12px] min-[400px]:text-[13px] sm:text-[15px] lg:text-[18px] font-bold leading-[1.25] text-[#1a190e]">
                       {step.title}
                     </h3>
-                    <p className="mt-1 text-[14px] leading-[1.5] text-[#6a6961]">
+                    <p className="mt-1 hidden text-[14px] leading-[1.5] text-[#6a6961] lg:block">
                       {step.subtitle}
                     </p>
                   </div>
@@ -204,7 +208,7 @@ export function HowItWorksSection({ onJumpToForm }: HowItWorksSectionProps) {
 
           {/* Right Column: Animated technical detail panel */}
           <div className="lg:col-span-7">
-            <div className="flex h-full flex-col justify-between rounded-[6px] bg-[#f5f5f5] p-6 sm:p-8">
+            <div className="flex h-full flex-col justify-between rounded-[6px] bg-[#f5f5f5] p-5 sm:p-8">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentStep.number}
@@ -267,7 +271,7 @@ export function HowItWorksSection({ onJumpToForm }: HowItWorksSectionProps) {
                   whileHover={prefersReduced ? undefined : { y: -1 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                   transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
-                  className="inline-flex h-[48px] items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-5 text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.12)] transition-colors duration-200 hover:bg-[#f2cf2a] whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-5 py-2.5 text-[14px] sm:text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.12)] transition-colors duration-200 hover:bg-[#f2cf2a] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>Richiedi il sopralluogo gratuito</span>
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />

@@ -56,7 +56,7 @@ export function TopBar({ currentPath, onNavigate, onJumpToForm }: TopBarProps) {
         scrolled ? 'shadow-[0_1px_0_rgba(26,25,14,0.1)]' : 'border-b border-[#ccc094]/40'
       }`}
     >
-      <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8">
+      <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-2 px-3 min-[390px]:px-4 sm:gap-4 sm:px-6 lg:gap-8">
         {/* Zone 1: Single text wordmark */}
         <a
           href="/"
@@ -65,7 +65,7 @@ export function TopBar({ currentPath, onNavigate, onJumpToForm }: TopBarProps) {
             setMobileOpen(false);
             onNavigate('/');
           }}
-          className="text-[19px] sm:text-[21px] font-extrabold tracking-[-0.02em] text-[#1a190e] whitespace-nowrap shrink-0"
+          className="min-w-0 truncate text-[16px] min-[390px]:text-[18px] sm:text-[21px] font-extrabold tracking-[-0.02em] text-[#1a190e]"
         >
           Preventivi Casa Ticino
         </a>
@@ -92,17 +92,18 @@ export function TopBar({ currentPath, onNavigate, onJumpToForm }: TopBarProps) {
         </nav>
 
         {/* Zone 3: Single primary action */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <motion.button
             type="button"
             onClick={onJumpToForm}
             whileHover={prefersReduced ? undefined : { y: -1 }}
             whileTap={prefersReduced ? undefined : { scale: 0.97 }}
             transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
-            className="inline-flex h-[44px] items-center gap-2 rounded-[4px] bg-[#ffde3c] px-4 sm:px-5 text-[14px] sm:text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.12)] transition-colors duration-200 hover:bg-[#f2cf2a] hover:shadow-[0_4px_12px_rgba(26,25,14,0.16)] whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex h-[44px] items-center gap-1.5 sm:gap-2 rounded-[4px] bg-[#ffde3c] px-3 sm:px-5 text-[13px] sm:text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.12)] transition-colors duration-200 hover:bg-[#f2cf2a] hover:shadow-[0_4px_12px_rgba(26,25,14,0.16)] whitespace-nowrap shrink-0 cursor-pointer"
           >
             <FileText className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-            <span>Preventivo gratis in 24h</span>
+            <span className="hidden min-[430px]:inline">Preventivo gratis in 24h</span>
+            <span className="min-[430px]:hidden">Preventivo 24h</span>
           </motion.button>
 
           <button
@@ -137,11 +138,22 @@ export function TopBar({ currentPath, onNavigate, onJumpToForm }: TopBarProps) {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link)}
-                  className="rounded-[4px] px-3 py-3 text-[16px] font-semibold text-[#1a190e] hover:bg-[#f5f5f5]"
+                  className="flex min-h-[44px] items-center rounded-[4px] px-3 py-2.5 text-[16px] font-semibold text-[#1a190e] hover:bg-[#f5f5f5]"
                 >
                   {link.label}
                 </a>
               ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onJumpToForm();
+                }}
+                className="mt-2 flex h-[48px] w-full items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-4 text-[15px] font-bold text-[#1a190e] hover:bg-[#f2cf2a] cursor-pointer"
+              >
+                <FileText className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+                <span>Richiedi preventivo gratuito in 24h</span>
+              </button>
             </nav>
           </motion.div>
         )}

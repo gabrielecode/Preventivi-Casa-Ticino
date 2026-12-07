@@ -76,11 +76,11 @@ export const SERVICES: ServiceItem[] = [
     shortLabel: 'Lamelle a pacco',
     summary:
       'Installa tende a lamelle in alluminio su misura. Regoli la luce naturale tutto il giorno, blocchi il caldo estivo e proteggi la tua privacy.',
-    image: '/assets/aistudio/service_55f0a1fa.webp',
+    image: '/assets/aistudio/lamelle_fec34292.webp',
     imageWidth: 1376,
     imageHeight: 768,
     imageAlt:
-      'Schermature solari e frangisole orientabili su facciata moderna in Canton Ticino',
+      'Lamelle a pacco e frangisole orientabili in alluminio antracite su finestra moderna in Canton Ticino',
     details: [
       'Lamelle oscuranti con guarnizione antirumore contro vento e pioggia',
       'Guide laterali rinforzate con blocco antisollevamento di sicurezza',

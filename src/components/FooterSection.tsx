@@ -26,9 +26,9 @@ export function FooterSection({
   };
 
   return (
-    <footer className="bg-[#312e1e] py-[64px] text-[#fefdfc]">
+    <footer className="bg-[#312e1e] py-12 sm:py-[64px] text-[#fefdfc]">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-12">
           {/* Column 1: Brand, NAP & service area */}
           <div className="md:col-span-4">
             <p className="text-[22px] font-extrabold tracking-[-0.02em] text-[#fefdfc]">
@@ -43,69 +43,72 @@ export function FooterSection({
             </p>
           </div>
 
-          {/* Column 2: Informazioni & E-E-A-T */}
-          <div className="md:col-span-2">
-            <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#ccc094]">
-              Informazioni
-            </p>
-            <ul className="mt-3 space-y-2 text-[14px]">
-              <li>
-                <a
-                  href="/chi-siamo"
-                  onClick={(e) => handleRouteLink(e, '/chi-siamo')}
-                  className="text-[#fefdfc] transition-colors duration-200 hover:text-[#ffde3c]"
-                >
-                  Chi siamo
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/contatti"
-                  onClick={(e) => handleRouteLink(e, '/contatti')}
-                  className="text-[#fefdfc] transition-colors duration-200 hover:text-[#ffde3c]"
-                >
-                  Contatti
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/termini-di-servizio"
-                  onClick={(e) => handleRouteLink(e, '/termini-di-servizio')}
-                  className="text-[#fefdfc] transition-colors duration-200 hover:text-[#ffde3c]"
-                >
-                  Termini di servizio
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/termini-di-servizio"
-                  onClick={(e) => handleRouteLink(e, '/termini-di-servizio')}
-                  className="text-[#fefdfc] transition-colors duration-200 hover:text-[#ffde3c]"
-                >
-                  Politica editoriale
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 3: Zone Ticino */}
-          <div className="md:col-span-2">
-            <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#ccc094]">
-              Zone servite
-            </p>
-            <ul className="mt-3 space-y-2 text-[14px]">
-              {TICINO_CITIES.map((city) => (
-                <li key={city.slug}>
+          {/* Mobile 2-column wrapper for Informazioni + Zone servite */}
+          <div className="grid grid-cols-2 gap-6 md:contents">
+            {/* Column 2: Informazioni & E-E-A-T */}
+            <div className="md:col-span-2">
+              <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#ccc094]">
+                Informazioni
+              </p>
+              <ul className="mt-3 space-y-2 text-[14px]">
+                <li>
                   <a
-                    href={`/${city.slug}`}
-                    onClick={(e) => handleRouteLink(e, `/${city.slug}`)}
-                    className="text-[#fefdfc] transition-colors duration-200 hover:text-[#ffde3c]"
+                    href="/chi-siamo"
+                    onClick={(e) => handleRouteLink(e, '/chi-siamo')}
+                    className="inline-block py-0.5 text-[#fefdfc] transition-colors duration-200 hover:text-[#ffde3c]"
                   >
-                    {city.name}
+                    Chi siamo
                   </a>
                 </li>
-              ))}
-            </ul>
+                <li>
+                  <a
+                    href="/contatti"
+                    onClick={(e) => handleRouteLink(e, '/contatti')}
+                    className="inline-block py-0.5 text-[#fefdfc] transition-colors duration-200 hover:text-[#ffde3c]"
+                  >
+                    Contatti
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/termini-di-servizio"
+                    onClick={(e) => handleRouteLink(e, '/termini-di-servizio')}
+                    className="inline-block py-0.5 text-[#fefdfc] transition-colors duration-200 hover:text-[#ffde3c]"
+                  >
+                    Termini di servizio
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/termini-di-servizio"
+                    onClick={(e) => handleRouteLink(e, '/termini-di-servizio')}
+                    className="inline-block py-0.5 text-[#fefdfc] transition-colors duration-200 hover:text-[#ffde3c]"
+                  >
+                    Politica editoriale
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 3: Zone Ticino */}
+            <div className="md:col-span-2">
+              <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#ccc094]">
+                Zone servite
+              </p>
+              <ul className="mt-3 space-y-2 text-[14px]">
+                {TICINO_CITIES.map((city) => (
+                  <li key={city.slug}>
+                    <a
+                      href={`/${city.slug}`}
+                      onClick={(e) => handleRouteLink(e, `/${city.slug}`)}
+                      className="inline-block py-0.5 text-[#fefdfc] transition-colors duration-200 hover:text-[#ffde3c]"
+                    >
+                      {city.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Column 4: Primary action & Direct contact */}
@@ -123,7 +126,7 @@ export function FooterSection({
               whileHover={prefersReduced ? undefined : { y: -1 }}
               whileTap={prefersReduced ? undefined : { scale: 0.97 }}
               transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
-              className="mt-4 inline-flex h-[52px] items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-6 text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.2)] transition-colors duration-200 hover:bg-[#f2cf2a] cursor-pointer"
+              className="mt-4 inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-5 sm:px-6 py-2.5 text-[14px] sm:text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.2)] transition-colors duration-200 hover:bg-[#f2cf2a] cursor-pointer"
             >
               <span>Ricevi il tuo preventivo gratuito in 24h</span>
               <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />

@@ -35,13 +35,13 @@ export function ServicesBand({
   };
 
   return (
-    <section id="servizi" className="bg-[#f5f5f5] py-[72px] sm:py-[88px]">
+    <section id="servizi" className="bg-[#f5f5f5] py-12 sm:py-[72px] lg:py-[88px]">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         {/* Two-column split: main column first in DOM for h2 -> h3 hierarchy, visually placed right on desktop */}
         <div className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:items-start lg:gap-8">
           {/* Main Column (8 columns, visually right on desktop) */}
           <div className="lg:order-2 lg:col-span-8">
-            <h2 className="text-balance text-[32px] font-semibold leading-[1.15] tracking-[-0.01em] text-[#1a190e] sm:text-[38px]">
+            <h2 className="text-balance text-[26px] min-[390px]:text-[28px] font-semibold leading-[1.16] tracking-[-0.01em] text-[#1a190e] sm:text-[38px]">
               Soluzioni su misura per{' '}
               <span className="font-extrabold">
                 finestre, serramenti, persiane, lamelle a pacco, tende e pergole
@@ -71,11 +71,11 @@ export function ServicesBand({
                       delay: prefersReduced ? 0 : idx * 0.05,
                       ease: [0.2, 0, 0, 1],
                     }}
-                    className="rounded-[4px] bg-white p-5 shadow-[0_2px_8px_rgba(26,25,14,0.08)]"
+                    className="rounded-[4px] bg-white p-4 sm:p-5 shadow-[0_2px_8px_rgba(26,25,14,0.08)]"
                   >
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-                      {/* 72x72px square thumbnail */}
-                      <div className="h-[72px] w-[72px] shrink-0 overflow-hidden rounded-[4px] bg-[#312e1e]">
+                      {/* Full-width 16:9 on mobile, 72x72px square thumbnail on sm+ */}
+                      <div className="aspect-[16/9] w-full sm:aspect-square sm:h-[72px] sm:w-[72px] shrink-0 overflow-hidden rounded-[4px] bg-[#312e1e]">
                         {failedImages[service.id] ? (
                           <div className="flex h-full w-full items-center justify-center text-[#ccc094]">
                             <ImageOff className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
@@ -84,13 +84,13 @@ export function ServicesBand({
                           <img
                             src={service.image}
                             alt={service.imageAlt}
-                            width={72}
-                            height={72}
+                            width={service.imageWidth}
+                            height={service.imageHeight}
                             loading={idx < 2 ? 'eager' : 'lazy'}
                             decoding="async"
                             referrerPolicy="no-referrer"
                             onError={() => markImageFailed(service.id)}
-                            className="h-[72px] w-[72px] object-cover"
+                            className="h-full w-full object-cover"
                           />
                         )}
                       </div>
@@ -105,13 +105,13 @@ export function ServicesBand({
                           {service.summary}
                         </p>
 
-                        <div className="mt-4 flex flex-wrap items-center gap-3">
+                        <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                           <motion.button
                             type="button"
                             onClick={() => onSelectServiceAndJump(service.id)}
                             whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                             transition={{ duration: 0.14, ease: [0.2, 0, 0, 1] }}
-                            className={`inline-flex h-[40px] items-center gap-1.5 rounded-[4px] px-4 text-[14px] font-bold transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                            className={`inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-[4px] px-4 text-[14px] font-bold transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                               isSelected
                                 ? 'bg-[#1a190e] text-[#ffde3c]'
                                 : 'bg-[#ffde3c] text-[#1a190e] hover:bg-[#f2cf2a]'
@@ -131,7 +131,7 @@ export function ServicesBand({
                               setExpandedId(isExpanded ? null : service.id)
                             }
                             aria-expanded={isExpanded}
-                            className="inline-flex h-[40px] items-center gap-1.5 rounded-[4px] border border-[#ccc094] bg-white px-3.5 text-[13px] font-semibold text-[#1a190e] transition-colors duration-200 hover:bg-[#f5f5f5] whitespace-nowrap shrink-0 cursor-pointer"
+                            className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-[4px] border border-[#ccc094] bg-white px-3.5 text-[13px] font-semibold text-[#1a190e] transition-colors duration-200 hover:bg-[#f5f5f5] whitespace-nowrap shrink-0 cursor-pointer"
                           >
                             <span>{isExpanded ? 'Chiudi vantaggi' : 'Vantaggi e specifiche'}</span>
                             <ChevronDown

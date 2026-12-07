@@ -17,37 +17,37 @@ function CityDetailPage({
   onJumpToFormFromSubpage: (prefillCity?: string) => void;
 }) {
   return (
-    <article className="mx-auto max-w-[1000px] px-4 py-12 sm:px-6 sm:py-16">
+    <article className="mx-auto max-w-[1000px] px-4 py-8 sm:px-6 sm:py-14">
       <a
         href="/"
         onClick={(e) => {
           e.preventDefault();
           onNavigate('/');
         }}
-        className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#1a190e] underline underline-offset-[3px] hover:text-[#6a6961]"
+        className="inline-flex min-h-[40px] items-center gap-1.5 text-[14px] font-bold text-[#1a190e] underline underline-offset-[3px] hover:text-[#6a6961]"
       >
         <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
         <span>Torna alla pagina principale</span>
       </a>
 
-      <div className="mt-6 rounded-[6px] bg-[#312e1e] p-7 text-[#fefdfc] sm:p-10">
+      <div className="mt-5 sm:mt-6 rounded-[6px] bg-[#312e1e] p-5 text-[#fefdfc] sm:p-10">
         <div className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.08em] text-[#ffde3c]">
-          <MapPin className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+          <MapPin className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
           <span>
             {city.region} · NPA {city.npaRange}
           </span>
         </div>
-        <h1 className="mt-2 text-[32px] font-extrabold leading-[1.12] sm:text-[42px]">
+        <h1 className="mt-2 text-[26px] min-[390px]:text-[30px] font-extrabold leading-[1.12] sm:text-[42px]">
           Finestre, serramenti, persiane, tende e pergole a {city.name}
         </h1>
-        <p className="mt-4 max-w-[65ch] text-[16px] leading-[1.6] text-[#fefdfc]/90">
+        <p className="mt-4 max-w-[65ch] text-[15px] sm:text-[16px] leading-[1.6] text-[#fefdfc]/90">
           {city.intro}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <button
             type="button"
             onClick={() => onJumpToFormFromSubpage(city.name)}
-            className="inline-flex h-[48px] items-center gap-2 rounded-[4px] bg-[#ffde3c] px-5 text-[15px] font-bold text-[#1a190e] hover:bg-[#f2cf2a] cursor-pointer"
+            className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-5 py-2.5 text-[14px] sm:text-[15px] font-bold text-[#1a190e] hover:bg-[#f2cf2a] cursor-pointer"
           >
             <span>Richiedi preventivo gratuito a {city.name}</span>
             <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
@@ -138,20 +138,20 @@ export function SubPageView({
 
   if (normalized === '/chi-siamo') {
     return (
-      <article className="mx-auto max-w-[900px] px-4 py-12 sm:px-6 sm:py-16">
+      <article className="mx-auto max-w-[900px] px-4 py-8 sm:px-6 sm:py-14">
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
             onNavigate('/');
           }}
-          className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#1a190e] underline underline-offset-[3px] hover:text-[#6a6961]"
+          className="inline-flex min-h-[40px] items-center gap-1.5 text-[14px] font-bold text-[#1a190e] underline underline-offset-[3px] hover:text-[#6a6961]"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           <span>Torna alla pagina principale</span>
         </a>
 
-        <h1 className="mt-6 text-[34px] font-extrabold leading-[1.15] text-[#1a190e] sm:text-[42px]">
+        <h1 className="mt-5 text-[28px] min-[390px]:text-[32px] font-extrabold leading-[1.15] text-[#1a190e] sm:text-[42px]">
           Chi siamo — Preventivi Casa Ticino
         </h1>
         <p className="mt-4 text-[16px] leading-[1.65] text-[#312e1e]">
@@ -213,20 +213,20 @@ export function SubPageView({
 
   if (normalized === '/contatti') {
     return (
-      <article className="mx-auto max-w-[900px] px-4 py-12 sm:px-6 sm:py-16">
+      <article className="mx-auto max-w-[900px] px-4 py-8 sm:px-6 sm:py-14">
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
             onNavigate('/');
           }}
-          className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#1a190e] underline underline-offset-[3px] hover:text-[#6a6961]"
+          className="inline-flex min-h-[40px] items-center gap-1.5 text-[14px] font-bold text-[#1a190e] underline underline-offset-[3px] hover:text-[#6a6961]"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           <span>Torna alla pagina principale</span>
         </a>
 
-        <h1 className="mt-6 text-[34px] font-extrabold leading-[1.15] text-[#1a190e] sm:text-[42px]">
+        <h1 className="mt-5 text-[28px] min-[390px]:text-[32px] font-extrabold leading-[1.15] text-[#1a190e] sm:text-[42px]">
           Contatti e sede operativa in Ticino
         </h1>
         <p className="mt-4 text-[16px] leading-[1.65] text-[#312e1e]">
@@ -281,20 +281,20 @@ export function SubPageView({
   }
 
   return (
-    <article className="mx-auto max-w-[900px] px-4 py-12 sm:px-6 sm:py-16">
+    <article className="mx-auto max-w-[900px] px-4 py-8 sm:px-6 sm:py-14">
       <a
         href="/"
         onClick={(e) => {
           e.preventDefault();
           onNavigate('/');
         }}
-        className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#1a190e] underline underline-offset-[3px] hover:text-[#6a6961]"
+        className="inline-flex min-h-[40px] items-center gap-1.5 text-[14px] font-bold text-[#1a190e] underline underline-offset-[3px] hover:text-[#6a6961]"
       >
         <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
         <span>Torna alla pagina principale</span>
       </a>
 
-      <h1 className="mt-6 text-[34px] font-extrabold leading-[1.15] text-[#1a190e] sm:text-[42px]">
+      <h1 className="mt-5 text-[28px] min-[390px]:text-[32px] font-extrabold leading-[1.15] text-[#1a190e] sm:text-[42px]">
         Termini di servizio e politica editoriale
       </h1>
       <p className="mt-3 text-[13px] text-[#6a6961]">

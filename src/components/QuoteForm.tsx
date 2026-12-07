@@ -265,11 +265,11 @@ export function QuoteForm({
       onSubmit={handleSubmit}
       noValidate
       id="modulo-preventivo"
-      className={`rounded-[6px] bg-[#fefdfc] p-6 sm:p-7 text-[#1a190e] shadow-[0_12px_32px_rgba(26,25,14,0.28)] ${
+      className={`rounded-[6px] bg-[#fefdfc] p-4 min-[390px]:p-5 sm:p-7 text-[#1a190e] shadow-[0_12px_32px_rgba(26,25,14,0.28)] ${
         shakeKey > 0 ? 'animate-form-shake' : ''
       }`}
     >
-      <div className="mb-5 border-b border-[#ccc094]/50 pb-4">
+      <div className="mb-4 sm:mb-5 border-b border-[#ccc094]/50 pb-3.5 sm:pb-4">
         <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#6a6961]">
           Gratis · Risposta in 24h · Zero impegno
         </p>
@@ -321,7 +321,7 @@ export function QuoteForm({
               onServiceChange(val);
             }}
             aria-invalid={Boolean(fieldErrors.serviceType)}
-            className={`h-[48px] w-full rounded-[4px] border bg-white px-3.5 text-[15px] font-semibold text-[#1a190e] transition-colors duration-150 focus:border-[#1a190e] ${
+            className={`h-[48px] w-full rounded-[4px] border bg-white px-3.5 text-[16px] sm:text-[15px] font-semibold text-[#1a190e] transition-colors duration-150 focus:border-[#1a190e] ${
               fieldErrors.serviceType ? 'border-[#cc0000]' : 'border-[#ccc094]'
             }`}
           >
@@ -354,7 +354,7 @@ export function QuoteForm({
               value={fields.fullName}
               onChange={(e) => updateField('fullName', e.target.value)}
               aria-invalid={Boolean(fieldErrors.fullName)}
-              className={`h-[48px] w-full rounded-[4px] border bg-white px-3.5 text-[15px] text-[#1a190e] placeholder:text-[#6a6961] transition-colors duration-150 focus:border-[#1a190e] ${
+              className={`h-[48px] w-full rounded-[4px] border bg-white px-3.5 text-[16px] sm:text-[15px] text-[#1a190e] placeholder:text-[#6a6961] transition-colors duration-150 focus:border-[#1a190e] ${
                 fieldErrors.fullName ? 'border-[#cc0000]' : 'border-[#ccc094]'
               }`}
             />
@@ -379,7 +379,7 @@ export function QuoteForm({
               value={fields.phone}
               onChange={(e) => updateField('phone', e.target.value)}
               aria-invalid={Boolean(fieldErrors.phone)}
-              className={`h-[48px] w-full rounded-[4px] border bg-white px-3.5 text-[15px] text-[#1a190e] placeholder:text-[#6a6961] transition-colors duration-150 focus:border-[#1a190e] ${
+              className={`h-[48px] w-full rounded-[4px] border bg-white px-3.5 text-[16px] sm:text-[15px] text-[#1a190e] placeholder:text-[#6a6961] transition-colors duration-150 focus:border-[#1a190e] ${
                 fieldErrors.phone ? 'border-[#cc0000]' : 'border-[#ccc094]'
               }`}
             />
@@ -404,7 +404,7 @@ export function QuoteForm({
               value={fields.cityZip}
               onChange={(e) => updateField('cityZip', e.target.value)}
               aria-invalid={Boolean(fieldErrors.cityZip)}
-              className={`h-[48px] w-full rounded-[4px] border bg-white px-3.5 text-[15px] text-[#1a190e] placeholder:text-[#6a6961] transition-colors duration-150 focus:border-[#1a190e] ${
+              className={`h-[48px] w-full rounded-[4px] border bg-white px-3.5 text-[16px] sm:text-[15px] text-[#1a190e] placeholder:text-[#6a6961] transition-colors duration-150 focus:border-[#1a190e] ${
                 fieldErrors.cityZip ? 'border-[#cc0000]' : 'border-[#ccc094]'
               }`}
             />
@@ -428,7 +428,7 @@ export function QuoteForm({
               value={fields.email}
               onChange={(e) => updateField('email', e.target.value)}
               aria-invalid={Boolean(fieldErrors.email)}
-              className={`h-[48px] w-full rounded-[4px] border bg-white px-3.5 text-[15px] text-[#1a190e] placeholder:text-[#6a6961] transition-colors duration-150 focus:border-[#1a190e] ${
+              className={`h-[48px] w-full rounded-[4px] border bg-white px-3.5 text-[16px] sm:text-[15px] text-[#1a190e] placeholder:text-[#6a6961] transition-colors duration-150 focus:border-[#1a190e] ${
                 fieldErrors.email ? 'border-[#cc0000]' : 'border-[#ccc094]'
               }`}
             />
@@ -450,7 +450,7 @@ export function QuoteForm({
             placeholder="Es. 6 finestre primo piano, oppure pergola addossata circa 4x3 m..."
             value={fields.notes}
             onChange={(e) => updateField('notes', e.target.value)}
-            className="w-full rounded-[4px] border border-[#ccc094] bg-white px-3.5 py-2.5 text-[15px] leading-[1.45] text-[#1a190e] placeholder:text-[#6a6961] transition-colors duration-150 focus:border-[#1a190e]"
+            className="w-full rounded-[4px] border border-[#ccc094] bg-white px-3.5 py-2.5 text-[16px] sm:text-[15px] leading-[1.45] text-[#1a190e] placeholder:text-[#6a6961] transition-colors duration-150 focus:border-[#1a190e]"
           />
         </div>
 
@@ -493,7 +493,7 @@ export function QuoteForm({
         whileHover={prefersReduced || isSubmitting ? undefined : { y: -1 }}
         whileTap={prefersReduced || isSubmitting ? undefined : { scale: 0.97 }}
         transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
-        className="group mt-5 flex h-[56px] w-full items-center justify-center gap-2.5 rounded-[4px] bg-[#ffde3c] px-6 text-[17px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.14)] transition-colors duration-200 hover:bg-[#f2cf2a] hover:shadow-[0_6px_14px_rgba(26,25,14,0.18)] disabled:opacity-60 cursor-pointer"
+        className="group mt-5 flex min-h-[54px] w-full items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-4 py-3 text-center text-[15px] sm:px-6 sm:text-[17px] font-bold leading-snug text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.14)] transition-colors duration-200 hover:bg-[#f2cf2a] hover:shadow-[0_6px_14px_rgba(26,25,14,0.18)] disabled:opacity-60 cursor-pointer"
       >
         <span>{isSubmitting ? 'Invio richiesta in corso...' : 'Ricevi il tuo preventivo gratuito in 24h'}</span>
         {!isSubmitting && (

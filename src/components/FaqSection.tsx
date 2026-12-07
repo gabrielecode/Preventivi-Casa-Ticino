@@ -14,7 +14,7 @@ export function FaqSection({ onJumpToForm }: FaqSectionProps) {
   return (
     <section
       id="domande"
-      className="border-t border-[#ccc094]/40 bg-[#f5f5f5] py-[72px] sm:py-[88px]"
+      className="border-t border-[#ccc094]/40 bg-[#f5f5f5] py-12 sm:py-[72px] lg:py-[88px]"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
@@ -23,7 +23,7 @@ export function FaqSection({ onJumpToForm }: FaqSectionProps) {
             <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#6a6961]">
               Domande frequenti
             </p>
-            <h2 className="mt-2 text-balance text-[32px] font-semibold leading-[1.15] tracking-[-0.01em] text-[#1a190e] sm:text-[36px]">
+            <h2 className="mt-2 text-balance text-[26px] min-[390px]:text-[28px] font-semibold leading-[1.16] tracking-[-0.01em] text-[#1a190e] sm:text-[36px]">
               Tutto quello che devi sapere{' '}
               <span className="font-extrabold">prima di ristrutturare in Ticino</span>
             </h2>
@@ -37,7 +37,7 @@ export function FaqSection({ onJumpToForm }: FaqSectionProps) {
               whileHover={prefersReduced ? undefined : { y: -1 }}
               whileTap={prefersReduced ? undefined : { scale: 0.97 }}
               transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
-              className="mt-6 inline-flex h-[52px] items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-6 text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.12)] transition-colors duration-200 hover:bg-[#f2cf2a] cursor-pointer"
+              className="mt-6 inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-5 sm:px-6 py-2.5 text-[14px] sm:text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.12)] transition-colors duration-200 hover:bg-[#f2cf2a] cursor-pointer"
             >
               <span>Ricevi il tuo preventivo gratuito in 24h</span>
               <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
