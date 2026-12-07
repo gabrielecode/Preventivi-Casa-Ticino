@@ -92,17 +92,88 @@ export default function App() {
         'Condizioni d’uso del servizio gratuito di intermediazione, fonti SIA/cantonali e protezione dati LPD.';
     }
 
+    const pageUrl = `https://preventivicasaticino.vercel.app${currentPath === '/' ? '/' : currentPath}`;
     document.title = nextTitle;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', nextDescription);
-    }
+
+    const setMetaContent = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) {
+        el.setAttribute('content', content);
+      }
+    };
+
+    setMetaContent('meta[name="description"]', nextDescription);
+    setMetaContent('meta[property="og:title"]', nextTitle);
+    setMetaContent('meta[property="og:description"]', nextDescription);
+    setMetaContent('meta[property="og:url"]', pageUrl);
+    setMetaContent('meta[name="twitter:title"]', nextTitle);
+    setMetaContent('meta[name="twitter:description"]', nextDescription);
+
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
-      canonical.setAttribute(
-        'href',
-        `https://preventivicasaticino.vercel.app${currentPath === '/' ? '/' : currentPath}`
-      );
+      canonical.setAttribute('href', pageUrl);
+    }
+
+    const scriptId = 'local-city-jsonld';
+    const existingScript = document.getElementById(scriptId);
+    if (city) {
+      const jsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Service',
+            name: city.heroTitle,
+            description: city.metaDescription,
+            url: pageUrl,
+            serviceType: city.gbpConfig.primaryCategory,
+            provider: {
+              '@id': 'https://preventivicasaticino.vercel.app/#business',
+            },
+            areaServed: {
+              '@type': 'City',
+              name: city.name,
+            },
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: city.localFaq.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.answer,
+              },
+            })),
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: 'https://preventivicasaticino.vercel.app/',
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: city.name,
+                item: pageUrl,
+              },
+            ],
+          },
+        ],
+      };
+
+      const scriptEl = existingScript ?? document.createElement('script');
+      scriptEl.id = scriptId;
+      scriptEl.setAttribute('type', 'application/ld+json');
+      scriptEl.textContent = JSON.stringify(jsonLd);
+      if (!existingScript) {
+        document.head.appendChild(scriptEl);
+      }
+    } else if (existingScript) {
+      existingScript.remove();
     }
   }, [currentPath]);
 
