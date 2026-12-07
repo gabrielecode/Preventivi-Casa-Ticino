@@ -42,19 +42,6 @@ function isValidEmail(raw: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw);
 }
 
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-function sanitizeHeaderText(value: string): string {
-  return value.replace(/[\r\n]+/g, ' ').trim();
-}
-
 async function startServer() {
   const app = express();
   const port = Number(process.env.PORT) || 3000;
@@ -130,13 +117,12 @@ async function startServer() {
       return;
     }
 
-    const resendApiKey = process.env.RESEND_API_KEY?.trim();
-    const leadToEmail = process.env.LEAD_TO_EMAIL?.trim();
-    const leadFromEmail = process.env.LEAD_FROM_EMAIL?.trim();
+    const appsScriptUrl = process.env.APPS_SCRIPT_URL?.trim();
+    const appsScriptToken = process.env.APPS_SCRIPT_TOKEN?.trim();
 
-    if (!resendApiKey || !leadToEmail || !leadFromEmail) {
+    if (!appsScriptUrl || !appsScriptToken) {
       console.error(
-        'Configurazione email mancante: verifica RESEND_API_KEY, LEAD_TO_EMAIL e LEAD_FROM_EMAIL.'
+        'Configurazione mancante: verifica APPS_SCRIPT_URL e APPS_SCRIPT_TOKEN.'
       );
       res.status(500).json({
         error:
@@ -150,58 +136,42 @@ async function startServer() {
     const referenceCode = `TI-${now.getFullYear()}-${randomSuffix}`;
     const submittedAt = now.toISOString();
 
-    const textBody = [
-      `Nuova richiesta di preventivo — Preventivi Casa Ticino`,
-      `Riferimento: ${referenceCode}`,
-      `Data invio (UTC): ${submittedAt}`,
-      ``,
-      `Servizio: ${serviceType}`,
-      `Nome e cognome: ${fullName}`,
-      `Telefono: ${phone}`,
-      `Comune / NPA: ${cityZip}`,
-      `E-mail: ${email || 'Non indicata'}`,
-      `Note: ${notes || 'Nessuna nota'}`,
-      `Consenso privacy: Sì`,
-    ].join('\n');
-
-    const htmlBody = `
-      <h2>Nuova richiesta di preventivo — Preventivi Casa Ticino</h2>
-      <p><strong>Riferimento:</strong> ${escapeHtml(referenceCode)}<br />
-      <strong>Data invio (UTC):</strong> ${escapeHtml(submittedAt)}</p>
-      <table cellpadding="6" cellspacing="0" border="0" style="border-collapse:collapse;">
-        <tr><td><strong>Servizio:</strong></td><td>${escapeHtml(serviceType)}</td></tr>
-        <tr><td><strong>Nome e cognome:</strong></td><td>${escapeHtml(fullName)}</td></tr>
-        <tr><td><strong>Telefono:</strong></td><td>${escapeHtml(phone)}</td></tr>
-        <tr><td><strong>Comune / NPA:</strong></td><td>${escapeHtml(cityZip)}</td></tr>
-        <tr><td><strong>E-mail:</strong></td><td>${escapeHtml(email || 'Non indicata')}</td></tr>
-        <tr><td><strong>Note:</strong></td><td>${escapeHtml(notes || 'Nessuna nota')}</td></tr>
-        <tr><td><strong>Consenso privacy:</strong></td><td>Sì</td></tr>
-      </table>
-    `;
-
     try {
-      const resendResponse = await fetch('https://api.resend.com/emails', {
+      const appsScriptResponse = await fetch(appsScriptUrl, {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${resendApiKey}`,
           'Content-Type': 'application/json',
         },
+        redirect: 'follow',
         body: JSON.stringify({
-          from: leadFromEmail,
-          to: [leadToEmail],
-          ...(email ? { reply_to: sanitizeHeaderText(email) } : {}),
-          subject: sanitizeHeaderText(
-            `[LEAD] ${serviceType} – ${cityZip} – ${referenceCode}`
-          ),
-          text: textBody,
-          html: htmlBody,
+          token: appsScriptToken,
+          ref: referenceCode,
+          serviceType,
+          fullName,
+          phone,
+          cityZip,
+          email,
+          notes,
         }),
         signal: AbortSignal.timeout(10000),
       });
 
-      if (!resendResponse.ok) {
-        const errorText = await resendResponse.text();
-        console.error(`Errore Resend (${resendResponse.status}):`, errorText);
+      const responseText = await appsScriptResponse.text();
+      let responseData: { ok?: unknown } | null = null;
+      try {
+        const parsed: unknown = JSON.parse(responseText);
+        if (parsed && typeof parsed === 'object') {
+          responseData = parsed as { ok?: unknown };
+        }
+      } catch {
+        responseData = null;
+      }
+
+      if (!appsScriptResponse.ok || responseData?.ok !== true) {
+        console.error(
+          `Errore Apps Script (${appsScriptResponse.status}):`,
+          responseText
+        );
         res.status(500).json({
           error:
             'Non è stato possibile inviare la richiesta in questo momento. Riprova tra qualche istante.',
@@ -209,7 +179,7 @@ async function startServer() {
         return;
       }
     } catch (err) {
-      console.error('Errore di rete durante la chiamata a Resend:', err);
+      console.error('Errore di rete durante la chiamata a Apps Script:', err);
       res.status(500).json({
         error:
           'Errore temporaneo durante l’invio della richiesta. Verifica e riprova tra qualche istante.',
