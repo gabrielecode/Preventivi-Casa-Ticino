@@ -1,0 +1,96 @@
+import { useState } from 'react';
+import { ChevronDown, ArrowUpRight } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { FAQ_ITEMS } from '../data/landingData';
+
+interface FaqSectionProps {
+  onJumpToForm: () => void;
+}
+
+export function FaqSection({ onJumpToForm }: FaqSectionProps) {
+  const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <section
+      id="domande"
+      className="border-t border-[#ccc094]/40 bg-[#f5f5f5] py-[72px] sm:py-[88px]"
+    >
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Left column */}
+          <div className="lg:col-span-4">
+            <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#6a6961]">
+              Domande frequenti
+            </p>
+            <h2 className="mt-2 text-balance text-[32px] font-semibold leading-[1.15] tracking-[-0.01em] text-[#1a190e] sm:text-[36px]">
+              Risposte pratiche per{' '}
+              <span className="font-extrabold">proprietari in Ticino</span>
+            </h2>
+            <p className="mt-3 text-[15px] leading-[1.6] text-[#6a6961]">
+              Hai una situazione particolare legata a nuclei storici, facciate in sasso o
+              sostituzioni parziali? Indicalo nelle note del modulo e ti rispondiamo prima della
+              visita.
+            </p>
+            <motion.button
+              type="button"
+              onClick={onJumpToForm}
+              whileHover={prefersReduced ? undefined : { y: -1 }}
+              whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+              transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
+              className="mt-6 inline-flex h-[52px] items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-6 text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.12)] transition-colors duration-200 hover:bg-[#f2cf2a] cursor-pointer"
+            >
+              <span>Scrivi la tua richiesta</span>
+              <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+            </motion.button>
+          </div>
+
+          {/* Right column: Accordion */}
+          <div className="space-y-3 lg:col-span-8">
+            {FAQ_ITEMS.map((item) => {
+              const isOpen = openId === item.id;
+              return (
+                <div
+                  key={item.id}
+                  className="rounded-[4px] bg-white shadow-[0_2px_8px_rgba(26,25,14,0.06)]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenId(isOpen ? null : item.id)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
+                  >
+                    <span className="text-[17px] font-bold leading-[1.35] text-[#1a190e]">
+                      {item.question}
+                    </span>
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 text-[#1a190e] transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                        animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                        exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                        transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
+                        className="border-t border-[#ccc094]/40 px-5 py-4"
+                      >
+                        <p className="text-[15px] leading-[1.65] text-[#312e1e]">{item.answer}</p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

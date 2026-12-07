@@ -1,0 +1,143 @@
+import { MapPin, ArrowDown } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+import { HERO_IMAGE, SERVICE_OPTIONS, type ServiceOptionId } from '../data/landingData';
+import { QuoteForm } from './QuoteForm';
+
+interface HeroSectionProps {
+  selectedService: ServiceOptionId;
+  onServiceChange: (service: ServiceOptionId) => void;
+  focusTrigger: number;
+  phoneFocusTrigger: number;
+  onOpenPrivacy: () => void;
+}
+
+export function HeroSection({
+  selectedService,
+  onServiceChange,
+  focusTrigger,
+  phoneFocusTrigger,
+  onOpenPrivacy,
+}: HeroSectionProps) {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <section
+      id="top"
+      className="relative overflow-hidden bg-[#312e1e] py-12 sm:py-16 lg:min-h-[82vh] lg:flex lg:items-center"
+    >
+      {/* Ambient motion layer: subtle slow architectural photograph drift */}
+      <motion.div
+        aria-hidden="true"
+        initial={false}
+        animate={prefersReduced ? undefined : { scale: [1, 1.035, 1] }}
+        transition={
+          prefersReduced
+            ? undefined
+            : { duration: 24, repeat: Infinity, ease: 'easeInOut' }
+        }
+        className="absolute inset-0"
+      >
+        <img
+          src={HERO_IMAGE}
+          alt=""
+          referrerPolicy="no-referrer"
+          className="h-full w-full object-cover object-center"
+        />
+      </motion.div>
+
+      {/* Deep olive-black measured scrim ensuring crisp contrast */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-[#312e1e]/88 via-[#312e1e]/72 to-[#312e1e]/60"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-[1200px] px-4 sm:px-6">
+        <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left column: Value proposition & quick service selector */}
+          <motion.div
+            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
+            animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}
+            className="flex flex-col justify-center lg:col-span-7"
+          >
+            {/* Unboxed locality marker */}
+            <div className="mb-4 inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] text-[#fefdfc]/90">
+              <MapPin className="h-4 w-4 text-[#ffde3c]" strokeWidth={2} aria-hidden="true" />
+              <span>Canton Ticino</span>
+              <span aria-hidden="true" className="text-[#ccc094]">
+                ·
+              </span>
+              <span>Da Chiasso ad Airolo</span>
+            </div>
+
+            <h1 className="max-w-[640px] text-balance text-[40px] font-extrabold leading-[1.05] tracking-[-0.02em] text-[#fefdfc] sm:text-[52px] lg:text-[62px]">
+              Preventivi gratuiti per serramenti, porte, tende, pergole e altro in Ticino.
+            </h1>
+
+            <p className="mt-5 max-w-[58ch] text-[17px] font-normal leading-[1.65] text-[#fefdfc]/90">
+              Ti mettiamo in contatto con installatori selezionati della tua zona, per casa,
+              condominio e azienda.
+            </p>
+
+            {/* Quick interactive service pre-selection buttons */}
+            <div className="mt-7">
+              <p className="mb-2.5 text-[12px] font-bold uppercase tracking-[0.08em] text-[#ccc094]">
+                Seleziona l’intervento nel modulo
+              </p>
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Tipo di servizio">
+                {SERVICE_OPTIONS.filter((service) => service !== 'Altro / più interventi').map((service) => {
+                  const isActive = selectedService === service;
+                  return (
+                    <button
+                      key={service}
+                      type="button"
+                      onClick={() => onServiceChange(service)}
+                      aria-pressed={isActive}
+                      className={`h-[40px] rounded-[4px] border px-3.5 text-[14px] font-semibold transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                        isActive
+                          ? 'border-[#ffde3c] bg-[#ffde3c] text-[#1a190e]'
+                          : 'border-[#ccc094]/60 bg-[#312e1e]/75 text-[#fefdfc] hover:border-[#ffde3c]'
+                      }`}
+                    >
+                      {service}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="mt-7 hidden sm:flex items-center gap-6 text-[14px] text-[#fefdfc]/85">
+              <a
+                href="#come-funziona"
+                className="inline-flex items-center gap-1.5 font-semibold text-[#ffde3c] underline underline-offset-[3px] hover:text-[#f2cf2a]"
+              >
+                <span>Come funziona in 3 fasi</span>
+                <ArrowDown className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+              </a>
+              <span aria-hidden="true" className="text-[#ccc094]/50">
+                |
+              </span>
+              <span>Richiesta gratuita e senza impegno</span>
+            </div>
+          </motion.div>
+
+          {/* Right column: Lead capture quote form */}
+          <motion.div
+            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18, x: 6 }}
+            animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0, x: 0 }}
+            transition={{ duration: 0.48, delay: 0.08, ease: [0.2, 0, 0, 1] }}
+            className="flex flex-col justify-center lg:col-span-5"
+          >
+            <QuoteForm
+              selectedService={selectedService}
+              onServiceChange={onServiceChange}
+              focusTrigger={focusTrigger}
+              phoneFocusTrigger={phoneFocusTrigger}
+              onOpenPrivacy={onOpenPrivacy}
+            />
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}

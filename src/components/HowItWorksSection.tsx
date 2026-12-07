@@ -1,0 +1,282 @@
+import { useState } from 'react';
+import { Check, ArrowUpRight } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { PROCESS_STEPS } from '../data/landingData';
+
+interface HowItWorksSectionProps {
+  onJumpToForm: () => void;
+}
+
+function StepBlueprintGraphic({ stepIndex }: { stepIndex: number }) {
+  const prefersReduced = useReducedMotion();
+
+  if (stepIndex === 0) {
+    return (
+      <svg
+        viewBox="0 0 360 130"
+        className="w-full h-auto"
+        role="img"
+        aria-label="Schema fase 1: richiesta e pianificazione zona in Ticino"
+      >
+        <rect x="8" y="10" width="344" height="110" rx="4" fill="#fefdfc" stroke="#ccc094" />
+        <line x1="36" y1="65" x2="324" y2="65" stroke="#ccc094" strokeWidth="1.5" strokeDasharray="4 4" />
+        {[
+          { x: 64, label: 'Mendrisio' },
+          { x: 140, label: 'Lugano' },
+          { x: 218, label: 'Locarno' },
+          { x: 296, label: 'Bellinzona' },
+        ].map((node, i) => (
+          <g key={node.label}>
+            <motion.circle
+              cx={node.x}
+              cy="65"
+              r={i === 1 ? 9 : 6}
+              fill={i === 1 ? '#ffde3c' : '#312e1e'}
+              initial={prefersReduced ? false : { scale: 0.7, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.25, delay: i * 0.06, ease: [0.2, 0, 0, 1] }}
+            />
+            <text
+              x={node.x}
+              y="95"
+              textAnchor="middle"
+              fill="#1a190e"
+              fontSize="11"
+              fontWeight="700"
+              fontFamily="Sarabun, sans-serif"
+            >
+              {node.label}
+            </text>
+          </g>
+        ))}
+        <text
+          x="24"
+          y="32"
+          fill="#6a6961"
+          fontSize="11"
+          fontWeight="700"
+          fontFamily="Sarabun, sans-serif"
+        >
+          PIANIFICAZIONE SOPRALLUOGHI CANTON TICINO
+        </text>
+      </svg>
+    );
+  }
+
+  if (stepIndex === 1) {
+    return (
+      <svg
+        viewBox="0 0 360 130"
+        className="w-full h-auto"
+        role="img"
+        aria-label="Schema fase 2: rilievo tecnico misure del vano finestra"
+      >
+        <rect x="8" y="10" width="344" height="110" rx="4" fill="#fefdfc" stroke="#ccc094" />
+        <rect x="74" y="30" width="108" height="72" fill="none" stroke="#1a190e" strokeWidth="2.5" />
+        <rect x="84" y="40" width="88" height="52" fill="#f5f5f5" stroke="#6a6961" strokeWidth="1" />
+        <line x1="128" y1="40" x2="128" y2="92" stroke="#1a190e" strokeWidth="1.5" />
+        {/* Dimension arrows */}
+        <line x1="74" y1="22" x2="182" y2="22" stroke="#1a190e" strokeWidth="1.5" />
+        <line x1="74" y1="18" x2="74" y2="26" stroke="#1a190e" strokeWidth="1.5" />
+        <line x1="182" y1="18" x2="182" y2="26" stroke="#1a190e" strokeWidth="1.5" />
+        <rect x="208" y="36" width="122" height="22" rx="3" fill="#ffde3c" />
+        <text
+          x="269"
+          y="51"
+          textAnchor="middle"
+          fill="#1a190e"
+          fontSize="11"
+          fontWeight="800"
+          fontFamily="Sarabun, sans-serif"
+        >
+          RILIEVO LASER
+        </text>
+        <text
+          x="208"
+          y="76"
+          fill="#312e1e"
+          fontSize="11"
+          fontWeight="600"
+          fontFamily="Sarabun, sans-serif"
+        >
+          Quota luce, spessori e
+        </text>
+        <text
+          x="208"
+          y="92"
+          fill="#312e1e"
+          fontSize="11"
+          fontWeight="600"
+          fontFamily="Sarabun, sans-serif"
+        >
+          verifica fissaggio muro
+        </text>
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 360 130"
+      className="w-full h-auto"
+      role="img"
+      aria-label="Schema fase 3: posa stratificata e sigillatura perimetrale"
+    >
+      <rect x="8" y="10" width="344" height="110" rx="4" fill="#fefdfc" stroke="#ccc094" />
+      <rect x="34" y="34" width="76" height="62" rx="3" fill="#312e1e" />
+      <text x="72" y="69" textAnchor="middle" fill="#fefdfc" fontSize="11" fontWeight="700" fontFamily="Sarabun, sans-serif">
+        1. Protezione
+      </text>
+      <rect x="142" y="34" width="76" height="62" rx="3" fill="#ffde3c" />
+      <text x="180" y="69" textAnchor="middle" fill="#1a190e" fontSize="11" fontWeight="800" fontFamily="Sarabun, sans-serif">
+        2. Posa &amp; Sigillo
+      </text>
+      <rect x="250" y="34" width="76" height="62" rx="3" fill="#f5f5f5" stroke="#1a190e" strokeWidth="1.5" />
+      <text x="288" y="69" textAnchor="middle" fill="#1a190e" fontSize="11" fontWeight="700" fontFamily="Sarabun, sans-serif">
+        3. Collaudo
+      </text>
+      <line x1="112" y1="65" x2="138" y2="65" stroke="#1a190e" strokeWidth="2" />
+      <line x1="220" y1="65" x2="246" y2="65" stroke="#1a190e" strokeWidth="2" />
+    </svg>
+  );
+}
+
+export function HowItWorksSection({ onJumpToForm }: HowItWorksSectionProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const prefersReduced = useReducedMotion();
+  const currentStep = PROCESS_STEPS[activeIndex];
+
+  return (
+    <section
+      id="come-funziona"
+      className="border-t border-[#ccc094]/40 bg-[#fefdfc] py-[72px] sm:py-[88px]"
+    >
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+        <div className="max-w-[680px]">
+          <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#6a6961]">
+            Metodo di lavoro
+          </p>
+          <h2 className="mt-2 text-balance text-[32px] font-semibold leading-[1.15] tracking-[-0.01em] text-[#1a190e] sm:text-[38px]">
+            Dalla tua richiesta alla posa finita,{' '}
+            <span className="font-extrabold">in tre passaggi chiari</span>
+          </h2>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+          {/* Left Column: Sequential 3-step selector */}
+          <div className="flex flex-col justify-between gap-3 lg:col-span-5" role="tablist" aria-label="Fasi del servizio">
+            {PROCESS_STEPS.map((step, index) => {
+              const isActive = activeIndex === index;
+              return (
+                <button
+                  key={step.number}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveIndex(index)}
+                  className={`relative flex w-full items-start gap-4 rounded-[4px] border p-5 text-left transition-colors duration-200 cursor-pointer ${
+                    isActive
+                      ? 'border-[#1a190e] bg-[#f5f5f5]'
+                      : 'border-[#ccc094]/60 bg-[#fefdfc] hover:bg-[#f5f5f5]/60'
+                  }`}
+                >
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] text-[14px] font-extrabold tabular-nums transition-colors duration-200 ${
+                      isActive
+                        ? 'bg-[#ffde3c] text-[#1a190e]'
+                        : 'bg-[#312e1e] text-[#fefdfc]'
+                    }`}
+                  >
+                    {step.number}
+                  </span>
+                  <div>
+                    <h3 className="text-[18px] font-bold leading-[1.3] text-[#1a190e]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-1 text-[14px] leading-[1.5] text-[#6a6961]">
+                      {step.subtitle}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right Column: Animated technical detail panel */}
+          <div className="lg:col-span-7">
+            <div className="flex h-full flex-col justify-between rounded-[6px] bg-[#f5f5f5] p-6 sm:p-8">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentStep.number}
+                  role="tabpanel"
+                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: 10 }}
+                  animate={prefersReduced ? { opacity: 1 } : { opacity: 1, x: 0 }}
+                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -8 }}
+                  transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
+                >
+                  <div className="flex items-center justify-between gap-4 border-b border-[#ccc094]/50 pb-4">
+                    <div>
+                      <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#6a6961]">
+                        Fase {currentStep.number}
+                      </span>
+                      <h3 className="mt-0.5 text-[22px] font-extrabold leading-[1.25] text-[#1a190e]">
+                        {currentStep.title}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <p className="mt-4 text-[16px] leading-[1.65] text-[#312e1e]">
+                    {currentStep.description}
+                  </p>
+
+                  {/* Visual architectural schematic */}
+                  <div className="mt-5">
+                    <StepBlueprintGraphic stepIndex={activeIndex} />
+                  </div>
+
+                  <ul className="mt-5 space-y-2.5">
+                    {currentStep.deliverables.map((item, idx) => (
+                      <motion.li
+                        key={item}
+                        initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                        animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.22,
+                          delay: prefersReduced ? 0 : 0.06 + idx * 0.05,
+                          ease: [0.2, 0, 0, 1],
+                        }}
+                        className="flex items-start gap-2.5 text-[14px] leading-[1.55] text-[#1a190e]"
+                      >
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] bg-[#ffde3c]">
+                          <Check className="h-3.5 w-3.5 text-[#1a190e]" strokeWidth={2.5} aria-hidden="true" />
+                        </span>
+                        <span>{item}</span>
+                      </motion.li>
+                    ))}
+                  </ul>
+                </motion.div>
+              </AnimatePresence>
+
+              <div className="mt-6 flex flex-col gap-4 border-t border-[#ccc094]/50 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-[13px] font-semibold text-[#6a6961]">
+                  {currentStep.homeownerNote}
+                </p>
+                <motion.button
+                  type="button"
+                  onClick={onJumpToForm}
+                  whileHover={prefersReduced ? undefined : { y: -1 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+                  transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
+                  className="inline-flex h-[48px] items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-5 text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.12)] transition-colors duration-200 hover:bg-[#f2cf2a] whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>Prenota il sopralluogo</span>
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                </motion.button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
