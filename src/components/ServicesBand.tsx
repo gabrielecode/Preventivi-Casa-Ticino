@@ -37,82 +37,24 @@ export function ServicesBand({
   return (
     <section id="servizi" className="bg-[#f5f5f5] py-[72px] sm:py-[88px]">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        {/* Two-column split: on mobile, right column stacks above left rail */}
-        <div className="flex flex-col-reverse gap-8 lg:grid lg:grid-cols-12 lg:items-start lg:gap-8">
-          {/* Left Rail (4 columns) */}
-          <aside className="lg:col-span-4 space-y-6">
-            <div className="overflow-hidden rounded-[6px] bg-[#312e1e]">
-              {failedImages.craftsman ? (
-                <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-[#312e1e] p-6 text-center text-[#ccc094]">
-                  <ImageOff className="h-7 w-7" strokeWidth={2} aria-hidden="true" />
-                  <span className="text-[13px] font-semibold">
-                    Installatori partner in tutto il Ticino
-                  </span>
-                </div>
-              ) : (
-                <img
-                  src={CRAFTSMAN_IMAGE}
-                  alt="Installatore partner durante il rilievo misure di una finestra in Ticino"
-                  referrerPolicy="no-referrer"
-                  onError={() => markImageFailed('craftsman')}
-                  className="aspect-[4/3] w-full object-cover"
-                />
-              )}
-            </div>
-
-            <div className="rounded-[6px] bg-white p-6 shadow-[0_2px_8px_rgba(26,25,14,0.08)]">
-              <h3 className="text-[18px] font-bold leading-[1.3] text-[#1a190e]">
-                Preventivo gratuito da installatori della tua zona
-              </h3>
-              <p className="mt-2.5 text-[14px] leading-[1.6] text-[#6a6961]">
-                La tua richiesta viene trasmessa a un installatore partner competente nella tua
-                area, che ti contatterà per valutare l’intervento e formulare un’offerta diretta e
-                senza impegno.
-              </p>
-
-              <div className="mt-5 space-y-3">
-                <motion.button
-                  type="button"
-                  onClick={() => onSelectServiceAndJump(selectedService)}
-                  whileHover={prefersReduced ? undefined : { y: -1 }}
-                  whileTap={prefersReduced ? undefined : { scale: 0.97 }}
-                  transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
-                  className="flex h-[56px] w-full items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-5 text-[16px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.12)] transition-colors duration-200 hover:bg-[#f2cf2a] hover:shadow-[0_4px_12px_rgba(26,25,14,0.16)] cursor-pointer"
-                >
-                  <span>Compila il modulo ora</span>
-                  <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                </motion.button>
-
-                <motion.button
-                  type="button"
-                  onClick={onJumpToPhone}
-                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  transition={{ duration: 0.14, ease: [0.2, 0, 0, 1] }}
-                  className="flex h-[52px] w-full items-center justify-center gap-2 rounded-[4px] border border-[#ccc094] bg-white px-5 text-[15px] font-semibold text-[#1a190e] transition-colors duration-200 hover:bg-[#f5f5f5] cursor-pointer"
-                >
-                  <PhoneCall className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                  <span>Chiedi di essere richiamato</span>
-                </motion.button>
-              </div>
-            </div>
-          </aside>
-
-          {/* Right Column (8 columns) */}
-          <div className="lg:col-span-8">
+        {/* Two-column split: main column first in DOM for h2 -> h3 hierarchy, visually placed right on desktop */}
+        <div className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:items-start lg:gap-8">
+          {/* Main Column (8 columns, visually right on desktop) */}
+          <div className="lg:order-2 lg:col-span-8">
             <h2 className="text-balance text-[32px] font-semibold leading-[1.15] tracking-[-0.01em] text-[#1a190e] sm:text-[38px]">
-              Richiedi un preventivo su misura per{' '}
+              Soluzioni su misura per{' '}
               <span className="font-extrabold">
-                serramenti, porte, parapetti, tende, pergole e zanzariere
+                finestre, serramenti, persiane, porte, tende e pergole
               </span>
             </h2>
 
             <p className="mt-3 max-w-[65ch] text-[15px] leading-[1.6] text-[#6a6961]">
-              Ogni progetto viene valutato direttamente da installatori selezionati in Ticino, in
-              base alle misure reali dell’immobile, all’esposizione e alle caratteristiche
-              dell’edificio.
+              Riduci i consumi di riscaldamento, proteggi la tua abitazione dal rumore e valorizza
+              gli spazi esterni. Confronta fino a 3 offerte dirette di installatori qualificati in
+              Ticino, pronti a valutare anche eventuali incentivi cantonali applicabili.
             </p>
 
-            {/* Vertical stack of 4 service rows */}
+            {/* Vertical stack of service rows */}
             <div className="mt-7 space-y-4">
               {SERVICES.map((service, idx) => {
                 const isExpanded = expandedId === service.id;
@@ -142,6 +84,8 @@ export function ServicesBand({
                           <img
                             src={service.image}
                             alt={service.imageAlt}
+                            loading="lazy"
+                            decoding="async"
                             referrerPolicy="no-referrer"
                             onError={() => markImageFailed(service.id)}
                             className="h-[72px] w-[72px] object-cover"
@@ -175,7 +119,7 @@ export function ServicesBand({
                               <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
                             )}
                             <span>
-                              {isSelected ? 'Selezionato nel modulo' : 'Richiedi per questo servizio'}
+                              {isSelected ? 'Selezionato nel modulo' : 'Richiedi preventivo gratuito'}
                             </span>
                           </motion.button>
 
@@ -187,7 +131,7 @@ export function ServicesBand({
                             aria-expanded={isExpanded}
                             className="inline-flex h-[40px] items-center gap-1.5 rounded-[4px] border border-[#ccc094] bg-white px-3.5 text-[13px] font-semibold text-[#1a190e] transition-colors duration-200 hover:bg-[#f5f5f5] whitespace-nowrap shrink-0 cursor-pointer"
                           >
-                            <span>{isExpanded ? 'Chiudi dettagli' : 'Dettagli tecnici'}</span>
+                            <span>{isExpanded ? 'Chiudi vantaggi' : 'Vantaggi e specifiche'}</span>
                             <ChevronDown
                               className={`h-4 w-4 transition-transform duration-200 ${
                                 isExpanded ? 'rotate-180' : ''
@@ -248,6 +192,66 @@ export function ServicesBand({
               })}
             </div>
           </div>
+
+          {/* Left Rail (4 columns, visually left on desktop) */}
+          <aside className="lg:order-1 lg:col-span-4 space-y-6">
+            <div className="overflow-hidden rounded-[6px] bg-[#312e1e]">
+              {failedImages.craftsman ? (
+                <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-[#312e1e] p-6 text-center text-[#ccc094]">
+                  <ImageOff className="h-7 w-7" strokeWidth={2} aria-hidden="true" />
+                  <span className="text-[13px] font-semibold">
+                    Installatori qualificati in tutto il Ticino
+                  </span>
+                </div>
+              ) : (
+                <img
+                  src={CRAFTSMAN_IMAGE}
+                  alt="Installatore locale qualificato durante il rilievo misure per finestre e persiane a Lugano, Canton Ticino"
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() => markImageFailed('craftsman')}
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              )}
+            </div>
+
+            <div className="rounded-[6px] bg-white p-6 shadow-[0_2px_8px_rgba(26,25,14,0.08)]">
+              <h3 className="text-[18px] font-bold leading-[1.3] text-[#1a190e]">
+                Confronta fino a 3 preventivi da artigiani del Ticino
+              </h3>
+              <p className="mt-2.5 text-[14px] leading-[1.6] text-[#6a6961]">
+                Risparmia tempo e denaro: inoltriamo la tua richiesta a installatori qualificati
+                della tua zona per offrirti sopralluogo gratuito e un’offerta chiara in 24h, senza
+                impegno.
+              </p>
+
+              <div className="mt-5 space-y-3">
+                <motion.button
+                  type="button"
+                  onClick={() => onSelectServiceAndJump(selectedService)}
+                  whileHover={prefersReduced ? undefined : { y: -1 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+                  transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
+                  className="flex h-[56px] w-full items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-5 text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.12)] transition-colors duration-200 hover:bg-[#f2cf2a] hover:shadow-[0_4px_12px_rgba(26,25,14,0.16)] cursor-pointer"
+                >
+                  <span>Ricevi 3 preventivi gratuiti in 24h</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+                </motion.button>
+
+                <motion.button
+                  type="button"
+                  onClick={onJumpToPhone}
+                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                  transition={{ duration: 0.14, ease: [0.2, 0, 0, 1] }}
+                  className="flex h-[52px] w-full items-center justify-center gap-2 rounded-[4px] border border-[#ccc094] bg-white px-5 text-[15px] font-semibold text-[#1a190e] transition-colors duration-200 hover:bg-[#f5f5f5] cursor-pointer"
+                >
+                  <PhoneCall className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  <span>Fatti richiamare gratuitamente</span>
+                </motion.button>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>

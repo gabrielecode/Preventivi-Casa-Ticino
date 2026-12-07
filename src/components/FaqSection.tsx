@@ -24,13 +24,13 @@ export function FaqSection({ onJumpToForm }: FaqSectionProps) {
               Domande frequenti
             </p>
             <h2 className="mt-2 text-balance text-[32px] font-semibold leading-[1.15] tracking-[-0.01em] text-[#1a190e] sm:text-[36px]">
-              Risposte pratiche per{' '}
-              <span className="font-extrabold">proprietari in Ticino</span>
+              Tutto quello che devi sapere{' '}
+              <span className="font-extrabold">prima di ristrutturare in Ticino</span>
             </h2>
             <p className="mt-3 text-[15px] leading-[1.6] text-[#6a6961]">
-              Hai una situazione particolare legata a nuclei storici, facciate in sasso o
-              sostituzioni parziali? Indicalo nelle note del modulo e ti rispondiamo prima della
-              visita.
+              Tempi di posa, incentivi cantonali, garanzia svizzera o smaltimento dei vecchi
+              infissi: trovi qui le risposte chiare. Se hai un edificio in nucleo storico o esigenze
+              particolari, indicalo nelle note del modulo.
             </p>
             <motion.button
               type="button"
@@ -40,7 +40,7 @@ export function FaqSection({ onJumpToForm }: FaqSectionProps) {
               transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
               className="mt-6 inline-flex h-[52px] items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-6 text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.12)] transition-colors duration-200 hover:bg-[#f2cf2a] cursor-pointer"
             >
-              <span>Scrivi la tua richiesta</span>
+              <span>Ricevi 3 preventivi gratuiti in 24h</span>
               <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </motion.button>
           </div>
@@ -54,23 +54,25 @@ export function FaqSection({ onJumpToForm }: FaqSectionProps) {
                   key={item.id}
                   className="rounded-[4px] bg-white shadow-[0_2px_8px_rgba(26,25,14,0.06)]"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setOpenId(isOpen ? null : item.id)}
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
-                  >
-                    <span className="text-[17px] font-bold leading-[1.35] text-[#1a190e]">
-                      {item.question}
-                    </span>
-                    <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#1a190e] transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                      strokeWidth={2}
-                      aria-hidden="true"
-                    />
-                  </button>
+                  <h3 className="m-0">
+                    <button
+                      type="button"
+                      onClick={() => setOpenId(isOpen ? null : item.id)}
+                      aria-expanded={isOpen}
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
+                    >
+                      <span className="text-[17px] font-bold leading-[1.35] text-[#1a190e]">
+                        {item.question}
+                      </span>
+                      <ChevronDown
+                        className={`h-5 w-5 shrink-0 text-[#1a190e] transition-transform duration-200 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </h3>
 
                   <AnimatePresence initial={false}>
                     {isOpen && (

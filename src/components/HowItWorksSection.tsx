@@ -154,11 +154,11 @@ export function HowItWorksSection({ onJumpToForm }: HowItWorksSectionProps) {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div className="max-w-[680px]">
           <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#6a6961]">
-            Metodo di lavoro
+            Come funziona in Ticino
           </p>
           <h2 className="mt-2 text-balance text-[32px] font-semibold leading-[1.15] tracking-[-0.01em] text-[#1a190e] sm:text-[38px]">
-            Dalla tua richiesta al preventivo,{' '}
-            <span className="font-extrabold">in tre passaggi chiari</span>
+            Dalla richiesta ai preventivi in 24h,{' '}
+            <span className="font-extrabold">senza stress e zero impegno</span>
           </h2>
         </div>
 
@@ -269,7 +269,7 @@ export function HowItWorksSection({ onJumpToForm }: HowItWorksSectionProps) {
                   transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
                   className="inline-flex h-[48px] items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-5 text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.12)] transition-colors duration-200 hover:bg-[#f2cf2a] whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <span>Prenota il sopralluogo</span>
+                  <span>Richiedi il sopralluogo gratuito</span>
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                 </motion.button>
               </div>

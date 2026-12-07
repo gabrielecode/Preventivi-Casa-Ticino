@@ -261,10 +261,10 @@ export function QuoteForm({
     >
       <div className="mb-5 border-b border-[#ccc094]/50 pb-4">
         <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#6a6961]">
-          Preventivo gratuito in Ticino
+          Gratis · Risposta in 24h · Zero impegno
         </p>
         <h2 className="mt-1 text-[22px] sm:text-[24px] font-extrabold leading-[1.2] tracking-[-0.01em] text-[#1a190e]">
-          Richiedi un preventivo gratuito
+          Ricevi 3 preventivi gratuiti
         </h2>
       </div>
 
@@ -485,7 +485,7 @@ export function QuoteForm({
         transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
         className="group mt-5 flex h-[56px] w-full items-center justify-center gap-2.5 rounded-[4px] bg-[#ffde3c] px-6 text-[17px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.14)] transition-colors duration-200 hover:bg-[#f2cf2a] hover:shadow-[0_6px_14px_rgba(26,25,14,0.18)] disabled:opacity-60 cursor-pointer"
       >
-        <span>{isSubmitting ? 'Invio richiesta in corso...' : 'Invia richiesta di preventivo'}</span>
+        <span>{isSubmitting ? 'Invio richiesta in corso...' : 'Ricevi 3 preventivi gratuiti in 24h'}</span>
         {!isSubmitting && (
           <ArrowRight
             className="h-5 w-5 transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)] group-hover:translate-x-1"
@@ -497,7 +497,7 @@ export function QuoteForm({
 
       <div className="mt-3 flex items-center justify-center gap-2 text-[12px] text-[#6a6961]">
         <Check className="h-3.5 w-3.5 text-[#1a190e]" strokeWidth={2.5} aria-hidden="true" />
-        <span>Richiesta gratuita e senza impegno · Contatto diretto da installatori partner</span>
+        <span>100% gratuito e senza impegno · Installatori locali qualificati in Ticino</span>
       </div>
     </form>
   );

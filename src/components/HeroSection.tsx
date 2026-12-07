@@ -39,7 +39,10 @@ export function HeroSection({
       >
         <img
           src={HERO_IMAGE}
-          alt=""
+          alt="Villa moderna nel Canton Ticino con finestre isolanti, persiane e pergola bioclimatica su misura"
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
           referrerPolicy="no-referrer"
           className="h-full w-full object-cover object-center"
         />
@@ -61,22 +64,22 @@ export function HeroSection({
             className="flex flex-col justify-center lg:col-span-7"
           >
             {/* Unboxed locality marker */}
-            <div className="mb-4 inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] text-[#fefdfc]/90">
+            <div className="mb-4 inline-flex flex-wrap items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] text-[#fefdfc]/90">
               <MapPin className="h-4 w-4 text-[#ffde3c]" strokeWidth={2} aria-hidden="true" />
               <span>Canton Ticino</span>
               <span aria-hidden="true" className="text-[#ccc094]">
                 ·
               </span>
-              <span>Da Chiasso ad Airolo</span>
+              <span>Lugano, Bellinzona, Locarno, Mendrisio e Chiasso</span>
             </div>
 
-            <h1 className="max-w-[640px] text-balance text-[40px] font-extrabold leading-[1.05] tracking-[-0.02em] text-[#fefdfc] sm:text-[52px] lg:text-[62px]">
-              Preventivi gratuiti per serramenti, porte, tende, pergole e altro in Ticino.
+            <h1 className="max-w-[650px] text-balance text-[38px] font-extrabold leading-[1.06] tracking-[-0.02em] text-[#fefdfc] sm:text-[50px] lg:text-[58px]">
+              Finestre, serramenti, persiane, tende e pergole in Canton Ticino.
             </h1>
 
             <p className="mt-5 max-w-[58ch] text-[17px] font-normal leading-[1.65] text-[#fefdfc]/90">
-              Ti mettiamo in contatto con installatori selezionati della tua zona, per casa,
-              condominio e azienda.
+              Taglia le dispersioni termiche e aumenta il comfort acustico della tua casa: ricevi
+              fino a 3 preventivi gratuiti in 24h da installatori locali qualificati, senza impegno.
             </p>
 
             {/* Quick interactive service pre-selection buttons */}
@@ -117,7 +120,7 @@ export function HeroSection({
               <span aria-hidden="true" className="text-[#ccc094]/50">
                 |
               </span>
-              <span>Richiesta gratuita e senza impegno</span>
+              <span>Sopralluogo gratuito · Risparmio energetico e zero impegno</span>
             </div>
           </motion.div>
 

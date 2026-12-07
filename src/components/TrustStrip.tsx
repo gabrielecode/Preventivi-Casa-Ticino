@@ -4,19 +4,19 @@ import { motion, useReducedMotion } from 'motion/react';
 const TRUST_ITEMS = [
   {
     icon: Compass,
-    label: 'Richiesta gratuita',
+    label: 'Risposta garantita entro 24h',
   },
   {
     icon: Ruler,
-    label: 'Installatori partner in tutto il Ticino',
+    label: 'Installatori locali in tutto il Ticino',
   },
   {
     icon: Wrench,
-    label: 'Preventivo scritto diretto',
+    label: 'Sopralluogo e preventivi gratuiti in CHF',
   },
   {
     icon: ShieldCheck,
-    label: 'Nessun vincolo',
+    label: 'Garanzia svizzera · Zero impegno',
   },
 ];
 
