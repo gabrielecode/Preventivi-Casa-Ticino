@@ -1,12 +1,18 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
+import { type ServiceOptionId } from '../data/landingData';
 
 interface FooterSectionProps {
+  selectedService: ServiceOptionId;
   onJumpToForm: () => void;
   onOpenPrivacy: () => void;
 }
 
-export function FooterSection({ onJumpToForm, onOpenPrivacy }: FooterSectionProps) {
+export function FooterSection({
+  selectedService,
+  onJumpToForm,
+  onOpenPrivacy,
+}: FooterSectionProps) {
   const prefersReduced = useReducedMotion();
 
   return (
@@ -86,6 +92,17 @@ export function FooterSection({ onJumpToForm, onOpenPrivacy }: FooterSectionProp
               <span>Richiedi preventivo</span>
               <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </motion.button>
+            <div className="mt-3">
+              <a
+                href={`mailto:info@sititicino.ch?subject=${encodeURIComponent(
+                  'Richiesta preventivo – ' + selectedService
+                )}`}
+                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#ffde3c] underline underline-offset-[3px] transition-colors duration-200 hover:text-[#f2cf2a]"
+              >
+                <Mail className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                <span>Scrivici via email</span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -98,7 +115,15 @@ export function FooterSection({ onJumpToForm, onOpenPrivacy }: FooterSectionProp
             Informativa sulla privacy (LPD — Svizzera)
           </h3>
           <p className="mt-2 max-w-[92ch] text-[13px] leading-[1.65] text-[#ccc094]">
-            Titolare del trattamento: [RAGIONE SOCIALE / NOME], [INDIRIZZO], [EMAIL]. I dati
+            Titolare del trattamento: Connect & Create di G. Sestito, Morbio Inferiore (TI),
+            Svizzera,{' '}
+            <a
+              href="mailto:info@sititicino.ch"
+              className="underline underline-offset-[2px] transition-colors duration-200 hover:text-[#ffde3c]"
+            >
+              info@sititicino.ch
+            </a>
+            . I dati
             inseriti nel modulo (servizio, nome, telefono, Comune o NPA, e-mail e note) sono
             comunicati a installatori partner selezionati per zona e servizio, solo per preventivo e
             sopralluogo, in conformità alla Legge federale sulla protezione dei dati (LPD). Il sito

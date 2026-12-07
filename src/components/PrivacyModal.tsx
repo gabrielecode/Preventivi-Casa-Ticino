@@ -72,8 +72,17 @@ export function PrivacyModal({ open, onClose }: PrivacyModalProps) {
                 <h3 className="text-[15px] font-bold text-[#1a190e]">1. Titolare del trattamento</h3>
                 <p className="mt-1">
                   Il titolare del trattamento dei dati raccolti tramite Preventivi Casa Ticino è{' '}
-                  <strong>[RAGIONE SOCIALE / NOME]</strong>, con sede in{' '}
-                  <strong>[INDIRIZZO]</strong>, e-mail <strong>[EMAIL]</strong>, nel rispetto della
+                  <strong>Connect & Create di G. Sestito</strong>, con sede in{' '}
+                  <strong>Morbio Inferiore (TI), Svizzera</strong>, e-mail{' '}
+                  <strong>
+                    <a
+                      href="mailto:info@sititicino.ch"
+                      className="underline underline-offset-[2px] hover:text-[#1a190e]"
+                    >
+                      info@sititicino.ch
+                    </a>
+                  </strong>
+                  , nel rispetto della
                   Legge federale svizzera sulla protezione dei dati (LPD).
                 </p>
               </div>
@@ -120,7 +129,15 @@ export function PrivacyModal({ open, onClose }: PrivacyModalProps) {
                 <p className="mt-1">
                   In conformità alla LPD, puoi esercitare in qualsiasi momento i diritti di accesso,
                   rettifica e cancellazione dei tuoi dati scrivendo a{' '}
-                  <strong>[EMAIL]</strong>.
+                  <strong>
+                    <a
+                      href="mailto:info@sititicino.ch"
+                      className="underline underline-offset-[2px] hover:text-[#1a190e]"
+                    >
+                      info@sititicino.ch
+                    </a>
+                  </strong>
+                  .
                 </p>
               </div>
             </div>

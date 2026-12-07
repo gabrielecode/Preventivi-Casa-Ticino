@@ -4,19 +4,19 @@ import { motion, useReducedMotion } from 'motion/react';
 const TRUST_ITEMS = [
   {
     icon: Compass,
-    label: 'Sopralluoghi in tutto il Ticino',
+    label: 'Richiesta gratuita',
   },
   {
     icon: Ruler,
-    label: 'Rilievo misure al millimetro',
+    label: 'Installatori partner in tutto il Ticino',
   },
   {
     icon: Wrench,
-    label: 'Posa con squadra interna',
+    label: 'Preventivo scritto diretto',
   },
   {
     icon: ShieldCheck,
-    label: 'Smaltimento vecchi telai incluso',
+    label: 'Nessun vincolo',
   },
 ];
 

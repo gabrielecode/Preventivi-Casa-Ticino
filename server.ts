@@ -191,7 +191,7 @@ async function startServer() {
           to: [leadToEmail],
           ...(email ? { reply_to: sanitizeHeaderText(email) } : {}),
           subject: sanitizeHeaderText(
-            `[${referenceCode}] Nuova richiesta: ${serviceType} (${cityZip})`
+            `[LEAD] ${serviceType} – ${cityZip} – ${referenceCode}`
           ),
           text: textBody,
           html: htmlBody,

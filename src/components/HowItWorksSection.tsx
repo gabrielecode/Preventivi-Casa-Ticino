@@ -57,7 +57,7 @@ function StepBlueprintGraphic({ stepIndex }: { stepIndex: number }) {
           fontWeight="700"
           fontFamily="Sarabun, sans-serif"
         >
-          PIANIFICAZIONE SOPRALLUOGHI CANTON TICINO
+          RICHIESTE IN TUTTO IL CANTON TICINO
         </text>
       </svg>
     );
@@ -69,7 +69,7 @@ function StepBlueprintGraphic({ stepIndex }: { stepIndex: number }) {
         viewBox="0 0 360 130"
         className="w-full h-auto"
         role="img"
-        aria-label="Schema fase 2: rilievo tecnico misure del vano finestra"
+        aria-label="Schema fase 2: sopralluogo e valutazione tecnica del vano"
       >
         <rect x="8" y="10" width="344" height="110" rx="4" fill="#fefdfc" stroke="#ccc094" />
         <rect x="74" y="30" width="108" height="72" fill="none" stroke="#1a190e" strokeWidth="2.5" />
@@ -89,7 +89,7 @@ function StepBlueprintGraphic({ stepIndex }: { stepIndex: number }) {
           fontWeight="800"
           fontFamily="Sarabun, sans-serif"
         >
-          RILIEVO LASER
+          SOPRALLUOGO
         </text>
         <text
           x="208"
@@ -99,7 +99,7 @@ function StepBlueprintGraphic({ stepIndex }: { stepIndex: number }) {
           fontWeight="600"
           fontFamily="Sarabun, sans-serif"
         >
-          Quota luce, spessori e
+          Valutazione tecnica e
         </text>
         <text
           x="208"
@@ -109,7 +109,7 @@ function StepBlueprintGraphic({ stepIndex }: { stepIndex: number }) {
           fontWeight="600"
           fontFamily="Sarabun, sans-serif"
         >
-          verifica fissaggio muro
+          verifica delle misure
         </text>
       </svg>
     );
@@ -120,20 +120,20 @@ function StepBlueprintGraphic({ stepIndex }: { stepIndex: number }) {
       viewBox="0 0 360 130"
       className="w-full h-auto"
       role="img"
-      aria-label="Schema fase 3: posa stratificata e sigillatura perimetrale"
+      aria-label="Schema fase 3: richiesta, sopralluogo e preventivo diretto"
     >
       <rect x="8" y="10" width="344" height="110" rx="4" fill="#fefdfc" stroke="#ccc094" />
       <rect x="34" y="34" width="76" height="62" rx="3" fill="#312e1e" />
       <text x="72" y="69" textAnchor="middle" fill="#fefdfc" fontSize="11" fontWeight="700" fontFamily="Sarabun, sans-serif">
-        1. Protezione
+        1. Richiesta
       </text>
       <rect x="142" y="34" width="76" height="62" rx="3" fill="#ffde3c" />
       <text x="180" y="69" textAnchor="middle" fill="#1a190e" fontSize="11" fontWeight="800" fontFamily="Sarabun, sans-serif">
-        2. Posa &amp; Sigillo
+        2. Sopralluogo
       </text>
       <rect x="250" y="34" width="76" height="62" rx="3" fill="#f5f5f5" stroke="#1a190e" strokeWidth="1.5" />
       <text x="288" y="69" textAnchor="middle" fill="#1a190e" fontSize="11" fontWeight="700" fontFamily="Sarabun, sans-serif">
-        3. Collaudo
+        3. Preventivo
       </text>
       <line x1="112" y1="65" x2="138" y2="65" stroke="#1a190e" strokeWidth="2" />
       <line x1="220" y1="65" x2="246" y2="65" stroke="#1a190e" strokeWidth="2" />
@@ -157,7 +157,7 @@ export function HowItWorksSection({ onJumpToForm }: HowItWorksSectionProps) {
             Metodo di lavoro
           </p>
           <h2 className="mt-2 text-balance text-[32px] font-semibold leading-[1.15] tracking-[-0.01em] text-[#1a190e] sm:text-[38px]">
-            Dalla tua richiesta alla posa finita,{' '}
+            Dalla tua richiesta al preventivo,{' '}
             <span className="font-extrabold">in tre passaggi chiari</span>
           </h2>
         </div>

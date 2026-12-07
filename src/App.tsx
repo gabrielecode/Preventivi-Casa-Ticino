@@ -17,7 +17,7 @@ import { PrivacyModal } from './components/PrivacyModal';
 
 export default function App() {
   const [selectedService, setSelectedService] = useState<ServiceOptionId>(
-    'Finestre e portefinestre'
+    'Serramenti e finestre'
   );
   const [focusTrigger, setFocusTrigger] = useState(0);
   const [phoneFocusTrigger, setPhoneFocusTrigger] = useState(0);
@@ -64,6 +64,7 @@ export default function App() {
           <FaqSection onJumpToForm={() => scrollToForm(false)} />
         </main>
         <FooterSection
+          selectedService={selectedService}
           onJumpToForm={() => scrollToForm(false)}
           onOpenPrivacy={() => setPrivacyOpen(true)}
         />
