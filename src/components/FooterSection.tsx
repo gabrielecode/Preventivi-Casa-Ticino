@@ -87,6 +87,15 @@ export function FooterSection({
                     Politica editoriale
                   </a>
                 </li>
+                <li>
+                  <a
+                    href="/per-installatori"
+                    onClick={(e) => handleRouteLink(e, '/per-installatori')}
+                    className="inline-block py-0.5 text-[#fefdfc] transition-colors duration-200 hover:text-[#ffde3c]"
+                  >
+                    Sei un installatore? Candidati
+                  </a>
+                </li>
               </ul>
             </div>
 

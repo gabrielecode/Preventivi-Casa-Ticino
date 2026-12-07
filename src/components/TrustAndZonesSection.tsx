@@ -7,6 +7,7 @@ import {
   Check,
   UserCheck,
   ArrowRight,
+  Briefcase,
 } from 'lucide-react';
 import { SIA_STANDARDS, TECHNICAL_SPECS, TICINO_CITIES } from '../data/localPagesData';
 
@@ -260,6 +261,32 @@ export function TrustAndZonesSection({
               <span>{copied ? 'Copiato' : 'Copia link'}</span>
             </button>
           </div>
+        </div>
+
+        {/* 5. Banner per installatori */}
+        <div className="flex flex-col gap-4 rounded-[6px] bg-[#312e1e] p-5 text-[#fefdfc] sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="flex items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-[#ffde3c] text-[#1a190e]">
+              <Briefcase className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+            </div>
+            <div>
+              <p className="text-[15px] sm:text-[16px] font-bold leading-[1.35] text-[#fefdfc]">
+                Sei un installatore in Ticino? Candidati per ricevere richieste di preventivo
+              </p>
+              <p className="mt-1 text-[13px] leading-[1.5] text-[#fefdfc]/80">
+                Collabora con il nostro portale per coprire le tue zone tra Lugano, Bellinzona,
+                Locarno, Mendrisio e Chiasso.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('/per-installatori')}
+            className="inline-flex min-h-[44px] w-full sm:w-auto shrink-0 items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-4 py-2 text-[14px] font-bold text-[#1a190e] transition-colors duration-150 hover:bg-[#f2cf2a] cursor-pointer whitespace-nowrap"
+          >
+            <span>Scopri come candidarti</span>
+            <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

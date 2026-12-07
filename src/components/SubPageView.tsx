@@ -510,8 +510,18 @@ export function SubPageView({
           Contatti e sede operativa in Ticino
         </h1>
         <p className="mt-4 text-[16px] leading-[1.65] text-[#312e1e]">
-          Hai domande su una richiesta inviata, vuoi segnalare un partner oppure collaborare come
-          installatore in Canton Ticino? Scrivici usando i recapiti ufficiali qui sotto.
+          Hai domande su una richiesta inviata, vuoi segnalare un partner oppure collaborare come{' '}
+          <a
+            href="/per-installatori"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/per-installatori');
+            }}
+            className="font-bold text-[#1a190e] underline underline-offset-[3px] hover:text-[#6a6961]"
+          >
+            installatore in Canton Ticino
+          </a>
+          ? Scrivici usando i recapiti ufficiali qui sotto.
         </p>
 
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">

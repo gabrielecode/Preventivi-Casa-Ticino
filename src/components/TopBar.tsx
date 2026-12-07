@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { href: '/#normative-e-zone', path: '/', hash: '#normative-e-zone', label: 'Zone e SIA' },
   { href: '/#domande', path: '/', hash: '#domande', label: 'Domande' },
   { href: '/chi-siamo', path: '/chi-siamo', label: 'Chi siamo' },
+  { href: '/per-installatori', path: '/per-installatori', label: 'Per installatori' },
   { href: '/contatti', path: '/contatti', label: 'Contatti' },
 ];
 
@@ -73,7 +74,7 @@ export function TopBar({ currentPath, onNavigate, onJumpToForm }: TopBarProps) {
         {/* Zone 2: Clean single-line navigation */}
         <nav
           aria-label="Navigazione principale"
-          className="hidden md:flex items-center gap-5 lg:gap-7"
+          className="hidden lg:flex items-center gap-5 xl:gap-7"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -111,7 +112,7 @@ export function TopBar({ currentPath, onNavigate, onJumpToForm }: TopBarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Chiudi menu' : 'Apri menu'}
-            className="inline-flex md:hidden h-[44px] w-[44px] items-center justify-center rounded-[4px] border border-[#ccc094]/60 text-[#1a190e] hover:bg-[#f5f5f5] cursor-pointer"
+            className="inline-flex lg:hidden h-[44px] w-[44px] items-center justify-center rounded-[4px] border border-[#ccc094]/60 text-[#1a190e] hover:bg-[#f5f5f5] cursor-pointer"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
@@ -130,7 +131,7 @@ export function TopBar({ currentPath, onNavigate, onJumpToForm }: TopBarProps) {
             animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
-            className="md:hidden border-b border-[#ccc094]/60 bg-[#fefdfc] px-4 py-4 shadow-[0_8px_20px_rgba(26,25,14,0.1)]"
+            className="lg:hidden border-b border-[#ccc094]/60 bg-[#fefdfc] px-4 py-4 shadow-[0_8px_20px_rgba(26,25,14,0.1)]"
           >
             <nav aria-label="Menu mobile" className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => (

@@ -15,6 +15,7 @@ import { HowItWorksSection } from './components/HowItWorksSection';
 import { TrustAndZonesSection } from './components/TrustAndZonesSection';
 import { FaqSection } from './components/FaqSection';
 import { SubPageView } from './components/SubPageView';
+import { InstallerPage } from './components/InstallerPage';
 import { FooterSection } from './components/FooterSection';
 import { PrivacyModal } from './components/PrivacyModal';
 import {
@@ -27,6 +28,7 @@ const SUB_ROUTES = new Set([
   '/chi-siamo',
   '/contatti',
   '/termini-di-servizio',
+  '/per-installatori',
   '/lugano',
   '/bellinzona',
   '/locarno',
@@ -90,6 +92,10 @@ export default function App() {
       nextTitle = 'Termini di servizio e politica editoriale | Preventivi Casa Ticino';
       nextDescription =
         'Condizioni d’uso del servizio gratuito di intermediazione, fonti SIA/cantonali e protezione dati LPD.';
+    } else if (currentPath === '/per-installatori') {
+      nextTitle = 'Per installatori in Ticino | Preventivi Casa Ticino';
+      nextDescription =
+        'Collabora con Preventivi Casa Ticino: ricevi richieste di preventivo qualificate per finestre, serramenti, persiane, tende da sole e pergole in Canton Ticino.';
     }
 
     const pageUrl = `https://preventivicasaticino.vercel.app${currentPath === '/' ? '/' : currentPath}`;
@@ -236,7 +242,9 @@ export default function App() {
         />
 
         <main id="contenuto-principale" tabIndex={-1}>
-          {isSubPage ? (
+          {currentPath === '/per-installatori' ? (
+            <InstallerPage onNavigate={navigate} />
+          ) : isSubPage ? (
             <SubPageView
               path={currentPath}
               onNavigate={navigate}
