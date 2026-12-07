@@ -93,9 +93,12 @@ export function PrivacyModal({ open, onClose }: PrivacyModalProps) {
                 </h3>
                 <p className="mt-1">
                   Raccogliamo esclusivamente i dati inseriti nel modulo: servizio richiesto, nome,
-                  numero di telefono, Comune/NPA, indirizzo e-mail (facoltativo) e note. Tali dati
-                  sono comunicati a installatori partner selezionati per zona e servizio al solo
-                  scopo di gestire il sopralluogo e predisporre il preventivo richiesto.
+                  numero di telefono, Comune/NPA, indirizzo e-mail (facoltativo) e note. Prima di
+                  essere comunicati agli installatori partner, i dati del modulo sono memorizzati e
+                  inoltrati tramite servizi Google (Fogli e Apps Script), utilizzati come fornitore,
+                  e successivamente comunicati a installatori partner selezionati per zona e
+                  servizio al solo scopo di gestire il sopralluogo e predisporre il preventivo
+                  richiesto.
                 </p>
               </div>
 

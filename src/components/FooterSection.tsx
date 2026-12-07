@@ -125,8 +125,10 @@ export function FooterSection({
             </a>
             . I dati
             inseriti nel modulo (servizio, nome, telefono, Comune o NPA, e-mail e note) sono
-            comunicati a installatori partner selezionati per zona e servizio, solo per preventivo e
-            sopralluogo, in conformità alla Legge federale sulla protezione dei dati (LPD). Il sito
+            memorizzati e inoltrati tramite servizi Google (Fogli e Apps Script) usati come
+            fornitore, prima di essere comunicati a installatori partner selezionati per zona e
+            servizio, solo per preventivo e sopralluogo, in conformità alla Legge federale sulla
+            protezione dei dati (LPD). Il sito
             è un servizio di intermediazione e non è parte del contratto tra cliente e installatore;
             l’intermediario può ricevere una commissione dall’installatore. Conservazione limitata
             al tempo necessario alla gestione della richiesta; diritti LPD di accesso, rettifica e
