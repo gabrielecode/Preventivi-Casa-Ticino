@@ -59,8 +59,8 @@ export const SIA_STANDARDS: SiaStandardItem[] = [
     title: 'Porte tagliafuoco e protezione antincendio',
     description:
       'Chiusure certificate per autorimesse, locali caldaia e vani scala secondo le prescrizioni svizzere vigenti.',
-    sourceLabel: 'Legge federale sulla protezione dei dati (LPD)',
-    sourceUrl: 'https://www.fedlex.admin.ch/eli/cc/2022/491/it',
+    sourceLabel: 'Prescrizioni antincendio AICAA / VKF (bsvonline.ch)',
+    sourceUrl: 'https://www.bsvonline.ch/it/',
   },
 ];
 
