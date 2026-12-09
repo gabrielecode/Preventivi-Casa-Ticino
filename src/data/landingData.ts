@@ -184,7 +184,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     title: 'Richiesta rapida in 60 secondi',
     subtitle: 'Scegli il servizio e indichi il tuo Comune in Ticino',
     description:
-      'Selezioni il lavoro desiderato e scrivi il tuo NPA ticinese. Abbiniamo subito la richiesta a un installatore qualificato attivo nella tua zona. Il servizio è gratuito e non crea alcun vincolo.',
+      'Selezioni il lavoro desiderato e scrivi il tuo NPA ticinese. Inoltriamo la richiesta a installatori partner selezionati attivi nella tua zona. Il servizio è gratuito e non crea alcun vincolo.',
     deliverables: [
       'Contatto diretto con un’azienda o artigiano della tua regione ticinese',
       'Zero call center: ti chiama solo il tecnico incaricato del tuo lavoro',
@@ -194,10 +194,10 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     number: '02',
-    title: 'Sopralluogo gratuito e preventivo entro 24h',
+    title: 'Ricontatto in 1-2 giorni e sopralluogo gratuito',
     subtitle: 'Valutazione tecnica diretta a domicilio',
     description:
-      'Un tecnico ti contatta entro 24 ore lavorative. Fissate insieme un sopralluogo gratuito a casa tua. L’artigiano prende le misure esatte e ti invia un preventivo chiaro in CHF.',
+      'Ti ricontattiamo entro 1-2 giorni lavorativi per fissare insieme un sopralluogo gratuito a casa tua. L’installatore prende le misure esatte e ti invia un preventivo chiaro in CHF.',
     deliverables: [
       'Rilievo misure esatto e controllo di cassonetti, soglie e ponti termici',
       'Consulenza pratica su materiali, vetri e incentivi cantonali disponibili',
@@ -225,7 +225,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'costo-sopralluogo',
     question: 'La richiesta di preventivo e il sopralluogo in Ticino sono davvero gratuiti?',
     answer:
-      'Sì. Inviare la richiesta su Preventivi Casa Ticino è gratuito al 100% e senza impegno. L’installatore locale ti chiama entro 24 ore lavorative, effettua il sopralluogo e prepara un preventivo scritto in CHF.',
+      'Sì. Inviare la richiesta su Preventivi Casa Ticino è gratuito al 100% e senza impegno. Ti ricontattiamo entro 1-2 giorni lavorativi per fissare il sopralluogo e preparare un preventivo scritto in CHF.',
   },
   {
     id: 'incentivi-cantonali',

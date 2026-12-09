@@ -103,8 +103,8 @@ export function TopBar({ currentPath, onNavigate, onJumpToForm }: TopBarProps) {
             className="inline-flex h-[44px] items-center gap-1.5 sm:gap-2 rounded-[4px] bg-[#ffde3c] px-3 sm:px-5 text-[13px] sm:text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.12)] transition-colors duration-200 hover:bg-[#f2cf2a] hover:shadow-[0_4px_12px_rgba(26,25,14,0.16)] whitespace-nowrap shrink-0 cursor-pointer"
           >
             <FileText className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-            <span className="hidden min-[430px]:inline">Preventivo gratis in 24h</span>
-            <span className="min-[430px]:hidden">Preventivo 24h</span>
+            <span className="hidden min-[430px]:inline">Preventivo gratuito</span>
+            <span className="min-[430px]:hidden">Preventivo</span>
           </motion.button>
 
           <button
@@ -153,7 +153,7 @@ export function TopBar({ currentPath, onNavigate, onJumpToForm }: TopBarProps) {
                 className="mt-2 flex h-[48px] w-full items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-4 text-[15px] font-bold text-[#1a190e] hover:bg-[#f2cf2a] cursor-pointer"
               >
                 <FileText className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-                <span>Richiedi preventivo gratuito in 24h</span>
+                <span>Richiedi preventivo gratuito</span>
               </button>
             </nav>
           </motion.div>

@@ -157,7 +157,7 @@ export function HowItWorksSection({ onJumpToForm }: HowItWorksSectionProps) {
             Come funziona in Ticino
           </p>
           <h2 className="mt-2 text-balance text-[26px] min-[390px]:text-[28px] font-semibold leading-[1.16] tracking-[-0.01em] text-[#1a190e] sm:text-[38px]">
-            Dalla richiesta al preventivo in 24h,{' '}
+            Dalla richiesta al preventivo in 1-2 giorni lavorativi,{' '}
             <span className="font-extrabold">senza stress e zero impegno</span>
           </h2>
         </div>

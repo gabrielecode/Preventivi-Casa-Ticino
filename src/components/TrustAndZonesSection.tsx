@@ -24,7 +24,7 @@ export function TrustAndZonesSection({
 
   const shareUrl = 'https://preventivicasaticino.vercel.app/';
   const shareText =
-    'Preventivi Casa Ticino: finestre, serramenti, persiane, tende e pergole con sopralluogo gratuito in 24h.';
+    'Preventivi Casa Ticino: finestre, serramenti, persiane, tende e pergole con sopralluogo gratuito. Ti ricontattiamo entro 1-2 giorni lavorativi.';
 
   const handleCopyLink = async () => {
     try {

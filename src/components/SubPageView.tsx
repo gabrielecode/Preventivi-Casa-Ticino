@@ -8,7 +8,6 @@ import {
   ShieldCheck,
   ExternalLink,
   Clock,
-  Quote,
   FileText,
   UserCheck,
   Compass,
@@ -95,77 +94,10 @@ function CityDetailPage({
             <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
           </button>
           <p className="text-[13px] text-[#fefdfc]/80">
-            Sopralluogo gratuito e preventivo scritto in CHF entro 24h lavorative.
+            Ti ricontattiamo entro 1-2 giorni lavorativi per fissare il sopralluogo gratuito.
           </p>
         </div>
       </header>
-
-      {/* Modulo 2: Prova Sociale e Lavori Reali (Micro-casi studio + Testimonianza locale) */}
-      <section className="mt-10 sm:mt-12" aria-labelledby="lavori-reali-heading">
-        <div className="max-w-[74ch]">
-          <p className="text-[12px] font-bold text-[#6a6961]">
-            Interventi documentati nel distretto
-          </p>
-          <h2
-            id="lavori-reali-heading"
-            className="mt-1 text-balance text-[24px] font-extrabold leading-[1.2] text-[#1a190e] sm:text-[30px]"
-          >
-            Lavori reali e testimonianze a {city.name}
-          </h2>
-          <p className="mt-2 text-[15px] leading-[1.6] text-[#312e1e]">
-            Esempi concreti di posa coordinati con i nostri artigiani nella zona di {city.name}, con
-            dettaglio tecnico del problema risolto e risultato misurato sull’immobile.
-          </p>
-        </div>
-
-        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {city.caseStudies.map((cs) => (
-            <div
-              key={cs.title}
-              className="flex flex-col justify-between rounded-[6px] border border-[#ccc094]/60 bg-white p-6"
-            >
-              <div>
-                <p className="text-[12px] font-bold text-[#6a6961]">{cs.propertyType}</p>
-                <h3 className="mt-1.5 text-[19px] font-extrabold leading-[1.25] text-[#1a190e]">
-                  {cs.title}
-                </h3>
-                <dl className="mt-4 space-y-3 text-[14px] leading-[1.6] text-[#312e1e]">
-                  <div>
-                    <dt className="font-bold text-[#1a190e]">Problema riscontrato:</dt>
-                    <dd className="mt-0.5">{cs.problem}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-bold text-[#1a190e]">Soluzione tecnica adottata:</dt>
-                    <dd className="mt-0.5">{cs.solution}</dd>
-                  </div>
-                  <div className="border-t border-[#ccc094]/40 pt-3">
-                    <dt className="font-bold text-[#1a190e]">Risultato ottenuto:</dt>
-                    <dd className="mt-0.5 font-semibold text-[#1a190e]">{cs.result}</dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <figure className="mt-6 rounded-[6px] border border-[#ccc094]/60 bg-[#f5f5f5] p-6">
-          <div className="flex items-start gap-3">
-            <Quote className="mt-0.5 h-5 w-5 shrink-0 text-[#312e1e]" strokeWidth={2} aria-hidden="true" />
-            <div>
-              <blockquote className="text-[15px] sm:text-[16px] leading-[1.65] font-semibold text-[#1a190e]">
-                {city.testimonial.quote}
-              </blockquote>
-              <figcaption className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[#6a6961]">
-                <span className="font-bold text-[#1a190e]">{city.testimonial.author}</span>
-                <span aria-hidden="true">·</span>
-                <span>{city.testimonial.zone}</span>
-                <span aria-hidden="true">·</span>
-                <span>{city.testimonial.service}</span>
-              </figcaption>
-            </div>
-          </div>
-        </figure>
-      </section>
 
       {/* Modulo 3: Competenza Locale (Normative, Permessi, Clima e Architettura) */}
       <section className="mt-10 sm:mt-12" aria-labelledby="competenza-locale-heading">
@@ -359,7 +291,7 @@ function CityDetailPage({
               Devi installare finestre, tende o pergole a {city.name}?
             </h2>
             <p className="mt-1 text-[14px] text-[#fefdfc]/85">
-              Invia la tua richiesta in 60 secondi: un tecnico della zona di {city.name} ti contatterà entro 24 ore lavorative.
+              Invia la tua richiesta in 60 secondi: ti ricontattiamo entro 1-2 giorni lavorativi per la zona di {city.name}.
             </p>
           </div>
           <button
@@ -437,8 +369,8 @@ export function SubPageView({
         <p className="mt-4 text-[16px] leading-[1.65] text-[#312e1e]">
           Preventivi Casa Ticino è un servizio locale gestito da{' '}
           <strong>Connect &amp; Create di G. Sestito</strong>, con sede a Morbio Inferiore (TI).
-          Mettiamo in contatto diretto privati e aziende del Canton Ticino con posatori indipendenti
-          qualificati per finestre, serramenti, persiane, tende da sole e pergole.
+          Mettiamo in contatto diretto privati e aziende del Canton Ticino con installatori partner
+          selezionati per finestre, serramenti, persiane, tende da sole e pergole.
         </p>
 
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">

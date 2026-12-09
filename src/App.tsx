@@ -7,6 +7,7 @@ import { useState, useEffect } from 'react';
 import { MotionConfig } from 'motion/react';
 import { type ServiceOptionId } from './data/landingData';
 import { TICINO_CITIES } from './data/localPagesData';
+import { SITE_URL } from './config';
 import { TopBar } from './components/TopBar';
 import { HeroSection } from './components/HeroSection';
 import { TrustStrip } from './components/TrustStrip';
@@ -83,7 +84,7 @@ export default function App() {
     } else if (currentPath === '/chi-siamo') {
       nextTitle = 'Chi siamo | Preventivi Casa Ticino';
       nextDescription =
-        'Scopri come selezioniamo gli installatori locali qualificati in Canton Ticino per finestre, serramenti, tende e pergole.';
+        'Scopri come operiamo con installatori partner selezionati in Canton Ticino per finestre, serramenti, tende e pergole.';
     } else if (currentPath === '/contatti') {
       nextTitle = 'Contatti e sede in Ticino | Preventivi Casa Ticino';
       nextDescription =
@@ -98,7 +99,7 @@ export default function App() {
         'Collabora con Preventivi Casa Ticino: ricevi richieste di preventivo qualificate per finestre, serramenti, persiane, tende da sole e pergole in Canton Ticino.';
     }
 
-    const pageUrl = `https://preventivicasaticino.vercel.app${currentPath === '/' ? '/' : currentPath}`;
+    const pageUrl = `${SITE_URL}${currentPath === '/' ? '/' : currentPath}`;
     document.title = nextTitle;
 
     const setMetaContent = (selector: string, content: string) => {
@@ -133,7 +134,7 @@ export default function App() {
             url: pageUrl,
             serviceType: city.gbpConfig.primaryCategory,
             provider: {
-              '@id': 'https://preventivicasaticino.vercel.app/#business',
+              '@id': `${SITE_URL}/#business`,
             },
             areaServed: {
               '@type': 'City',
@@ -158,7 +159,7 @@ export default function App() {
                 '@type': 'ListItem',
                 position: 1,
                 name: 'Home',
-                item: 'https://preventivicasaticino.vercel.app/',
+                item: `${SITE_URL}/`,
               },
               {
                 '@type': 'ListItem',
@@ -243,7 +244,10 @@ export default function App() {
 
         <main id="contenuto-principale" tabIndex={-1}>
           {currentPath === '/per-installatori' ? (
-            <InstallerPage onNavigate={navigate} />
+            <InstallerPage
+              onNavigate={navigate}
+              onOpenPrivacy={() => setPrivacyOpen(true)}
+            />
           ) : isSubPage ? (
             <SubPageView
               path={currentPath}

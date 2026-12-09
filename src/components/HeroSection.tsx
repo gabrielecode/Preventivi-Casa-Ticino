@@ -84,8 +84,9 @@ export function HeroSection({
             </h1>
 
             <p className="mt-4 sm:mt-5 max-w-[58ch] text-[16px] sm:text-[17px] font-normal leading-[1.6] text-[#fefdfc]/90">
-              Riduci i costi di riscaldamento e migliora il comfort di casa. Ricevi un preventivo
-              gratuito in 24 ore da un posatore locale qualificato, senza impegno.
+              Riduci i costi di riscaldamento e migliora il comfort di casa. Ti ricontattiamo entro
+              1-2 giorni lavorativi per un preventivo gratuito da installatori partner selezionati,
+              senza impegno.
             </p>
 
             {/* Quick interactive service pre-selection infinite carousel */}

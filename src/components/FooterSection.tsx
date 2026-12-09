@@ -123,11 +123,11 @@ export function FooterSection({
           {/* Column 4: Primary action & Direct contact */}
           <div className="md:col-span-4">
             <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#ccc094]">
-              Preventivo gratuito in 24h
+              Preventivo gratuito in Ticino
             </p>
             <p className="mt-3 text-[14px] leading-[1.6] text-[#fefdfc]/90">
-              Vuoi risparmiare sul riscaldamento o valorizzare il terrazzo? Ricevi un preventivo
-              gratuito da un installatore locale, senza impegno.
+              Vuoi risparmiare sul riscaldamento o valorizzare il terrazzo? Ti ricontattiamo entro
+              1-2 giorni lavorativi da installatori partner selezionati, senza impegno.
             </p>
             <motion.button
               type="button"
@@ -137,7 +137,7 @@ export function FooterSection({
               transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
               className="mt-4 inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-5 sm:px-6 py-2.5 text-[14px] sm:text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.2)] transition-colors duration-200 hover:bg-[#f2cf2a] cursor-pointer"
             >
-              <span>Ricevi il tuo preventivo gratuito in 24h</span>
+              <span>Richiedi il tuo preventivo gratuito</span>
               <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </motion.button>
             <div className="mt-3 flex flex-wrap items-center gap-4">

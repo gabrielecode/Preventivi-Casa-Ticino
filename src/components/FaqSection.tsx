@@ -39,7 +39,7 @@ export function FaqSection({ onJumpToForm }: FaqSectionProps) {
               transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
               className="mt-6 inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-5 sm:px-6 py-2.5 text-[14px] sm:text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.12)] transition-colors duration-200 hover:bg-[#f2cf2a] cursor-pointer"
             >
-              <span>Ricevi il tuo preventivo gratuito in 24h</span>
+              <span>Richiedi il tuo preventivo gratuito</span>
               <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </motion.button>
           </div>

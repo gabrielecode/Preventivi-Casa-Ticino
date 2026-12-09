@@ -1,18 +1,3 @@
-export interface CaseStudyItem {
-  title: string;
-  propertyType: string;
-  problem: string;
-  solution: string;
-  result: string;
-}
-
-export interface LocalTestimonial {
-  author: string;
-  zone: string;
-  service: string;
-  quote: string;
-}
-
 export interface AuthoritativeSource {
   label: string;
   description: string;
@@ -45,8 +30,6 @@ export interface CityPageData {
   introParagraphs: string[];
   climateNote: string;
   architectureNote: string;
-  caseStudies: CaseStudyItem[];
-  testimonial: LocalTestimonial;
   permitsHeading: string;
   permitsNote: string;
   permitsSourceLabel: string;
@@ -158,50 +141,21 @@ export const TICINO_CITIES: CityPageData[] = [
     name: 'Chiasso',
     region: 'Basso Mendrisiotto',
     npaRange: '6830 – 6839',
-    metaTitle: 'Installazione Finestre a Chiasso: Isolamento Acustico e Porte Blindate | Preventivo 24h',
+    metaTitle: 'Installazione Finestre a Chiasso: Isolamento Acustico e Porte Blindate | Preventivo Gratuito',
     metaDescription:
-      'Serramenti fonoisolanti, porte blindate RC3/RC4 e schermature solari a Chiasso, Balerna e Morbio Inferiore. Sopralluogo in 5 minuti dalla sede locale.',
+      'Serramenti fonoisolanti, porte blindate RC3/RC4 e schermature solari a Chiasso, Balerna e Morbio Inferiore. Preventivo gratuito da installatori locali.',
     heroTitle: 'Installazione Finestre a Chiasso: Isolamento Acustico per il Traffico di Confine',
     localAngle: 'Traffico transfrontaliero A2, asse ferroviario FFS e sicurezza condominiale',
     landmark: 'Corso San Gottardo, Piazza Indipendenza e Stazione FFS di Chiasso',
     travelTimeFromHq: '5–8 minuti dalla sede operativa di Morbio Inferiore (2,8 km)',
     introParagraphs: [
       'Chi abita o gestisce uffici lungo Corso San Gottardo, nei pressi della Stazione FFS o attorno a Piazza Indipendenza conosce bene la sfida quotidiana del Basso Mendrisiotto: il rumore continuo generato dal traffico doganale, dall’autostrada A2 e dai convogli ferroviari notturni, unito alle correnti umide che risalgono la piana verso Balerna e Vacallo.',
-      'La nostra sede operativa di Morbio Inferiore dista appena 5–8 minuti d’auto dal centro di Chiasso (2,8 km). Questa vicinanza immediata consente ai posatori certificati della rete di intervenire rapidamente per rilievi laser millimetrici, verifiche sui cassonetti delle tapparelle esistenti e posa di finestre fonoisolanti a triplo vetro stratificato acustico (Rw 42–45 dB), porte blindate classe RC3/RC4 per vani scala condominiali e porte tagliafuoco EI30/EI60 per autorimesse sotterranee.',
+      'La nostra sede operativa di Morbio Inferiore dista appena 5–8 minuti d’auto dal centro di Chiasso (2,8 km). Questa vicinanza immediata consente agli installatori partner selezionati di intervenire rapidamente per rilievi laser millimetrici, verifiche sui cassonetti delle tapparelle esistenti e posa di finestre fonoisolanti a triplo vetro stratificato acustico, porte blindate classe RC3/RC4 per vani scala condominiali e porte tagliafuoco EI30/EI60 per autorimesse sotterranee.',
     ],
     climateNote:
       'La conca tra Chiasso, Seseglio e Pedrinate combina traffico pesante di confine ed elevata umidità notturna nei mesi autunnali. Profili multicamera a taglio termico con tripla guarnizione perimetrale prevengono condensa sui vetri e ponti termici vicino ai davanzali.',
     architectureNote:
       'Il patrimonio immobiliare chiassese alterna palazzine anni ’60–’80 tra Via Dunant e Via Soldini a moderni stabili commerciali e residenze collinari verso Morbio e Pedrinate, dove sono richiesti infissi bicolore e schermature solari motorizzate.',
-    caseStudies: [
-      {
-        title: 'Appartamento anni ’70 in Via Dunant, Chiasso',
-        propertyType: 'Appartamento 4.5 locali · Terzo piano fronte strada',
-        problem:
-          'I vecchi infissi in legno a vetro singolo lasciavano filtrare il rumore dei mezzi pesanti diretti in dogana e causavano spifferi invernali con bollette elevate.',
-        solution:
-          'Sostituzione in 2 giorni senza opere murarie con serramenti in PVC-alluminio a tripla guarnizione, vetro stratificato acustico 44.2/16/4/16/44.2 e coibentazione dei cassonetti.',
-        result:
-          'Abbattimento acustico certificato di 43 dB in camera da letto e riduzione stimata del 31% sul fabbisogno termico stagionale.',
-      },
-      {
-        title: 'Stabile locativo in Corso San Gottardo, Chiasso',
-        propertyType: 'Condominio residenziale · 8 unità abitative',
-        problem:
-          'L’amministrazione cercava porte d’ingresso blindate uniformi e chiusure tagliafuoco conformi per il collegamento tra autorimessa e vano scale.',
-        solution:
-          'Posa coordinata di 8 porte blindate classe RC3 con pannello fonoassorbente (39 dB) verso il pianerottolo e 2 porte tagliafuoco EI30 certificate VKF al piano interrato.',
-        result:
-          'Collaudo antincendio superato alla prima verifica comunale e aumento della sicurezza percepita dagli inquilini senza variare l’estetica del vano scale.',
-      },
-    ],
-    testimonial: {
-      author: 'Marco R.',
-      zone: 'Zona Stazione / Boffalora, Chiasso',
-      service: 'Finestre triplo vetro fonoisolanti',
-      quote:
-        '«Abitando a trecento metri dai binari di Chiasso dormivo sempre con i tappi. Dopo la posa delle nuove finestre acustiche e dei cassonetti isolati, il silenzio in casa è cambiato dal giorno alla notte.»',
-    },
     permitsHeading: 'Normative edilizie, condomini e autorizzazioni a Chiasso',
     permitsNote:
       'Nel Comune di Chiasso la sostituzione delle finestre in stabili esistenti non richiede di norma una domanda di costruzione formale purché vengano mantenuti colore, partitura dei telai e aspetto esteriore della facciata. Diverso è il caso dei balconi condominiali su Corso San Gottardo o nei nuclei storici di Pedrinate e Seseglio: per tende da sole a bracci, schermature zip esterne o modifiche cromatiche occorre prima la delibera dell’assemblea condominiale e una verifica con l’Ufficio Tecnico Comunale secondo il Piano Regolatore vigente. Per le autorimesse collettive è inoltre obbligatorio installare porte tagliafuoco munite di targhetta e dichiarazione di conformità VKF/AICAA.',
@@ -209,7 +163,7 @@ export const TICINO_CITIES: CityPageData[] = [
     permitsSourceUrl: 'https://www.chiasso.ch/',
     neighborhoods: ['Chiasso Centro', 'Boffalora', 'Pedrinate e Seseglio', 'Balerna', 'Morbio Inferiore', 'Vacallo e Novazzano'],
     popularServices: [
-      'Finestre fonoisolanti Rw 42–45 dB',
+      'Finestre fonoisolanti a triplo vetro acustico',
       'Porte blindate RC3/RC4 per condomini',
       'Porte tagliafuoco EI30/EI60 certificate VKF',
       'Tende da sole e lamelle motorizzate',
@@ -218,7 +172,7 @@ export const TICINO_CITIES: CityPageData[] = [
       {
         question: 'Quanto incidono i vetri acustici sul rumore di Corso San Gottardo e ferrovia a Chiasso?',
         answer:
-          'Con vetri stratificati asimmetrici con pellicola PVB acustica, tripla guarnizione e posa sigillata secondo SIA 331 si raggiungono abbattimenti reali tra 42 e 45 dB, attenuando nettamente clacson, transito ferroviario e traffico notturno.',
+          'Con vetri stratificati asimmetrici con pellicola PVB acustica, tripla guarnizione e posa sigillata secondo SIA 331 si ottiene un’elevata attenuazione del rumore esterno, riducendo nettamente clacson, transito ferroviario e traffico notturno.',
       },
       {
         question: 'Serve il permesso dell’assemblea condominiale per sostituire finestre o tende a Chiasso?',
@@ -228,7 +182,7 @@ export const TICINO_CITIES: CityPageData[] = [
       {
         question: 'Quanto tempo richiede il sopralluogo gratuito dalla sede di Morbio Inferiore?',
         answer:
-          'Operando a soli 5–8 minuti da Chiasso, il tecnico fissa il rilievo gratuito entro 24–48 ore lavorative dalla richiesta, porta i campioni di profilo in loco e consegna un preventivo dettagliato in CHF con eventuale calcolo sussidi.',
+          'Operando a soli 5–8 minuti da Chiasso, ti ricontattiamo entro 1-2 giorni lavorativi dalla richiesta per fissare il rilievo gratuito, portare i campioni di profilo in loco e consegnare un preventivo dettagliato in CHF con eventuale calcolo sussidi.',
       },
     ],
     authoritativeSources: [
@@ -267,7 +221,7 @@ export const TICINO_CITIES: CityPageData[] = [
     name: 'Lugano',
     region: 'Luganese e Malcantone',
     npaRange: '6900 – 6999',
-    metaTitle: 'Installazione Finestre e Parapetti a Lugano: Protezione dal Vento del Ceresio | Preventivo 24h',
+    metaTitle: 'Installazione Finestre e Parapetti a Lugano: Protezione dal Vento del Ceresio | Preventivo Gratuito',
     metaDescription:
       'Serramenti triplo vetro, parapetti panoramici SIA 358 e pergole antivento a Lugano, Paradiso e Massagno. Sopralluogo in 25 minuti da Morbio Inferiore.',
     heroTitle: 'Serramenti e Parapetti a Lugano: Comfort Termico e Tenuta per il Bacino del Ceresio',
@@ -282,35 +236,6 @@ export const TICINO_CITIES: CityPageData[] = [
       'L’esposizione sul bacino di Lugano e le raffiche di vento da nord (favonio) o da sud lungo il lago impongono serramenti ad alta classe di tenuta all’aria e alla pioggia battente (SIA 331) e tende zip guidate in alluminio con anemometro automatico.',
     architectureNote:
       'Il tessuto urbano spazia dagli edifici storici porticati di Lugano Centro e Gandria alle residenze contemporanee vista lago a Castagnola, Montagnola e Paradiso, dove prevalgono grandi alzanti scorrevoli minimali e ringhiere vetrate extrachiare.',
-    caseStudies: [
-      {
-        title: 'Attico vista lago su Viale Castagnola, Lugano',
-        propertyType: 'Attico contemporaneo · Terrazza panoramica di 42 m²',
-        problem:
-          'La vecchia ringhiera metallica ostruiva la vista sul Monte San Salvatore e le raffiche provenienti dal Ceresio rendevano inutilizzabile la terrazza per gran parte della primavera.',
-        solution:
-          'Posa di parapetti in vetro temperato stratificato 10+10.4 con profilo a pavimento a scomparsa conforme alla norma SIA 358 e installazione di pergola bioclimatica con schermatura zip laterale.',
-        result:
-          'Massima trasparenza panoramica certificata agli urti e terrazza vivibile tutto l’anno con schermatura solare automatizzata al vento.',
-      },
-      {
-        title: 'Casa di nucleo a Carona, Lugano',
-        propertyType: 'Edificio storico ristrutturato · 3 piani fuori terra',
-        problem:
-          'Il proprietario doveva sostituire finestre deteriorate rispettando i vincoli cromatici del nucleo storico e migliorando l’isolamento invernale.',
-        solution:
-          'Fornitura su misura di serramenti in legno-alluminio con profilo sottile, traversini all’inglese esterni e triplo vetro basso emissivo Uw 0.78 W/m²K.',
-        result:
-          'Piena approvazione estetica nel nucleo di Carona, accesso alla pratica di incentivo del Programma Edifici e riduzione netta degli spifferi.',
-      },
-    ],
-    testimonial: {
-      author: 'Elena B.',
-      zone: 'Paradiso / Riva Caccia, Lugano',
-      service: 'Tende zip antivento e alzanti scorrevoli',
-      quote:
-        '«A Paradiso il vento dal lago piegava le vecchie tende a bracci. Con le guide zip motorizzate e i nuovi scorrevoli abbiamo guadagnato luce, silenzio e nessun pensiero quando arriva un temporale.»',
-    },
     permitsHeading: 'Vincoli RLP, centri storici e logistica ZTL nel Comune di Lugano',
     permitsNote:
       'Nel Comune di Lugano gli interventi sulle facciate devono rispettare il Regolamento Edilizio e il Piano Regolatore (PR), con attenzione particolare ai nuclei tradizionali (Carona, Gandria, Brè, centro storico) e alle fasce di rispetto del lago. La sostituzione di finestre mantenendo dimensioni, partizioni e tonalità esistenti rientra nella manutenzione ordinaria senza domanda di costruzione; per pergole bioclimatiche fisse, ampliamenti di apertura o nuovi parapetti vetrati è invece prevista la procedura di notifica o domanda edilizia tramite la Divisione Edilizia Privata. Nelle vie pedonali intorno a Piazza Riforma gli artigiani gestiscono preventivamente l’autorizzazione d’accesso temporaneo per i furgoni.',
@@ -376,7 +301,7 @@ export const TICINO_CITIES: CityPageData[] = [
     name: 'Bellinzona',
     region: 'Bellinzonese e Tre Valli',
     npaRange: '6500 – 6780',
-    metaTitle: 'Finestre e Persiane a Bellinzona: Isolamento Invernale e Nuclei UNESCO | Preventivo 24h',
+    metaTitle: 'Finestre e Persiane a Bellinzona: Isolamento Invernale e Nuclei UNESCO | Preventivo Gratuito',
     metaDescription:
       'Serramenti triplo vetro ad alta tenuta termica, persiane per centri storici UNESCO e pergole SIA 261 a Bellinzona, Giubiasco e Tre Valli.',
     heroTitle: 'Finestre e Persiane a Bellinzona: Efficienza Termica per Inverni Alpini e Nuclei UNESCO',
@@ -385,41 +310,12 @@ export const TICINO_CITIES: CityPageData[] = [
     travelTimeFromHq: '40–45 minuti via A2/Monte Ceneri da Morbio Inferiore (52 km)',
     introParagraphs: [
       'A Bellinzona, tra Piazza Collegiata, Viale Stazione e le pendici di Castelgrande, le esigenze legate a finestre, persiane e coperture esterne uniscono due fattori ben precisi: il rispetto rigoroso dei nuclei storici legati al sito UNESCO dei Tre Castelli e la necessità di contrastare le raffiche di vento da nord che scendono dalle valli insieme a inverni decisamente più freddi rispetto al Sottoceneri.',
-      'Grazie alla galleria di base del Monte Ceneri e all’asse A2, i tecnici della nostra rete operano quotidianamente nel Bellinzonese e verso Biasca e le Tre Valli in circa 40–45 minuti dalla sede di Morbio Inferiore, collaborando con posatori radicati nel Sopraceneri. Progettiamo finestre a triplo vetro basso emissivo con valore Uw fino a 0.75 W/m²K, persiane in alluminio verniciato opaco conformi ai piani cromatici e pergole dimensionate ai carichi neve SIA 261.',
+      'Grazie alla galleria di base del Monte Ceneri e all’asse A2, i tecnici della nostra rete operano quotidianamente nel Bellinzonese e verso Biasca e le Tre Valli in circa 40–45 minuti dalla sede di Morbio Inferiore, collaborando con posatori radicati nel Sopraceneri. Proponiamo finestre a triplo vetro basso emissivo ad alto isolamento termico, persiane in alluminio verniciato opaco conformi ai piani cromatici e pergole dimensionate ai carichi neve SIA 261.',
     ],
     climateNote:
       'Il fondovalle tra Bellinzona, Giubiasco e Biasca registra temperature notturne invernali rigide e forti venti di favonio: i cassonetti coibentati e i giunti di posa nastrati eliminano spifferi e dispersioni termiche.',
     architectureNote:
       'Dalle case patrizie nel centro storico ai quartieri residenziali di Monte Carasso, Camorino e Arbedo-Castione, cresce la richiesta di persiane in alluminio effetto legno a zero manutenzione e finestre bicolore.',
-    caseStudies: [
-      {
-        title: 'Casa unifamiliare a Monte Carasso, Bellinzona',
-        propertyType: 'Villetta anni ’80 · 2 piani con giardino',
-        problem:
-          'Persiane in legno scrostate dal sole e dal vento e vetri doppi datati che causavano formazione di muffa negli angoli delle camere durante l’inverno.',
-        solution:
-          'Installazione di 11 finestre in PVC-alluminio triplo vetro Uw 0.80 W/m²K con posa certificata a nastro autoespandente e persiane in alluminio verde bosco a lamelle orientabili.',
-        result:
-          'Eliminazione immediata della condensa perimetrale, miglioramento di 2 classi termiche sui serramenti e nessuna necessità di riverniciatura futura.',
-      },
-      {
-        title: 'Palazzina vicino a Piazza Nosetto, Bellinzona',
-        propertyType: 'Edificio storico di nucleo · 4 piani',
-        problem:
-          'Necessità di rinnovare i serramenti esterni mantenendo l’estetica tradizionale richiesta nel perimetro di tutela attorno ai Castelli.',
-        solution:
-          'Rilievo di dettaglio e produzione su misura di serramenti in legno-alluminio con gocciolatoio sagomato e finitura cromatica approvata dal Comune.',
-        result:
-          'Posa completata in 3 giorni lavorativi con accesso al contributo energetico cantonale e pieno rispetto delle direttive di tutela del nucleo.',
-      },
-    ],
-    testimonial: {
-      author: 'Luca T.',
-      zone: 'Giubiasco / Pianezzo, Bellinzona',
-      service: 'Finestre triplo vetro e persiane in alluminio',
-      quote:
-        '«Tra vento e gelo invernale le vecchie finestre fischiavano continuamente. Con i nuovi infissi e le persiane in alluminio effetto legno la casa resta calda fino al mattino.»',
-    },
     permitsHeading: 'Tutela dei nuclei storici UNESCO e carichi neve SIA 261 a Bellinzona',
     permitsNote:
       'Nella Città aggregata di Bellinzona (dai quartieri centrali a Giubiasco, Monte Carasso e Sementina) gli interventi in zona nucleo o nel perimetro di visibilità dei Castelli UNESCO richiedono il rispetto scrupoloso di materiali, sezioni dei telai e colori delle persiane stabiliti dal Piano Regolatore comunale. Mentre il cambio di finestre identiche all’esistente non necessita in genere di licenza edilizia, qualsiasi modifica di tinta, aggiunta di pergole fisse o chiusura terrazze va verificata presso il Settore Edilizia Privata. Nelle frazioni collinari e verso Biasca e Leventina le pergole bioclimatiche devono inoltre riportare il calcolo strutturale dei carichi neve secondo la norma SIA 261.',
@@ -446,7 +342,7 @@ export const TICINO_CITIES: CityPageData[] = [
       {
         question: 'Coprite anche i comuni tra Biasca, Vallemaggia, Blenio e Leventina?',
         answer:
-          'Certamente. La rete di artigiani copre regolarmente tutta l’area da Bellinzona a Biasca fino alle valli superiori, garantendo sopralluogo gratuito e preventivo scritto in CHF entro 24 ore lavorative.',
+          'Certamente. Gli installatori partner selezionati coprono l’area da Bellinzona a Biasca fino alle valli superiori: ti ricontattiamo entro 1-2 giorni lavorativi per concordare il sopralluogo gratuito e preparare il preventivo scritto in CHF.',
       },
     ],
     authoritativeSources: [
@@ -485,7 +381,7 @@ export const TICINO_CITIES: CityPageData[] = [
     name: 'Locarno',
     region: 'Locarnese, Ascona e Valli',
     npaRange: '6600 – 6699',
-    metaTitle: 'Tende da Sole, Pergole e Finestre a Locarno: Protezione Solare sul Verbano | Preventivo 24h',
+    metaTitle: 'Tende da Sole, Pergole e Finestre a Locarno: Protezione Solare sul Verbano | Preventivo Gratuito',
     metaDescription:
       'Tende da sole a cassonetto, frangisole, parapetti vista lago e finestre a Locarno, Ascona, Muralto e Minusio. Sopralluogo anche per residenze secondarie.',
     heroTitle: 'Tende, Pergole e Serramenti a Locarno: Protezione Solare e Vista sul Lago Maggiore',
@@ -500,35 +396,6 @@ export const TICINO_CITIES: CityPageData[] = [
       'L’irraggiamento intenso da aprile a ottobre sul Verbano e l’umidità costiera richiedono vetri a controllo solare selettivo (valore g ridotto), tessuti acrilici anti-UV tinti in massa e viteria in acciaio inox resistente all’ossidazione.',
     architectureNote:
       'Tra residenze di pregio a Orselina, Brissago e Minusio e palazzine storiche a Locarno Vecchia, la domanda si concentra su grandi vetrate scorrevoli, lamelle orientabili motorizzate e ringhiere trasparenti senza montanti.',
-    caseStudies: [
-      {
-        title: 'Appartamento panoramico a Minusio, Locarno',
-        propertyType: 'Residenza vista Lago Maggiore · Terrazza di 28 m²',
-        problem:
-          'Nel pomeriggio il sole diretto surriscaldava il soggiorno fino a 29 °C nonostante le tende vecchie, ormai sbiadite e soggette a strappi durante le raffiche lacustri.',
-        solution:
-          'Installazione di tenda da sole a cassonetto integrale in alluminio anodizzato con tessuto acrilico anti-UV e sensore vento/sole Somfy, abbinata a zanzariera plissettata sulla portafinestra.',
-        result:
-          'Abbassamento di 4,5 °C della temperatura interna nelle ore pomeridiane e chiusura automatica di sicurezza in meno di 12 secondi al sopraggiungere del vento.',
-      },
-      {
-        title: 'Villa collinare a Orselina, Locarno',
-        propertyType: 'Casa secondaria · Ristrutturazione facciata sud',
-        problem:
-          'I proprietari residenti a Zurigo necessitavano di sostituire 6 porte-finestre e il parapetto del balcone delegando interamente rilievo e gestione accesso chiavi.',
-        solution:
-          'Sopralluogo organizzato su delega, posa di serramenti legno-alluminio con vetro selettivo e ringhiera in vetro stratificato SIA 358 con fissaggio certificato su soletta.',
-        result:
-          'Consegna chiavi in mano in 3 giorni con report fotografico dettagliato inviato a distanza e zero giornate lavorative perse dai proprietari.',
-      },
-    ],
-    testimonial: {
-      author: 'Claudia M.',
-      zone: 'Muralto / Lungolago, Locarno',
-      service: 'Tenda da sole a cassonetto e lamelle motorizzate',
-      quote:
-        '«Gestisco una casa a Muralto da fuori Cantone: hanno coordinato il sopralluogo con il custode, montato le nuove lamelle motorizzate con sensore vento e lasciato tutto impeccabile.»',
-    },
     permitsHeading: 'Vincoli paesaggistici sul Lago Maggiore e regole per tende a Locarno',
     permitsNote:
       'Nei comuni rivieraschi e collinari di Locarno, Ascona, Muralto e Minusio, l’estetica delle facciate visibili dal lago e dai nuclei storici è regolamentata dai rispettivi Piani Regolatori e dalle norme cantonali sulla protezione del paesaggio. In diversi condomini sul lungolago il colore dei teli delle tende da sole e dei cassonetti è vincolato a tonalità sobrie (beige, sabbia, grigio antracite) deliberate dall’assemblea. Inoltre, per l’installazione di pergole fisse o chiusure vetrate su terrazze a sbalzo è necessaria una verifica preventiva di distanza dai confini e notifica edilizia presso l’Ufficio Tecnico di Locarno.',
@@ -555,7 +422,7 @@ export const TICINO_CITIES: CityPageData[] = [
       {
         question: 'Quanto costa indicativamente motorizzare le lamelle a pacco in un appartamento a Locarno?',
         answer:
-          'La sostituzione o motorizzazione dipende da larghezza, numero di frangisole e predisposizione elettrica. Dopo il rilievo gratuito ricevi entro 24 ore un’offerta trasparente comprensiva di smaltimento e taratura finecorsa.',
+          'La sostituzione o motorizzazione dipende da larghezza, numero di frangisole e predisposizione elettrica. Ti ricontattiamo entro 1-2 giorni lavorativi per fissare il rilievo gratuito e preparare un’offerta trasparente comprensiva di smaltimento e taratura finecorsa.',
       },
     ],
     authoritativeSources: [
@@ -594,7 +461,7 @@ export const TICINO_CITIES: CityPageData[] = [
     name: 'Mendrisio',
     region: 'Mendrisiotto e Valle di Muggio',
     npaRange: '6850 – 6883',
-    metaTitle: 'Finestre e Zanzariere a Mendrisio: Isolamento Umidità e Nuclei Storici | Preventivo 24h',
+    metaTitle: 'Finestre e Zanzariere a Mendrisio: Isolamento Umidità e Nuclei Storici | Preventivo Gratuito',
     metaDescription:
       'Serramenti bicolore legno-alluminio, pergole da giardino e zanzariere antipolline a Mendrisio, Rancate, Stabio e Capolago. A 8 minuti dalla nostra sede.',
     heroTitle: 'Finestre e Pergole a Mendrisio: Protezione da Umidità e Calura tra Borgo e Capolago',
@@ -609,35 +476,6 @@ export const TICINO_CITIES: CityPageData[] = [
       'Le inversioni termiche invernali sul piano tra Mendrisio e Stabio e i pollini primaverili provenienti dalle aree boschive del Monte Generoso richiedono finestre a taglio termico ad alta tenuta all’aria e reti antipolline certificate.',
     architectureNote:
       'Il Comune aggregato di Mendrisio riunisce dieci quartieri con caratteristiche molto diverse: dalle facciate protette del Magnifico Borgo alle abitazioni moderne di Genestrerio, Besazio e Riva San Vitale.',
-    caseStudies: [
-      {
-        title: 'Casa di nucleo ristrutturata a Rancate, Mendrisio',
-        propertyType: 'Casa contadina storica · 2 piani + sottotetto abitabile',
-        problem:
-          'Spifferi diffusi dalle vecchie ante in legno e formazione di condensa nei locali orientati a nord durante i mesi piovosi.',
-        solution:
-          'Fornitura su misura di finestre bicolore legno-alluminio (rovere spazzolato interno, antracite opaco esterno) con ferramenta a ribalta nascosta e vetro triplo caldo con canalina warm-edge.',
-        result:
-          'Comfort termo-igrometrico stabile in tutte le stanze, estetica coerente con il nucleo di Rancate e accesso alle deduzioni fiscali per risparmio energetico.',
-      },
-      {
-        title: 'Villa unifamiliare a Capolago, Mendrisio',
-        propertyType: 'Abitazione indipendente · Portico sul giardino',
-        problem:
-          'Forte presenza di zanzare e insetti vicino alle sponde del Ceresio e terrazzo inutilizzabile nelle giornate estive soleggiate.',
-        solution:
-          'Installazione di pergola bioclimatica autoportante 4×3,5 m con illuminazione LED integrata e chiusura completa delle porte-finestre con zanzariere plissettate a soglia bassa.',
-        result:
-          'Spazio esterno sfruttabile da aprile a ottobre e barriera continua contro gli insetti senza ingombri a pavimento per il passaggio verso il giardino.',
-      },
-    ],
-    testimonial: {
-      author: 'Simona G.',
-      zone: 'Capolago / Salorino, Mendrisio',
-      service: 'Finestre bicolore e zanzariere plissettate',
-      quote:
-        '«A Capolago tra umidità e zanzare non aprivamo più le porte-finestre la sera. Con i nuovi infissi bicolore e le zanzariere a soglia bassa abbiamo risolto entrambi i problemi in una giornata.»',
-    },
     permitsHeading: 'Prassi edilizie nei dieci quartieri aggregati di Mendrisio',
     permitsNote:
       'Nel Comune di Mendrisio ogni intervento su facciate o giardini va valutato tenendo conto della zona specifica tra i dieci quartieri aggregati (Mendrisio centro, Rancate, Ligornetto, Arzo, Tremona, Capolago, Besazio, Genestrerio, Meride e Salorino). Nei nuclei tradizionali le persiane e gli scuri devono mantenere il disegno a lamelle tradizionali e le tinte approvate dall’Ufficio Tecnico Comunale, mentre per l’installazione di pergole bioclimatiche fisse in giardino occorre verificare gli indici di occupazione e le distanze da confine previste dal Piano Regolatore unificato.',
@@ -664,7 +502,7 @@ export const TICINO_CITIES: CityPageData[] = [
       {
         question: 'In quanto tempo intervenite a Mendrisio, Stabio o in Valle di Muggio?',
         answer:
-          'Trovandoci a Morbio Inferiore, a 8–10 minuti dal centro di Mendrisio, fissiamo il sopralluogo gratuito entro 24 ore lavorative e garantiamo assistenza post-posa diretta sul territorio.',
+          'Trovandoci a Morbio Inferiore, a 8–10 minuti dal centro di Mendrisio, ti ricontattiamo entro 1-2 giorni lavorativi per fissare il sopralluogo gratuito e garantire assistenza post-posa diretta sul territorio.',
       },
     ],
     authoritativeSources: [

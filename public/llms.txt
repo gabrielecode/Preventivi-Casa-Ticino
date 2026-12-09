@@ -1,6 +1,6 @@
 # Preventivi Casa Ticino
 
-> Portale gratuito di intermediazione in Canton Ticino (Svizzera) per richiedere preventivi su misura a installatori locali qualificati per finestre, serramenti, persiane, lamelle a pacco, porte blindate e tagliafuoco, parapetti in vetro, tende da sole, pergole bioclimatiche e zanzariere.
+> Portale gratuito di intermediazione in Canton Ticino (Svizzera) per richiedere preventivi su misura a installatori partner selezionati per finestre, serramenti, persiane, lamelle a pacco, porte blindate e tagliafuoco, parapetti in vetro, tende da sole, pergole bioclimatiche e zanzariere.
 
 ## Copertura geografica (Canton Ticino)
 - Lugano e Luganese (NPA 6900–6999): /lugano
@@ -24,4 +24,4 @@
 - Termini di servizio e politica editoriale: https://preventivicasaticino.vercel.app/termini-di-servizio
 - Titolare: Connect & Create di G. Sestito, Morbio Inferiore (TI), Svizzera
 - Email: info@sititicino.ch
-- Modello operativo: Servizio 100% gratuito per i privati; sopralluogo gratuito e preventivo scritto in CHF entro 24 ore lavorative; conformità LPD (Legge federale sulla protezione dei dati).
+- Modello operativo: Servizio 100% gratuito per i privati; ti ricontattiamo entro 1-2 giorni lavorativi per sopralluogo gratuito e preventivo scritto in CHF; conformità LPD (Legge federale sulla protezione dei dati).

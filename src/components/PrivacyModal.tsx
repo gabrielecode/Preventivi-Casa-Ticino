@@ -93,12 +93,13 @@ export function PrivacyModal({ open, onClose }: PrivacyModalProps) {
                 </h3>
                 <p className="mt-1">
                   Raccogliamo esclusivamente i dati inseriti nel modulo: servizio richiesto, nome,
-                  numero di telefono, Comune/NPA, indirizzo e-mail (facoltativo) e note. Prima di
-                  essere comunicati agli installatori partner, i dati del modulo sono memorizzati e
-                  inoltrati tramite servizi Google (Fogli e Apps Script), utilizzati come fornitore,
-                  e successivamente comunicati a installatori partner selezionati per zona e
-                  servizio al solo scopo di gestire il sopralluogo e predisporre il preventivo
-                  richiesto.
+                  numero di telefono, Comune/NPA, indirizzo e-mail (facoltativo) e note. Il sito è
+                  ospitato su Vercel e i dati del modulo sono memorizzati e inoltrati tramite
+                  servizi Google (Fogli e Apps Script), utilizzati come fornitore tecnico con
+                  possibili server situati fuori dalla Svizzera nel rispetto delle garanzie previste
+                  dalla LPD. Successivamente i dati vengono comunicati a installatori partner
+                  selezionati per zona e servizio al solo scopo di gestire il sopralluogo e
+                  predisporre il preventivo richiesto.
                 </p>
               </div>
 
@@ -119,9 +120,10 @@ export function PrivacyModal({ open, onClose }: PrivacyModalProps) {
                   4. Conservazione limitata dei dati
                 </h3>
                 <p className="mt-1">
-                  I dati sono conservati per un periodo limitato al tempo strettamente necessario a
-                  inoltrare e gestire la richiesta di preventivo nonché ad adempiere a eventuali
-                  obblighi di legge, e non vengono ceduti a terzi per finalità pubblicitarie.
+                  I dati sono conservati per un periodo massimo di 12 mesi dalla richiesta per
+                  gestire il preventivo e l’eventuale assistenza correlata, dopodiché vengono
+                  cancellati (salvo diversi obblighi di legge), e non vengono mai ceduti a terzi
+                  per finalità pubblicitarie.
                 </p>
               </div>
 
@@ -149,11 +151,11 @@ export function PrivacyModal({ open, onClose }: PrivacyModalProps) {
                   6. Cookie e preferenze di consenso (LPD / LTC)
                 </h3>
                 <p className="mt-1">
-                  Il sito utilizza cookie tecnici e archiviazione locale strettamente necessari al
-                  funzionamento e alla memorizzazione delle tue scelte. Eventuali categorie
-                  facoltative (analisi o misurazione) restano disattivate fino al tuo consenso
-                  esplicito e possono essere modificate o revocate in qualsiasi momento tramite il
-                  pulsante «Gestisci cookie» nel piè di pagina.
+                  Il sito utilizza esclusivamente cookie tecnici e archiviazione locale strettamente
+                  necessari al funzionamento e alla memorizzazione della presa visione
+                  dell’informativa. Nessun cookie di analisi, profilazione o marketing è attivo;
+                  puoi riaprire l’avviso in qualsiasi momento tramite il pulsante «Gestisci cookie»
+                  nel piè di pagina.
                 </p>
               </div>
             </div>

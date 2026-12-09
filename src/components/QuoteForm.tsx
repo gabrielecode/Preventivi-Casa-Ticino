@@ -1,7 +1,8 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useId } from 'react';
 import { ArrowRight, Check, AlertCircle, RotateCcw } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { SERVICE_OPTIONS, type ServiceOptionId } from '../data/landingData';
+import { isValidPhone, normalizeSwissPhone } from '../utils/phone';
 
 interface QuoteFormProps {
   selectedService: ServiceOptionId;
@@ -21,7 +22,7 @@ interface FormFields {
   email: string;
   notes: string;
   privacyAccepted: boolean;
-  website: string;
+  contact_ref_2: string;
 }
 
 interface SubmissionResult {
@@ -38,8 +39,7 @@ function validateClientFields(fields: FormFields): Record<string, string> {
   if (fields.fullName.trim().length < 2) {
     errors.fullName = 'Inserisci nome e cognome (almeno 2 caratteri).';
   }
-  const normalizedPhone = fields.phone.replace(/[\s().-]+/g, '');
-  if (!/^\+?\d{8,15}$/.test(normalizedPhone)) {
+  if (!isValidPhone(fields.phone)) {
     errors.phone =
       'Inserisci un numero telefonico valido (es. +41 79 123 45 67 oppure 091 123 45 67).';
   }
@@ -67,8 +67,15 @@ export function QuoteForm({
   onOpenPrivacy,
 }: QuoteFormProps) {
   const prefersReduced = useReducedMotion();
+  const formUid = useId();
+  const serviceTypeRef = useRef<HTMLSelectElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
   const phoneInputRef = useRef<HTMLInputElement>(null);
+  const cityZipInputRef = useRef<HTMLInputElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
+  const privacyInputRef = useRef<HTMLInputElement>(null);
+  const startedAtRef = useRef<number>(Date.now());
+  const shakeTimeoutRef = useRef<number | null>(null);
 
   const [fields, setFields] = useState<FormFields>({
     serviceType: selectedService,
@@ -78,14 +85,52 @@ export function QuoteForm({
     email: '',
     notes: '',
     privacyAccepted: false,
-    website: '',
+    contact_ref_2: '',
   });
 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [shakeKey, setShakeKey] = useState(0);
+  const [isShaking, setIsShaking] = useState(false);
   const [submitted, setSubmitted] = useState<SubmissionResult | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (shakeTimeoutRef.current !== null) {
+        window.clearTimeout(shakeTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const triggerShake = () => {
+    if (shakeTimeoutRef.current !== null) {
+      window.clearTimeout(shakeTimeoutRef.current);
+    }
+    setIsShaking(false);
+    requestAnimationFrame(() => {
+      setIsShaking(true);
+      shakeTimeoutRef.current = window.setTimeout(() => {
+        setIsShaking(false);
+        shakeTimeoutRef.current = null;
+      }, 500);
+    });
+  };
+
+  const focusFirstError = (errors: Record<string, string>) => {
+    if (errors.serviceType) {
+      serviceTypeRef.current?.focus();
+    } else if (errors.fullName) {
+      nameInputRef.current?.focus();
+    } else if (errors.phone) {
+      phoneInputRef.current?.focus();
+    } else if (errors.cityZip) {
+      cityZipInputRef.current?.focus();
+    } else if (errors.email) {
+      emailInputRef.current?.focus();
+    } else if (errors.privacyAccepted) {
+      privacyInputRef.current?.focus();
+    }
+  };
 
   useEffect(() => {
     setFields((prev) => ({ ...prev, serviceType: selectedService }));
@@ -129,7 +174,8 @@ export function QuoteForm({
 
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
-      setShakeKey((k) => k + 1);
+      triggerShake();
+      focusFirstError(errors);
       return;
     }
 
@@ -143,12 +189,13 @@ export function QuoteForm({
         body: JSON.stringify({
           serviceType: fields.serviceType,
           fullName: fields.fullName.trim(),
-          phone: fields.phone.trim(),
+          phone: normalizeSwissPhone(fields.phone),
           cityZip: fields.cityZip.trim(),
           email: fields.email.trim(),
           notes: fields.notes.trim(),
           privacyAccepted: fields.privacyAccepted,
-          website: fields.website,
+          contact_ref_2: fields.contact_ref_2,
+          startedAt: startedAtRef.current,
         }),
       });
 
@@ -163,12 +210,13 @@ export function QuoteForm({
       if (!response.ok) {
         if (data.fieldErrors) {
           setFieldErrors(data.fieldErrors);
+          focusFirstError(data.fieldErrors);
         }
         setServerError(
           data.error ||
             'Invio non riuscito. Controlla i dati inseriti e riprova tra qualche istante.'
         );
-        setShakeKey((k) => k + 1);
+        triggerShake();
         return;
       }
 
@@ -181,7 +229,7 @@ export function QuoteForm({
       setServerError(
         'Connessione non riuscita con il server. Verifica la rete e invia nuovamente il modulo.'
       );
-      setShakeKey((k) => k + 1);
+      triggerShake();
     } finally {
       setIsSubmitting(false);
     }
@@ -191,6 +239,7 @@ export function QuoteForm({
     setSubmitted(null);
     setFieldErrors({});
     setServerError(null);
+    startedAtRef.current = Date.now();
     setFields({
       serviceType: selectedService,
       fullName: '',
@@ -199,7 +248,7 @@ export function QuoteForm({
       email: '',
       notes: '',
       privacyAccepted: false,
-      website: '',
+      contact_ref_2: '',
     });
   };
 
@@ -261,17 +310,16 @@ export function QuoteForm({
 
   return (
     <form
-      key={shakeKey}
       onSubmit={handleSubmit}
       noValidate
       id="modulo-preventivo"
       className={`rounded-[6px] bg-[#fefdfc] p-4 min-[390px]:p-5 sm:p-7 text-[#1a190e] shadow-[0_12px_32px_rgba(26,25,14,0.28)] ${
-        shakeKey > 0 ? 'animate-form-shake' : ''
+        isShaking ? 'animate-form-shake' : ''
       }`}
     >
       <div className="mb-4 sm:mb-5 border-b border-[#ccc094]/50 pb-3.5 sm:pb-4">
         <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#6a6961]">
-          Gratis · Risposta in 24h · Zero impegno
+          Gratis · Risposta in 1-2 giorni lavorativi · Zero impegno
         </p>
         <h2 className="mt-1 text-[22px] sm:text-[24px] font-extrabold leading-[1.2] tracking-[-0.01em] text-[#1a190e]">
           Ricevi un preventivo gratuito
@@ -290,16 +338,16 @@ export function QuoteForm({
 
       <div className="space-y-3.5">
         {/* Honeypot anti-spam */}
-        <div aria-hidden="true" className="sr-only">
-          <label htmlFor="website">Website</label>
+        <div aria-hidden="true" className="absolute left-[-9999px]">
+          <label htmlFor="contact_ref_2">Riferimento contatto</label>
           <input
-            id="website"
-            name="website"
+            id="contact_ref_2"
+            name="contact_ref_2"
             type="text"
             tabIndex={-1}
             autoComplete="off"
-            value={fields.website}
-            onChange={(e) => updateField('website', e.target.value)}
+            value={fields.contact_ref_2}
+            onChange={(e) => updateField('contact_ref_2', e.target.value)}
           />
         </div>
 
@@ -312,6 +360,7 @@ export function QuoteForm({
             Tipo di intervento *
           </label>
           <select
+            ref={serviceTypeRef}
             id="serviceType"
             name="serviceType"
             value={fields.serviceType}
@@ -321,6 +370,7 @@ export function QuoteForm({
               onServiceChange(val);
             }}
             aria-invalid={Boolean(fieldErrors.serviceType)}
+            aria-describedby={fieldErrors.serviceType ? `${formUid}-serviceType-error` : undefined}
             className={`h-[48px] w-full rounded-[4px] border bg-white px-3.5 text-[16px] sm:text-[15px] font-semibold text-[#1a190e] transition-colors duration-150 focus:border-[#1a190e] ${
               fieldErrors.serviceType ? 'border-[#cc0000]' : 'border-[#ccc094]'
             }`}
@@ -332,7 +382,10 @@ export function QuoteForm({
             ))}
           </select>
           {fieldErrors.serviceType && (
-            <p className="mt-1 text-[12px] font-semibold text-[#cc0000]">
+            <p
+              id={`${formUid}-serviceType-error`}
+              className="mt-1 text-[12px] font-semibold text-[#cc0000]"
+            >
               {fieldErrors.serviceType}
             </p>
           )}
@@ -354,12 +407,16 @@ export function QuoteForm({
               value={fields.fullName}
               onChange={(e) => updateField('fullName', e.target.value)}
               aria-invalid={Boolean(fieldErrors.fullName)}
+              aria-describedby={fieldErrors.fullName ? `${formUid}-fullName-error` : undefined}
               className={`h-[48px] w-full rounded-[4px] border bg-white px-3.5 text-[16px] sm:text-[15px] text-[#1a190e] placeholder:text-[#6a6961] transition-colors duration-150 focus:border-[#1a190e] ${
                 fieldErrors.fullName ? 'border-[#cc0000]' : 'border-[#ccc094]'
               }`}
             />
             {fieldErrors.fullName && (
-              <p className="mt-1 text-[12px] font-semibold text-[#cc0000]">
+              <p
+                id={`${formUid}-fullName-error`}
+                className="mt-1 text-[12px] font-semibold text-[#cc0000]"
+              >
                 {fieldErrors.fullName}
               </p>
             )}
@@ -379,12 +436,18 @@ export function QuoteForm({
               value={fields.phone}
               onChange={(e) => updateField('phone', e.target.value)}
               aria-invalid={Boolean(fieldErrors.phone)}
+              aria-describedby={fieldErrors.phone ? `${formUid}-phone-error` : undefined}
               className={`h-[48px] w-full rounded-[4px] border bg-white px-3.5 text-[16px] sm:text-[15px] text-[#1a190e] placeholder:text-[#6a6961] transition-colors duration-150 focus:border-[#1a190e] ${
                 fieldErrors.phone ? 'border-[#cc0000]' : 'border-[#ccc094]'
               }`}
             />
             {fieldErrors.phone && (
-              <p className="mt-1 text-[12px] font-semibold text-[#cc0000]">{fieldErrors.phone}</p>
+              <p
+                id={`${formUid}-phone-error`}
+                className="mt-1 text-[12px] font-semibold text-[#cc0000]"
+              >
+                {fieldErrors.phone}
+              </p>
             )}
           </div>
         </div>
@@ -396,6 +459,7 @@ export function QuoteForm({
               Comune / NPA (Ticino) *
             </label>
             <input
+              ref={cityZipInputRef}
               id="cityZip"
               name="cityZip"
               type="text"
@@ -404,12 +468,16 @@ export function QuoteForm({
               value={fields.cityZip}
               onChange={(e) => updateField('cityZip', e.target.value)}
               aria-invalid={Boolean(fieldErrors.cityZip)}
+              aria-describedby={fieldErrors.cityZip ? `${formUid}-cityZip-error` : undefined}
               className={`h-[48px] w-full rounded-[4px] border bg-white px-3.5 text-[16px] sm:text-[15px] text-[#1a190e] placeholder:text-[#6a6961] transition-colors duration-150 focus:border-[#1a190e] ${
                 fieldErrors.cityZip ? 'border-[#cc0000]' : 'border-[#ccc094]'
               }`}
             />
             {fieldErrors.cityZip && (
-              <p className="mt-1 text-[12px] font-semibold text-[#cc0000]">
+              <p
+                id={`${formUid}-cityZip-error`}
+                className="mt-1 text-[12px] font-semibold text-[#cc0000]"
+              >
                 {fieldErrors.cityZip}
               </p>
             )}
@@ -420,6 +488,7 @@ export function QuoteForm({
               E-mail <span className="font-normal text-[#6a6961]">(facoltativa)</span>
             </label>
             <input
+              ref={emailInputRef}
               id="email"
               name="email"
               type="email"
@@ -428,12 +497,18 @@ export function QuoteForm({
               value={fields.email}
               onChange={(e) => updateField('email', e.target.value)}
               aria-invalid={Boolean(fieldErrors.email)}
+              aria-describedby={fieldErrors.email ? `${formUid}-email-error` : undefined}
               className={`h-[48px] w-full rounded-[4px] border bg-white px-3.5 text-[16px] sm:text-[15px] text-[#1a190e] placeholder:text-[#6a6961] transition-colors duration-150 focus:border-[#1a190e] ${
                 fieldErrors.email ? 'border-[#cc0000]' : 'border-[#ccc094]'
               }`}
             />
             {fieldErrors.email && (
-              <p className="mt-1 text-[12px] font-semibold text-[#cc0000]">{fieldErrors.email}</p>
+              <p
+                id={`${formUid}-email-error`}
+                className="mt-1 text-[12px] font-semibold text-[#cc0000]"
+              >
+                {fieldErrors.email}
+              </p>
             )}
           </div>
         </div>
@@ -458,11 +533,15 @@ export function QuoteForm({
         <div>
           <label className="flex cursor-pointer items-start gap-2.5 text-[13px] leading-[1.5] text-[#312e1e]">
             <input
+              ref={privacyInputRef}
               type="checkbox"
               name="privacyAccepted"
               checked={fields.privacyAccepted}
               onChange={(e) => updateField('privacyAccepted', e.target.checked)}
               aria-invalid={Boolean(fieldErrors.privacyAccepted)}
+              aria-describedby={
+                fieldErrors.privacyAccepted ? `${formUid}-privacyAccepted-error` : undefined
+              }
               className="mt-0.5 h-[18px] w-[18px] shrink-0 rounded-[3px] border border-[#ccc094] accent-[#1a190e] cursor-pointer"
             />
             <span>
@@ -479,7 +558,10 @@ export function QuoteForm({
             </span>
           </label>
           {fieldErrors.privacyAccepted && (
-            <p className="mt-1 text-[12px] font-semibold text-[#cc0000]">
+            <p
+              id={`${formUid}-privacyAccepted-error`}
+              className="mt-1 text-[12px] font-semibold text-[#cc0000]"
+            >
               {fieldErrors.privacyAccepted}
             </p>
           )}
@@ -495,7 +577,7 @@ export function QuoteForm({
         transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
         className="group mt-5 flex min-h-[54px] w-full items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-4 py-3 text-center text-[15px] sm:px-6 sm:text-[17px] font-bold leading-snug text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.14)] transition-colors duration-200 hover:bg-[#f2cf2a] hover:shadow-[0_6px_14px_rgba(26,25,14,0.18)] disabled:opacity-60 cursor-pointer"
       >
-        <span>{isSubmitting ? 'Invio richiesta in corso...' : 'Ricevi il tuo preventivo gratuito in 24h'}</span>
+        <span>{isSubmitting ? 'Invio richiesta in corso...' : 'Richiedi il tuo preventivo gratuito'}</span>
         {!isSubmitting && (
           <ArrowRight
             className="h-5 w-5 transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)] group-hover:translate-x-1"
@@ -507,7 +589,7 @@ export function QuoteForm({
 
       <div className="mt-3 flex items-center justify-center gap-2 text-[12px] text-[#6a6961]">
         <Check className="h-3.5 w-3.5 text-[#1a190e]" strokeWidth={2.5} aria-hidden="true" />
-        <span>100% gratuito e senza impegno · Installatori locali qualificati in Ticino</span>
+        <span>100% gratuito e senza impegno · Installatori partner selezionati in Ticino</span>
       </div>
     </form>
   );

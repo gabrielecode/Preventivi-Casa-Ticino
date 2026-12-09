@@ -50,8 +50,8 @@ export function ServicesBand({
 
             <p className="mt-3 max-w-[65ch] text-[15px] leading-[1.6] text-[#6a6961]">
               Riduci i consumi di riscaldamento e proteggi la casa dal rumore. Ricevi un’offerta
-              diretta da un installatore qualificato in Ticino, che verifica anche gli incentivi
-              cantonali disponibili.
+              diretta da installatori partner selezionati in Ticino, che verificano anche gli
+              incentivi cantonali disponibili.
             </p>
 
             {/* Vertical stack of service rows */}
@@ -202,13 +202,13 @@ export function ServicesBand({
                 <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-[#312e1e] p-6 text-center text-[#ccc094]">
                   <ImageOff className="h-7 w-7" strokeWidth={2} aria-hidden="true" />
                   <span className="text-[13px] font-semibold">
-                    Installatori qualificati in tutto il Ticino
+                    Installatori partner selezionati in Ticino
                   </span>
                 </div>
               ) : (
                 <img
                   src={CRAFTSMAN_IMAGE}
-                  alt="Installatore locale qualificato durante il rilievo misure per finestre e persiane a Lugano, Canton Ticino"
+                  alt="Installatore partner selezionato durante il rilievo misure per finestre e persiane a Lugano, Canton Ticino"
                   width={1200}
                   height={896}
                   loading="lazy"
@@ -225,8 +225,9 @@ export function ServicesBand({
                 Preventivo gratuito da un artigiano del Ticino
               </h3>
               <p className="mt-2.5 text-[14px] leading-[1.6] text-[#6a6961]">
-                Risparmia tempo e denaro. Inoltriamo la richiesta a un installatore qualificato della
-                tua zona per sopralluogo gratuito e preventivo in 24 ore.
+                Risparmia tempo e denaro. Inoltriamo la richiesta a installatori partner selezionati
+                nella tua zona: ti ricontattiamo entro 1-2 giorni lavorativi per il sopralluogo
+                gratuito.
               </p>
 
               <div className="mt-5 space-y-3">
@@ -238,7 +239,7 @@ export function ServicesBand({
                   transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
                   className="flex h-[56px] w-full items-center justify-center gap-2 rounded-[4px] bg-[#ffde3c] px-5 text-[15px] font-bold text-[#1a190e] shadow-[0_2px_6px_rgba(26,25,14,0.12)] transition-colors duration-200 hover:bg-[#f2cf2a] hover:shadow-[0_4px_12px_rgba(26,25,14,0.16)] cursor-pointer"
                 >
-                  <span>Ricevi il tuo preventivo gratuito in 24h</span>
+                  <span>Richiedi il tuo preventivo gratuito</span>
                   <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
                 </motion.button>
 

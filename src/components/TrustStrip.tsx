@@ -4,11 +4,11 @@ import { motion, useReducedMotion } from 'motion/react';
 const TRUST_ITEMS = [
   {
     icon: Compass,
-    label: 'Risposta garantita entro 24h',
+    label: 'Ricontatto entro 1-2 giorni lavorativi',
   },
   {
     icon: Ruler,
-    label: 'Installatori locali in tutto il Ticino',
+    label: 'Installatori partner selezionati in Ticino',
   },
   {
     icon: Wrench,
