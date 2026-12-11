@@ -70,15 +70,15 @@ function CityDetailPage({
           </span>
         </div>
 
-        <h1 className="mt-3 text-balance text-[26px] min-[390px]:text-[30px] font-extrabold leading-[1.14] tracking-[-0.01em] sm:text-[40px]">
+        <h1 className="mt-3 max-w-[24ch] text-balance text-[26px] min-[390px]:text-[30px] font-extrabold leading-[1.15] tracking-[-0.015em] sm:text-[40px]">
           {city.heroTitle}
         </h1>
 
-        <p className="mt-3 text-[13px] font-semibold text-[#ffde3c]/95">
+        <p className="mt-3.5 text-[13.5px] font-semibold leading-[1.5] text-[#ffde3c]/95">
           Punti di riferimento locali: {city.landmark}
         </p>
 
-        <div className="mt-4 space-y-3 max-w-[70ch] text-[15px] sm:text-[16px] leading-[1.65] text-[#fefdfc]/92">
+        <div className="mt-5 max-w-[65ch] space-y-4 text-[15.5px] sm:text-[16.5px] leading-[1.72] text-[#fefdfc]/92">
           {city.introParagraphs.map((paragraph) => (
             <p key={paragraph.slice(0, 32)}>{paragraph}</p>
           ))}
@@ -108,14 +108,14 @@ function CityDetailPage({
           </div>
           <h2
             id="competenza-locale-heading"
-            className="mt-2 text-balance text-[24px] font-extrabold leading-[1.2] text-[#1a190e] sm:text-[28px]"
+            className="mt-2 max-w-[30ch] text-balance text-[24px] font-extrabold leading-[1.2] text-[#1a190e] sm:text-[28px]"
           >
             {city.permitsHeading}
           </h2>
-          <p className="mt-3 text-[15px] leading-[1.7] text-[#312e1e]">
+          <p className="mt-3.5 max-w-[66ch] text-[15.5px] leading-[1.72] text-[#312e1e]">
             {city.permitsNote}
           </p>
-          <p className="mt-3 text-[13px] text-[#6a6961]">
+          <p className="mt-3.5 text-[13.5px] leading-[1.5] text-[#6a6961]">
             Fonte normativa di riferimento:{' '}
             <a
               href={city.permitsSourceUrl}
@@ -128,18 +128,22 @@ function CityDetailPage({
             </a>
           </p>
 
-          <div className="mt-6 grid grid-cols-1 gap-6 border-t border-[#ccc094]/40 pt-6 md:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-6 border-t border-[#ccc094]/40 pt-6 md:grid-cols-2 md:gap-8">
             <div>
-              <h3 className="text-[17px] font-bold text-[#1a190e]">
+              <h3 className="text-[17.5px] font-bold leading-[1.3] text-[#1a190e]">
                 Clima ed esposizione a {city.name}
               </h3>
-              <p className="mt-2 text-[14px] leading-[1.65] text-[#312e1e]">{city.climateNote}</p>
+              <p className="mt-2.5 max-w-[54ch] text-[15px] leading-[1.68] text-[#312e1e]">
+                {city.climateNote}
+              </p>
             </div>
             <div>
-              <h3 className="text-[17px] font-bold text-[#1a190e]">
+              <h3 className="text-[17.5px] font-bold leading-[1.3] text-[#1a190e]">
                 Edifici e tipologie abitative locali
               </h3>
-              <p className="mt-2 text-[14px] leading-[1.65] text-[#312e1e]">{city.architectureNote}</p>
+              <p className="mt-2.5 max-w-[54ch] text-[15px] leading-[1.68] text-[#312e1e]">
+                {city.architectureNote}
+              </p>
             </div>
           </div>
         </div>
@@ -186,8 +190,10 @@ function CityDetailPage({
         <div className="space-y-4">
           {city.localFaq.map((faq) => (
             <div key={faq.question} className="rounded-[6px] border border-[#ccc094]/60 bg-white p-5 sm:p-6">
-              <h3 className="text-[17px] font-bold leading-[1.35] text-[#1a190e]">{faq.question}</h3>
-              <p className="mt-2 text-[14px] sm:text-[15px] leading-[1.65] text-[#312e1e]">{faq.answer}</p>
+              <h3 className="text-[17.5px] font-bold leading-[1.35] text-[#1a190e]">{faq.question}</h3>
+              <p className="mt-2.5 max-w-[66ch] text-[15px] leading-[1.7] text-[#312e1e]">
+                {faq.answer}
+              </p>
             </div>
           ))}
         </div>
@@ -286,12 +292,12 @@ function CityDetailPage({
       {/* CTA finale + collegamenti interni alle altre guide locali ticinesi */}
       <section className="mt-10 rounded-[6px] bg-[#312e1e] p-6 text-[#fefdfc] sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-[20px] sm:text-[24px] font-extrabold text-[#fefdfc]">
+          <div className="max-w-[58ch]">
+            <h2 className="text-[20px] sm:text-[24px] font-extrabold leading-[1.25] text-[#fefdfc]">
               Devi installare finestre, tende o pergole a {city.name}?
             </h2>
-            <p className="mt-1 text-[14px] text-[#fefdfc]/85">
-              Invia la tua richiesta in 60 secondi: ti ricontattiamo entro 1-2 giorni lavorativi per la zona di {city.name}.
+            <p className="mt-1.5 text-[14.5px] leading-[1.6] text-[#fefdfc]/88">
+              Invia la tua richiesta in 60 secondi: ti ricontattiamo entro 1–2 giorni lavorativi per la zona di {city.name}.
             </p>
           </div>
           <button
@@ -363,10 +369,10 @@ export function SubPageView({
           <span>Torna alla pagina principale</span>
         </a>
 
-        <h1 className="mt-5 text-[28px] min-[390px]:text-[32px] font-extrabold leading-[1.15] text-[#1a190e] sm:text-[42px]">
+        <h1 className="mt-5 text-[28px] min-[390px]:text-[32px] font-extrabold leading-[1.15] tracking-[-0.015em] text-[#1a190e] sm:text-[42px]">
           Chi siamo — Preventivi Casa Ticino
         </h1>
-        <p className="mt-4 text-[16px] leading-[1.65] text-[#312e1e]">
+        <p className="mt-4 max-w-[66ch] text-[16px] sm:text-[17px] leading-[1.72] text-[#312e1e]">
           Preventivi Casa Ticino è un servizio locale gestito da{' '}
           <strong>Connect &amp; Create di G. Sestito</strong>, con sede a Morbio Inferiore (TI).
           Mettiamo in contatto diretto privati e aziende del Canton Ticino con installatori partner
@@ -375,24 +381,30 @@ export function SubPageView({
 
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div className="rounded-[6px] border border-[#ccc094]/60 bg-[#f5f5f5] p-6">
-            <h2 className="text-[18px] font-bold text-[#1a190e]">Come selezioniamo i partner</h2>
-            <p className="mt-2 text-[14px] leading-[1.6] text-[#312e1e]">
+            <h2 className="text-[18.5px] font-bold leading-[1.3] text-[#1a190e]">
+              Come selezioniamo i partner
+            </h2>
+            <p className="mt-2.5 text-[15px] leading-[1.68] text-[#312e1e]">
               Collaboriamo solo con aziende e artigiani attivi sul territorio ticinese, in grado di
               eseguire rilievi misure in loco e posa conforme alle norme SIA e VKF.
             </p>
           </div>
           <div className="rounded-[6px] border border-[#ccc094]/60 bg-[#f5f5f5] p-6">
-            <h2 className="text-[18px] font-bold text-[#1a190e]">Servizio trasparente e gratuito</h2>
-            <p className="mt-2 text-[14px] leading-[1.6] text-[#312e1e]">
+            <h2 className="text-[18.5px] font-bold leading-[1.3] text-[#1a190e]">
+              Servizio trasparente e gratuito
+            </h2>
+            <p className="mt-2.5 text-[15px] leading-[1.68] text-[#312e1e]">
               Per chi richiede un preventivo il portale è sempre gratuito e senza vincoli. Nessun
               call center: vieni contattato solo dal tecnico della tua zona.
             </p>
           </div>
         </div>
 
-        <div className="mt-8 rounded-[6px] border border-[#ccc094]/60 bg-white p-6">
-          <h2 className="text-[20px] font-bold text-[#1a190e]">Responsabile editoriale e tecnico</h2>
-          <p className="mt-2 text-[14px] leading-[1.6] text-[#312e1e]">
+        <div className="mt-8 rounded-[6px] border border-[#ccc094]/60 bg-white p-6 sm:p-7">
+          <h2 className="text-[20px] font-bold leading-[1.3] text-[#1a190e]">
+            Responsabile editoriale e tecnico
+          </h2>
+          <p className="mt-2.5 max-w-[66ch] text-[15px] leading-[1.68] text-[#312e1e]">
             <strong>Gabriele Sestito</strong> — Coordinatore del portale presso Connect &amp; Create
             di G. Sestito, 6834 Morbio Inferiore (TI), Svizzera. I testi tecnici fanno riferimento
             alle linee guida ufficiali del{' '}
@@ -415,7 +427,7 @@ export function SubPageView({
             </a>
             .
           </p>
-          <p className="mt-2 text-[13px] text-[#6a6961]">
+          <p className="mt-3 text-[13.5px] text-[#6a6961]">
             Ultimo aggiornamento: <time dateTime="2026-12-07">7 dicembre 2026</time>
           </p>
         </div>
@@ -438,10 +450,10 @@ export function SubPageView({
           <span>Torna alla pagina principale</span>
         </a>
 
-        <h1 className="mt-5 text-[28px] min-[390px]:text-[32px] font-extrabold leading-[1.15] text-[#1a190e] sm:text-[42px]">
+        <h1 className="mt-5 text-[28px] min-[390px]:text-[32px] font-extrabold leading-[1.15] tracking-[-0.015em] text-[#1a190e] sm:text-[42px]">
           Contatti e sede operativa in Ticino
         </h1>
-        <p className="mt-4 text-[16px] leading-[1.65] text-[#312e1e]">
+        <p className="mt-4 max-w-[64ch] text-[16px] sm:text-[17px] leading-[1.7] text-[#312e1e]">
           Hai domande su una richiesta inviata, vuoi segnalare un partner oppure collaborare come{' '}
           <a
             href="/per-installatori"
@@ -460,26 +472,26 @@ export function SubPageView({
           <div className="rounded-[6px] border border-[#ccc094]/60 bg-[#f5f5f5] p-6 space-y-3">
             <div className="flex items-center gap-2 text-[#1a190e]">
               <Building2 className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
-              <h2 className="text-[18px] font-bold">Sede e dati aziendali (NAP)</h2>
+              <h2 className="text-[18.5px] font-bold">Sede e dati aziendali (NAP)</h2>
             </div>
-            <p className="text-[14px] leading-[1.6] text-[#312e1e]">
+            <p className="text-[15px] leading-[1.68] text-[#312e1e]">
               <strong>Preventivi Casa Ticino</strong>
               <br />
               Connect &amp; Create di G. Sestito
               <br />
               6834 Morbio Inferiore (TI), Svizzera
             </p>
-            <p className="text-[14px] text-[#312e1e]">
+            <p className="text-[14.5px] text-[#312e1e]">
               Orari segreteria: Lun – Ven, 08:30 – 18:00
             </p>
           </div>
 
-          <div className="rounded-[6px] border border-[#ccc094]/60 bg-[#f5f5f5] p-6 space-y-3">
+          <div className="rounded-[6px] border border-[#ccc094]/60 bg-[#f5f5f5] p-6 space-y-3.5">
             <div className="flex items-center gap-2 text-[#1a190e]">
               <Mail className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
-              <h2 className="text-[18px] font-bold">Recapito diretto e richieste</h2>
+              <h2 className="text-[18.5px] font-bold">Recapito diretto e richieste</h2>
             </div>
-            <p className="text-[14px] leading-[1.6] text-[#312e1e]">
+            <p className="text-[15px] leading-[1.68] text-[#312e1e]">
               Email:{' '}
               <a
                 href="mailto:info@sititicino.ch"
@@ -516,18 +528,20 @@ export function SubPageView({
         <span>Torna alla pagina principale</span>
       </a>
 
-      <h1 className="mt-5 text-[28px] min-[390px]:text-[32px] font-extrabold leading-[1.15] text-[#1a190e] sm:text-[42px]">
+      <h1 className="mt-5 text-[28px] min-[390px]:text-[32px] font-extrabold leading-[1.15] tracking-[-0.015em] text-[#1a190e] sm:text-[42px]">
         Termini di servizio e politica editoriale
       </h1>
-      <p className="mt-3 text-[13px] text-[#6a6961]">
+      <p className="mt-3 text-[13.5px] text-[#6a6961]">
         Pubblicato il <time dateTime="2026-06-01">1 giugno 2026</time> · Aggiornato il{' '}
         <time dateTime="2026-12-07">7 dicembre 2026</time>
       </p>
 
-      <div className="mt-8 space-y-6 text-[15px] leading-[1.65] text-[#312e1e]">
-        <section className="rounded-[6px] border border-[#ccc094]/60 bg-white p-6">
-          <h2 className="text-[19px] font-bold text-[#1a190e]">1. Natura del servizio</h2>
-          <p className="mt-2">
+      <div className="mt-8 space-y-6 text-[15.5px] leading-[1.72] text-[#312e1e]">
+        <section className="rounded-[6px] border border-[#ccc094]/60 bg-white p-6 sm:p-7">
+          <h2 className="text-[19.5px] font-bold leading-[1.3] text-[#1a190e]">
+            1. Natura del servizio
+          </h2>
+          <p className="mt-2.5 max-w-[66ch]">
             Preventivi Casa Ticino (gestito da Connect &amp; Create di G. Sestito, Morbio Inferiore
             TI) opera come servizio gratuito di intermediazione. Il portale trasmette la richiesta
             dell’utente a installatori partner attivi nella zona indicata e non esegue in proprio
@@ -535,11 +549,11 @@ export function SubPageView({
           </p>
         </section>
 
-        <section className="rounded-[6px] border border-[#ccc094]/60 bg-white p-6">
-          <h2 className="text-[19px] font-bold text-[#1a190e]">
+        <section className="rounded-[6px] border border-[#ccc094]/60 bg-white p-6 sm:p-7">
+          <h2 className="text-[19.5px] font-bold leading-[1.3] text-[#1a190e]">
             2. Gratuità e rapporto contrattuale
           </h2>
-          <p className="mt-2">
+          <p className="mt-2.5 max-w-[66ch]">
             L’invio del modulo e il sopralluogo informativo sono gratuiti per il richiedente e senza
             alcun vincolo d’acquisto. L’eventuale contratto di fornitura e posa viene concluso
             direttamente tra cliente e installatore scelto. Per il servizio di messa in contatto,
@@ -547,18 +561,18 @@ export function SubPageView({
           </p>
         </section>
 
-        <section className="rounded-[6px] border border-[#ccc094]/60 bg-white p-6">
-          <h2 className="text-[19px] font-bold text-[#1a190e]">
+        <section className="rounded-[6px] border border-[#ccc094]/60 bg-white p-6 sm:p-7">
+          <h2 className="text-[19.5px] font-bold leading-[1.3] text-[#1a190e]">
             3. Politica editoriale e verifica delle fonti
           </h2>
-          <p className="mt-2">
+          <p className="mt-2.5 max-w-[66ch]">
             Le informazioni tecniche su serramenti, parapetti, porte tagliafuoco e sussidi cantonali
             vengono redatte da Gabriele Sestito e riviste periodicamente rispetto alle pubblicazioni
             ufficiali svizzere:
           </p>
-          <ul className="mt-3 space-y-1.5">
+          <ul className="mt-3.5 space-y-2">
             {SIA_STANDARDS.map((s) => (
-              <li key={s.code} className="flex items-center gap-2 text-[14px]">
+              <li key={s.code} className="flex items-center gap-2 text-[14.5px]">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-[#1a190e]" strokeWidth={2} aria-hidden="true" />
                 <a
                   href={s.sourceUrl}

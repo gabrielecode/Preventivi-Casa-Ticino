@@ -84,7 +84,7 @@ export function CookieBanner({
           >
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.08em] text-[#6a6961]">
+                <div className="flex items-center gap-2 text-[12.5px] font-bold tracking-[0.02em] text-[#6a6961]">
                   <ShieldCheck className="h-4 w-4 text-[#1a190e]" strokeWidth={2} aria-hidden="true" />
                   <span>Protezione dei dati · Svizzera (LPD / LTC)</span>
                 </div>
@@ -94,7 +94,7 @@ export function CookieBanner({
                 >
                   Informativa sui cookie tecnici
                 </h2>
-                <p className="mt-1.5 max-w-[84ch] text-[14px] leading-[1.55] text-[#312e1e]">
+                <p className="mt-1.5 max-w-[68ch] text-[14.5px] leading-[1.65] text-[#312e1e]">
                   Questo sito utilizza esclusivamente strumenti tecnici essenziali per il
                   funzionamento e la sicurezza del modulo. Nessun cookie di analisi o marketing è
                   attivo (vedi{' '}
@@ -122,11 +122,12 @@ export function CookieBanner({
             </div>
 
             <div className="mt-4 flex flex-col gap-3 border-t border-[#ccc094]/50 pt-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-2.5 text-[13px] text-[#312e1e]">
-                <span className="inline-flex items-center gap-1 rounded-[3px] bg-[#312e1e] px-2 py-0.5 text-[11px] font-bold text-[#fefdfc]">
-                  <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] leading-[1.5] text-[#312e1e]">
+                <span className="inline-flex items-center gap-1 font-bold text-[#1a190e]">
+                  <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
                   Essenziali
                 </span>
+                <span aria-hidden="true" className="text-[#6a6961]">·</span>
                 <span>Solo archiviazione tecnica necessaria per inviare e ricordare la scelta.</span>
               </div>
 

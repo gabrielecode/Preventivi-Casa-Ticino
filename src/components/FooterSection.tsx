@@ -34,11 +34,11 @@ export function FooterSection({
             <p className="text-[22px] font-extrabold tracking-[-0.02em] text-[#fefdfc]">
               Preventivi Casa Ticino
             </p>
-            <p className="mt-3 max-w-[44ch] text-[14px] leading-[1.6] text-[#ccc094]">
+            <p className="mt-3 max-w-[40ch] text-[14.5px] leading-[1.65] text-[#ccc094]">
               Servizio gratuito in Canton Ticino per finestre, serramenti, persiane, porte
               blindate, parapetti, tende da sole, pergole e zanzariere.
             </p>
-            <p className="mt-3 text-[13px] leading-[1.55] text-[#fefdfc]/85">
+            <p className="mt-3.5 text-[13.5px] leading-[1.58] text-[#fefdfc]/85">
               Connect &amp; Create di G. Sestito · 6834 Morbio Inferiore (TI), Svizzera
             </p>
           </div>
@@ -47,7 +47,7 @@ export function FooterSection({
           <div className="grid grid-cols-2 gap-6 md:contents">
             {/* Column 2: Informazioni & E-E-A-T */}
             <div className="md:col-span-2">
-              <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#ccc094]">
+              <p className="text-[13px] font-bold tracking-[0.02em] text-[#ccc094]">
                 Informazioni
               </p>
               <ul className="mt-3 space-y-2 text-[14px]">
@@ -101,7 +101,7 @@ export function FooterSection({
 
             {/* Column 3: Zone Ticino */}
             <div className="md:col-span-2">
-              <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#ccc094]">
+              <p className="text-[13px] font-bold tracking-[0.02em] text-[#ccc094]">
                 Zone servite
               </p>
               <ul className="mt-3 space-y-2 text-[14px]">
@@ -122,12 +122,12 @@ export function FooterSection({
 
           {/* Column 4: Primary action & Direct contact */}
           <div className="md:col-span-4">
-            <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#ccc094]">
+            <p className="text-[13px] font-bold tracking-[0.02em] text-[#ccc094]">
               Preventivo gratuito in Ticino
             </p>
-            <p className="mt-3 text-[14px] leading-[1.6] text-[#fefdfc]/90">
+            <p className="mt-3 max-w-[44ch] text-[14.5px] leading-[1.65] text-[#fefdfc]/90">
               Vuoi risparmiare sul riscaldamento o valorizzare il terrazzo? Ti ricontattiamo entro
-              1-2 giorni lavorativi da installatori partner selezionati, senza impegno.
+              1–2 giorni lavorativi da installatori partner selezionati, senza impegno.
             </p>
             <motion.button
               type="button"
@@ -165,10 +165,10 @@ export function FooterSection({
           id="privacy"
           className="mt-12 border-t border-[#ccc094]/30 pt-8"
         >
-          <h2 className="text-[14px] font-bold uppercase tracking-[0.06em] text-[#fefdfc]">
+          <h2 className="text-[14.5px] font-bold tracking-[0.01em] text-[#fefdfc]">
             Informativa sulla privacy (LPD — Svizzera)
           </h2>
-          <p className="mt-2 max-w-[92ch] text-[13px] leading-[1.65] text-[#ccc094]">
+          <p className="mt-2.5 max-w-[74ch] text-[13.5px] leading-[1.7] text-[#ccc094]">
             Titolare del trattamento: Connect &amp; Create di G. Sestito, 6834 Morbio Inferiore (TI),
             Svizzera,{' '}
             <a

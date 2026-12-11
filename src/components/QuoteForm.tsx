@@ -281,13 +281,13 @@ export function QuoteForm({
           </motion.svg>
         </div>
 
-        <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#6a6961]">
+        <p className="text-[13px] font-semibold tracking-[0.01em] text-[#6a6961]">
           Richiesta registrata · Rif. <span className="tabular-nums">{submitted.referenceCode}</span>
         </p>
-        <h2 className="mt-1 text-[24px] font-extrabold leading-[1.2] text-[#1a190e]">
+        <h2 className="mt-1.5 text-[24px] font-extrabold leading-[1.2] text-[#1a190e]">
           Richiesta di preventivo ricevuta
         </h2>
-        <p className="mt-3 text-[15px] leading-[1.6] text-[#312e1e]">
+        <p className="mt-3 max-w-[46ch] text-[15px] leading-[1.65] text-[#312e1e]">
           La tua richiesta per <strong className="font-bold">{submitted.serviceType}</strong> viene
           inoltrata a un installatore partner della tua zona (
           <strong className="font-bold">{submitted.cityZip}</strong>), che ti contatterà
@@ -318,8 +318,8 @@ export function QuoteForm({
       }`}
     >
       <div className="mb-4 sm:mb-5 border-b border-[#ccc094]/50 pb-3.5 sm:pb-4">
-        <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#6a6961]">
-          Gratis · Risposta in 1-2 giorni lavorativi · Zero impegno
+        <p className="text-[13px] font-semibold tracking-[0.01em] text-[#6a6961]">
+          Gratis · Risposta in 1–2 giorni lavorativi · Zero impegno
         </p>
         <h2 className="mt-1 text-[22px] sm:text-[24px] font-extrabold leading-[1.2] tracking-[-0.01em] text-[#1a190e]">
           Ricevi un preventivo gratuito
@@ -587,8 +587,8 @@ export function QuoteForm({
         )}
       </motion.button>
 
-      <div className="mt-3 flex items-center justify-center gap-2 text-[12px] text-[#6a6961]">
-        <Check className="h-3.5 w-3.5 text-[#1a190e]" strokeWidth={2.5} aria-hidden="true" />
+      <div className="mt-3 flex items-center justify-center gap-2 text-center text-[12.5px] leading-[1.45] text-[#6a6961]">
+        <Check className="h-3.5 w-3.5 shrink-0 text-[#1a190e]" strokeWidth={2.5} aria-hidden="true" />
         <span>100% gratuito e senza impegno · Installatori partner selezionati in Ticino</span>
       </div>
     </form>

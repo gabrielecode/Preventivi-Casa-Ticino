@@ -152,13 +152,12 @@ export function HowItWorksSection({ onJumpToForm }: HowItWorksSectionProps) {
       className="border-t border-[#ccc094]/40 bg-[#fefdfc] py-12 sm:py-[72px] lg:py-[88px]"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <div className="max-w-[680px]">
-          <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#6a6961]">
+        <div className="max-w-[660px]">
+          <p className="text-[13px] font-bold tracking-[0.02em] text-[#6a6961]">
             Come funziona in Ticino
           </p>
-          <h2 className="mt-2 text-balance text-[26px] min-[390px]:text-[28px] font-semibold leading-[1.16] tracking-[-0.01em] text-[#1a190e] sm:text-[38px]">
-            Dalla richiesta al preventivo in 1-2 giorni lavorativi,{' '}
-            <span className="font-extrabold">senza stress e zero impegno</span>
+          <h2 className="mt-2 text-balance text-[26px] min-[390px]:text-[28px] font-extrabold leading-[1.16] tracking-[-0.015em] text-[#1a190e] sm:text-[36px]">
+            Dalla richiesta al preventivo in 1–2 giorni lavorativi, senza stress e zero impegno
           </h2>
         </div>
 
@@ -220,16 +219,16 @@ export function HowItWorksSection({ onJumpToForm }: HowItWorksSectionProps) {
                 >
                   <div className="flex items-center justify-between gap-4 border-b border-[#ccc094]/50 pb-4">
                     <div>
-                      <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#6a6961]">
+                      <span className="text-[13px] font-bold tracking-[0.02em] text-[#6a6961] tabular-nums">
                         Fase {currentStep.number}
                       </span>
-                      <h3 className="mt-0.5 text-[22px] font-extrabold leading-[1.25] text-[#1a190e]">
+                      <h3 className="mt-0.5 text-[21px] sm:text-[23px] font-extrabold leading-[1.25] text-[#1a190e]">
                         {currentStep.title}
                       </h3>
                     </div>
                   </div>
 
-                  <p className="mt-4 text-[16px] leading-[1.65] text-[#312e1e]">
+                  <p className="mt-4 max-w-[60ch] text-[15.5px] sm:text-[16px] leading-[1.68] text-[#312e1e]">
                     {currentStep.description}
                   </p>
 
@@ -238,7 +237,7 @@ export function HowItWorksSection({ onJumpToForm }: HowItWorksSectionProps) {
                     <StepBlueprintGraphic stepIndex={activeIndex} />
                   </div>
 
-                  <ul className="mt-5 space-y-2.5">
+                  <ul className="mt-5 space-y-3 max-w-[60ch]">
                     {currentStep.deliverables.map((item, idx) => (
                       <motion.li
                         key={item}
@@ -249,7 +248,7 @@ export function HowItWorksSection({ onJumpToForm }: HowItWorksSectionProps) {
                           delay: prefersReduced ? 0 : 0.06 + idx * 0.05,
                           ease: [0.2, 0, 0, 1],
                         }}
-                        className="flex items-start gap-2.5 text-[14px] leading-[1.55] text-[#1a190e]"
+                        className="flex items-start gap-2.5 text-[14.5px] sm:text-[15px] leading-[1.6] text-[#1a190e]"
                       >
                         <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] bg-[#ffde3c]">
                           <Check className="h-3.5 w-3.5 text-[#1a190e]" strokeWidth={2.5} aria-hidden="true" />
@@ -262,7 +261,7 @@ export function HowItWorksSection({ onJumpToForm }: HowItWorksSectionProps) {
               </AnimatePresence>
 
               <div className="mt-6 flex flex-col gap-4 border-t border-[#ccc094]/50 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-[13px] font-semibold text-[#6a6961]">
+                <p className="text-[14px] font-semibold leading-[1.5] text-[#312e1e]">
                   {currentStep.homeownerNote}
                 </p>
                 <motion.button

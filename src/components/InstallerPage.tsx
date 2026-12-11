@@ -362,11 +362,11 @@ export function InstallerPage({ onNavigate, onOpenPrivacy }: InstallerPageProps)
           <span>Partnership per artigiani e aziende in Canton Ticino</span>
         </div>
 
-        <h1 className="mt-3 text-balance text-[26px] min-[390px]:text-[30px] font-extrabold leading-[1.14] tracking-[-0.01em] sm:text-[40px]">
+        <h1 className="mt-3 max-w-[22ch] text-balance text-[26px] min-[390px]:text-[30px] font-extrabold leading-[1.15] tracking-[-0.015em] sm:text-[40px]">
           Ricevi richieste di preventivo qualificate in Ticino
         </h1>
 
-        <p className="mt-4 max-w-[68ch] text-[15px] sm:text-[16px] leading-[1.65] text-[#fefdfc]/92">
+        <p className="mt-4 max-w-[64ch] text-[15.5px] sm:text-[16.5px] leading-[1.72] text-[#fefdfc]/92">
           Collabora con Preventivi Casa Ticino per ricevere richieste reali da proprietari di casa,
           amministratori e imprese edili che cercano installatori locali di finestre, serramenti,
           persiane, tende da sole e pergole.
@@ -410,10 +410,10 @@ export function InstallerPage({ onNavigate, onOpenPrivacy }: InstallerPageProps)
                 <div className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] bg-[#312e1e] text-[#ffde3c]">
                   <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 text-[18px] font-bold leading-[1.3] text-[#1a190e]">
+                <h3 className="mt-4 text-[18.5px] font-bold leading-[1.3] text-[#1a190e]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-[14px] leading-[1.6] text-[#312e1e]">
+                <p className="mt-2.5 text-[15px] leading-[1.66] text-[#312e1e]">
                   {item.description}
                 </p>
               </div>
@@ -425,14 +425,14 @@ export function InstallerPage({ onNavigate, onOpenPrivacy }: InstallerPageProps)
       {/* Elenco requisiti per candidarsi */}
       <section className="mt-10 sm:mt-12" aria-labelledby="requisiti-candidatura-heading">
         <div className="rounded-[6px] border border-[#ccc094]/60 bg-white p-6 sm:p-8">
-          <p className="text-[12px] font-bold text-[#6a6961]">Candidatura semplice</p>
+          <p className="text-[13px] font-bold tracking-[0.02em] text-[#6a6961]">Candidatura semplice</p>
           <h2
             id="requisiti-candidatura-heading"
-            className="mt-1 text-balance text-[24px] font-extrabold leading-[1.2] text-[#1a190e] sm:text-[28px]"
+            className="mt-1.5 text-balance text-[24px] font-extrabold leading-[1.2] text-[#1a190e] sm:text-[28px]"
           >
             Cosa serve per candidarsi
           </h2>
-          <p className="mt-2 max-w-[68ch] text-[15px] leading-[1.65] text-[#312e1e]">
+          <p className="mt-2.5 max-w-[64ch] text-[15.5px] leading-[1.68] text-[#312e1e]">
             Compila il modulo rapido qui sotto con questi quattro dati essenziali per valutare la
             copertura nella tua area.
           </p>
@@ -441,16 +441,16 @@ export function InstallerPage({ onNavigate, onOpenPrivacy }: InstallerPageProps)
             {REQUIREMENTS.map((req) => (
               <li
                 key={req.label}
-                className="flex items-start gap-3 rounded-[6px] border border-[#ccc094]/40 bg-[#f5f5f5] p-4"
+                className="flex items-start gap-3 rounded-[6px] border border-[#ccc094]/40 bg-[#f5f5f5] p-4.5"
               >
                 <Check
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#1a190e]"
+                  className="mt-1 h-4 w-4 shrink-0 text-[#1a190e]"
                   strokeWidth={2.5}
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-[15px] font-bold text-[#1a190e]">{req.label}</p>
-                  <p className="mt-1 text-[14px] leading-[1.55] text-[#312e1e]">{req.detail}</p>
+                  <p className="text-[15.5px] font-bold text-[#1a190e]">{req.label}</p>
+                  <p className="mt-1 text-[14.5px] leading-[1.6] text-[#312e1e]">{req.detail}</p>
                 </div>
               </li>
             ))}
@@ -466,20 +466,20 @@ export function InstallerPage({ onNavigate, onOpenPrivacy }: InstallerPageProps)
       >
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
-            <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#ffde3c]">
+            <p className="text-[13px] font-bold tracking-[0.02em] text-[#ffde3c]">
               Candidatura partner Ticino
             </p>
             <h2
               id="modulo-installatore-heading"
-              className="mt-1 text-[22px] sm:text-[26px] font-extrabold leading-[1.2] text-[#fefdfc]"
+              className="mt-1.5 text-[22px] sm:text-[26px] font-extrabold leading-[1.2] text-[#fefdfc]"
             >
               Pronto a ricevere nuove richieste nella tua zona?
             </h2>
-            <p className="mt-3 text-[14px] sm:text-[15px] leading-[1.6] text-[#fefdfc]/88">
+            <p className="mt-3.5 max-w-[46ch] text-[15px] leading-[1.68] text-[#fefdfc]/90">
               Invia i dati della tua azienda: il nostro team verifica le zone e ti ricontatta entro
               1–2 giorni lavorativi per concordare i dettagli della collaborazione.
             </p>
-            <p className="mt-4 text-[13px] leading-[1.55] text-[#fefdfc]/80">
+            <p className="mt-4 text-[13.5px] leading-[1.6] text-[#fefdfc]/85">
               Preferisci scrivere direttamente? Invia un’e-mail a{' '}
               <a
                 href={MAILTO_HREF}
@@ -504,14 +504,14 @@ export function InstallerPage({ onNavigate, onOpenPrivacy }: InstallerPageProps)
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-[4px] bg-[#ffde3c]">
                   <Check className="h-6 w-6 text-[#1a190e]" strokeWidth={2.5} aria-hidden="true" />
                 </div>
-                <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#6a6961]">
+                <p className="text-[13px] font-semibold tracking-[0.01em] text-[#6a6961]">
                   Candidatura registrata · Rif.{' '}
                   <span className="tabular-nums">{submitted.referenceCode}</span>
                 </p>
-                <h3 className="mt-1 text-[22px] sm:text-[24px] font-extrabold leading-[1.2] text-[#1a190e]">
+                <h3 className="mt-1.5 text-[22px] sm:text-[24px] font-extrabold leading-[1.2] text-[#1a190e]">
                   Richiesta di partnership ricevuta
                 </h3>
-                <p className="mt-3 text-[15px] leading-[1.6] text-[#312e1e]">
+                <p className="mt-3 max-w-[46ch] text-[15px] leading-[1.65] text-[#312e1e]">
                   Grazie! Abbiamo registrato la candidatura per{' '}
                   <strong className="font-bold">{submitted.companyName}</strong>. Ti
                   ricontatteremo al numero indicato entro 1–2 giorni lavorativi.

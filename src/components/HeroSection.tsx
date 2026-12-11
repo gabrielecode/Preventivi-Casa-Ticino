@@ -70,7 +70,7 @@ export function HeroSection({
             className="flex min-w-0 flex-col justify-center lg:col-span-7"
           >
             {/* Unboxed locality marker */}
-            <div className="mb-3 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.07em] text-[#fefdfc]/90">
+            <div className="mb-3.5 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] sm:text-[14px] font-semibold tracking-[0.01em] text-[#fefdfc]/90">
               <MapPin className="h-4 w-4 shrink-0 text-[#ffde3c]" strokeWidth={2} aria-hidden="true" />
               <span>Canton Ticino</span>
               <span aria-hidden="true" className="text-[#ccc094]">
@@ -79,19 +79,19 @@ export function HeroSection({
               <span>Lugano, Bellinzona, Locarno, Mendrisio e Chiasso</span>
             </div>
 
-            <h1 className="max-w-[650px] text-balance text-[30px] min-[390px]:text-[34px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#fefdfc] sm:text-[48px] lg:text-[56px]">
-              Finestre, serramenti, persiane, tende e pergole in Canton Ticino.
+            <h1 className="max-w-[620px] text-balance text-[30px] min-[390px]:text-[34px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#fefdfc] sm:text-[46px] lg:text-[54px]">
+              Finestre, serramenti, persiane, tende e pergole in Canton Ticino
             </h1>
 
-            <p className="mt-4 sm:mt-5 max-w-[58ch] text-[16px] sm:text-[17px] font-normal leading-[1.6] text-[#fefdfc]/90">
+            <p className="mt-4 sm:mt-5 max-w-[54ch] text-[16px] sm:text-[17px] font-normal leading-[1.68] text-[#fefdfc]/92">
               Riduci i costi di riscaldamento e migliora il comfort di casa. Ti ricontattiamo entro
-              1-2 giorni lavorativi per un preventivo gratuito da installatori partner selezionati,
+              1–2 giorni lavorativi per un preventivo gratuito da installatori partner selezionati,
               senza impegno.
             </p>
 
             {/* Quick interactive service pre-selection infinite carousel */}
-            <div className="mt-5 sm:mt-7 min-w-0">
-              <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.08em] text-[#ccc094]">
+            <div className="mt-6 sm:mt-7 min-w-0">
+              <p className="mb-2.5 text-[13px] font-semibold tracking-[0.01em] text-[#ccc094]">
                 Seleziona l’intervento nel modulo
               </p>
               <div
@@ -142,7 +142,7 @@ export function HeroSection({
               </div>
             </div>
 
-            <div className="mt-7 hidden sm:flex items-center gap-6 text-[14px] text-[#fefdfc]/85">
+            <div className="mt-7 hidden sm:flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] leading-[1.5] text-[#fefdfc]/88">
               <a
                 href="#come-funziona"
                 className="inline-flex items-center gap-1.5 font-semibold text-[#ffde3c] underline underline-offset-[3px] hover:text-[#f2cf2a]"
@@ -150,10 +150,10 @@ export function HeroSection({
                 <span>Come funziona in 3 fasi</span>
                 <ArrowDown className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               </a>
-              <span aria-hidden="true" className="text-[#ccc094]/50">
-                |
+              <span aria-hidden="true" className="text-[#ccc094]/70">
+                ·
               </span>
-              <span>Sopralluogo gratuito · Risparmio energetico e zero impegno</span>
+              <span>Sopralluogo gratuito e zero impegno</span>
             </div>
           </motion.div>
 

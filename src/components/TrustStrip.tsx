@@ -50,7 +50,7 @@ export function TrustStrip() {
                   strokeWidth={2}
                   aria-hidden="true"
                 />
-                <p className="mt-2.5 text-[14px] font-bold leading-[1.35] text-[#1a190e]">
+                <p className="mt-2.5 max-w-[24ch] text-balance text-[14px] sm:text-[14.5px] font-bold leading-[1.4] text-[#1a190e]">
                   {item.label}
                 </p>
               </motion.div>

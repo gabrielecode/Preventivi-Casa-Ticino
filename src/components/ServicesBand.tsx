@@ -41,14 +41,14 @@ export function ServicesBand({
         <div className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:items-start lg:gap-8">
           {/* Main Column (8 columns, visually right on desktop) */}
           <div className="lg:order-2 lg:col-span-8">
-            <h2 className="text-balance text-[26px] min-[390px]:text-[28px] font-semibold leading-[1.16] tracking-[-0.01em] text-[#1a190e] sm:text-[38px]">
-              Soluzioni su misura per{' '}
-              <span className="font-extrabold">
-                finestre, serramenti, persiane, lamelle a pacco, tende e pergole
-              </span>
+            <p className="text-[13px] font-bold tracking-[0.02em] text-[#6a6961]">
+              Servizi e posa su misura in Canton Ticino
+            </p>
+            <h2 className="mt-2 max-w-[26ch] text-balance text-[26px] min-[390px]:text-[28px] font-extrabold leading-[1.16] tracking-[-0.015em] text-[#1a190e] sm:text-[36px]">
+              Finestre, serramenti, persiane, lamelle a pacco, tende e pergole
             </h2>
 
-            <p className="mt-3 max-w-[65ch] text-[15px] leading-[1.6] text-[#6a6961]">
+            <p className="mt-3.5 max-w-[62ch] text-[15.5px] sm:text-[16px] leading-[1.68] text-[#312e1e]">
               Riduci i consumi di riscaldamento e proteggi la casa dal rumore. Ricevi un’offerta
               diretta da installatori partner selezionati in Ticino, che verificano anche gli
               incentivi cantonali disponibili.
@@ -71,11 +71,11 @@ export function ServicesBand({
                       delay: prefersReduced ? 0 : idx * 0.05,
                       ease: [0.2, 0, 0, 1],
                     }}
-                    className="rounded-[4px] bg-white p-4 sm:p-5 shadow-[0_2px_8px_rgba(26,25,14,0.08)]"
+                    className="rounded-[4px] bg-white p-5 sm:p-6 shadow-[0_2px_8px_rgba(26,25,14,0.08)]"
                   >
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
                       {/* Full-width 16:9 on mobile, 72x72px square thumbnail on sm+ */}
-                      <div className="aspect-[16/9] w-full sm:aspect-square sm:h-[72px] sm:w-[72px] shrink-0 overflow-hidden rounded-[4px] bg-[#312e1e]">
+                      <div className="aspect-[16/9] w-full sm:aspect-square sm:h-[76px] sm:w-[76px] shrink-0 overflow-hidden rounded-[4px] bg-[#312e1e]">
                         {failedImages[service.id] ? (
                           <div className="flex h-full w-full items-center justify-center text-[#ccc094]">
                             <ImageOff className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
@@ -97,11 +97,11 @@ export function ServicesBand({
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-start justify-between gap-2">
-                          <h3 className="text-[19px] font-bold leading-[1.3] text-[#1a190e]">
+                          <h3 className="text-[19px] sm:text-[20px] font-bold leading-[1.3] text-[#1a190e]">
                             {service.title}
                           </h3>
                         </div>
-                        <p className="mt-1.5 text-[14px] leading-[1.6] text-[#6a6961]">
+                        <p className="mt-2 max-w-[62ch] text-[15px] leading-[1.65] text-[#312e1e]">
                           {service.summary}
                         </p>
 
@@ -165,14 +165,14 @@ export function ServicesBand({
                               transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
                               className="mt-4 border-t border-[#ccc094]/40 pt-4"
                             >
-                              <ul className="space-y-2">
+                              <ul className="space-y-2.5 max-w-[62ch]">
                                 {service.details.map((detail) => (
                                   <li
                                     key={detail}
-                                    className="flex items-start gap-2.5 text-[14px] leading-[1.5] text-[#312e1e]"
+                                    className="flex items-start gap-2.5 text-[14.5px] leading-[1.58] text-[#312e1e]"
                                   >
                                     <Check
-                                      className="mt-0.5 h-4 w-4 shrink-0 text-[#1a190e]"
+                                      className="mt-1 h-4 w-4 shrink-0 text-[#1a190e]"
                                       strokeWidth={2.5}
                                       aria-hidden="true"
                                     />
@@ -180,7 +180,7 @@ export function ServicesBand({
                                   </li>
                                 ))}
                               </ul>
-                              <p className="mt-3 text-[13px] text-[#6a6961]">
+                              <p className="mt-3.5 border-t border-[#ccc094]/30 pt-3 text-[13.5px] leading-[1.55] text-[#6a6961]">
                                 <strong className="font-bold text-[#1a190e]">Indicato per:</strong>{' '}
                                 {service.idealFor}
                               </p>
@@ -221,12 +221,12 @@ export function ServicesBand({
             </div>
 
             <div className="rounded-[6px] bg-white p-6 shadow-[0_2px_8px_rgba(26,25,14,0.08)]">
-              <h3 className="text-[18px] font-bold leading-[1.3] text-[#1a190e]">
+              <h3 className="text-[19px] font-bold leading-[1.3] text-[#1a190e]">
                 Preventivo gratuito da un artigiano del Ticino
               </h3>
-              <p className="mt-2.5 text-[14px] leading-[1.6] text-[#6a6961]">
+              <p className="mt-2.5 text-[15px] leading-[1.65] text-[#312e1e]">
                 Risparmia tempo e denaro. Inoltriamo la richiesta a installatori partner selezionati
-                nella tua zona: ti ricontattiamo entro 1-2 giorni lavorativi per il sopralluogo
+                nella tua zona: ti ricontattiamo entro 1–2 giorni lavorativi per il sopralluogo
                 gratuito.
               </p>
 
