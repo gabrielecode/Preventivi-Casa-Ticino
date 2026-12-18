@@ -111,7 +111,7 @@ export const TECHNICAL_SPECS: TechnicalSpecRow[] = [
   },
   {
     service: 'Lamelle a pacco e tende zip',
-    standard: 'SIA 342 · Motori Somfy / sensori',
+    standard: 'Ombreggiamento solare · Motori Somfy / sensori',
     leadTime: '3–5 settimane · Posa 1 gg',
     incentive: 'Deduzione fiscale manutenzione',
   },
@@ -342,7 +342,7 @@ export const TICINO_CITIES: CityPageData[] = [
       {
         question: 'Coprite anche i comuni tra Biasca, Vallemaggia, Blenio e Leventina?',
         answer:
-          'Certamente. Gli installatori partner selezionati coprono l’area da Bellinzona a Biasca fino alle valli superiori: ti ricontattiamo entro 1-2 giorni lavorativi per concordare il sopralluogo gratuito e preparare il preventivo scritto in CHF.',
+          'Stiamo ampliando la rete di installatori partner nella zona: indica il tuo NPA e verifichiamo la disponibilità entro 1-2 giorni lavorativi.',
       },
     ],
     authoritativeSources: [

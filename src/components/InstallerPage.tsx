@@ -167,7 +167,7 @@ export function InstallerPage({ onNavigate, onOpenPrivacy }: InstallerPageProps)
   const servicesInputRef = useRef<HTMLInputElement>(null);
   const websiteInputRef = useRef<HTMLInputElement>(null);
   const privacyInputRef = useRef<HTMLInputElement>(null);
-  const startedAtRef = useRef<number>(Date.now());
+  const startedAtRef = useRef<number | null>(null);
   const shakeTimeoutRef = useRef<number | null>(null);
 
   const [fields, setFields] = useState<InstallerFormFields>({
@@ -282,16 +282,23 @@ export function InstallerPage({ onNavigate, onOpenPrivacy }: InstallerPageProps)
           website: fields.website.trim(),
           privacyAccepted: fields.privacyAccepted,
           contact_ref_2: fields.contact_ref_2,
-          startedAt: startedAtRef.current,
+          elapsedMs: startedAtRef.current === null ? 0 : Date.now() - startedAtRef.current,
         }),
       });
 
-      const data = (await response.json()) as {
+      let data: {
         error?: string;
         fieldErrors?: Record<string, string>;
         referenceCode?: string;
         companyName?: string;
       };
+      try {
+        data = (await response.json()) as typeof data;
+      } catch {
+        setServerError('Il server ha risposto in modo inatteso. Riprova tra qualche istante.');
+        triggerShake();
+        return;
+      }
 
       if (!response.ok) {
         if (data.fieldErrors) {
@@ -324,7 +331,7 @@ export function InstallerPage({ onNavigate, onOpenPrivacy }: InstallerPageProps)
     setSubmitted(null);
     setFieldErrors({});
     setServerError(null);
-    startedAtRef.current = Date.now();
+    startedAtRef.current = null;
     setFields({
       companyName: '',
       contactName: '',
@@ -530,6 +537,11 @@ export function InstallerPage({ onNavigate, onOpenPrivacy }: InstallerPageProps)
             ) : (
               <form
                 onSubmit={handleSubmit}
+                onFocus={() => {
+                  if (startedAtRef.current === null) {
+                    startedAtRef.current = Date.now();
+                  }
+                }}
                 noValidate
                 className={`relative rounded-[6px] bg-[#fefdfc] p-5 sm:p-7 text-[#1a190e] shadow-[0_12px_32px_rgba(26,25,14,0.28)] ${
                   isShaking ? 'animate-form-shake' : ''

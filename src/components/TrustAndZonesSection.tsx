@@ -10,6 +10,7 @@ import {
   Briefcase,
 } from 'lucide-react';
 import { SIA_STANDARDS, TECHNICAL_SPECS, TICINO_CITIES } from '../data/localPagesData';
+import { SITE_URL } from '../config';
 
 interface TrustAndZonesSectionProps {
   onNavigate: (path: string) => void;
@@ -22,7 +23,7 @@ export function TrustAndZonesSection({
 }: TrustAndZonesSectionProps) {
   const [copied, setCopied] = useState(false);
 
-  const shareUrl = 'https://preventivicasaticino.vercel.app/';
+  const shareUrl = `${SITE_URL}/`;
   const shareText =
     'Preventivi Casa Ticino: finestre, serramenti, persiane, tende e pergole con sopralluogo gratuito. Ti ricontattiamo entro 1-2 giorni lavorativi.';
 

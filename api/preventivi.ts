@@ -1,6 +1,13 @@
-import { randomInt } from 'node:crypto';
 import { SERVICE_OPTIONS } from '../src/data/landingData.ts';
 import { isValidPhone, normalizeSwissPhone } from '../src/utils/phone.ts';
+import {
+  RATE_LIMIT_WINDOW_MS,
+  getClientIp,
+  isRateLimited,
+  generateReferenceCode,
+  isValidEmail,
+  sanitizeForSheet,
+} from './_lib/shared.ts';
 
 interface VercelRequest {
   method?: string;
@@ -24,70 +31,10 @@ interface QuoteRequestPayload {
   notes?: string;
   privacyAccepted: boolean;
   contact_ref_2?: string;
-  startedAt?: number;
+  elapsedMs?: number;
 }
 
 const VALID_SERVICES = new Set<string>(SERVICE_OPTIONS);
-
-const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
-const RATE_LIMIT_MAX_REQUESTS = 5;
-const rateLimitMap = new Map<string, number[]>();
-
-function getClientIp(req: VercelRequest): string {
-  const forwarded = req.headers?.['x-forwarded-for'];
-  if (typeof forwarded === 'string' && forwarded.trim().length > 0) {
-    return forwarded.split(',')[0].trim();
-  }
-  if (Array.isArray(forwarded) && forwarded.length > 0 && forwarded[0].trim().length > 0) {
-    return forwarded[0].split(',')[0].trim();
-  }
-  const realIp = req.headers?.['x-real-ip'];
-  if (typeof realIp === 'string' && realIp.trim().length > 0) {
-    return realIp.trim();
-  }
-  return req.socket?.remoteAddress || 'unknown';
-}
-
-function isRateLimited(ip: string, nowMs: number): boolean {
-  if (rateLimitMap.size > 1000) {
-    for (const [key, timestamps] of rateLimitMap.entries()) {
-      const valid = timestamps.filter((ts) => nowMs - ts < RATE_LIMIT_WINDOW_MS);
-      if (valid.length === 0) {
-        rateLimitMap.delete(key);
-      } else {
-        rateLimitMap.set(key, valid);
-      }
-    }
-  }
-
-  const timestamps = rateLimitMap.get(ip) ?? [];
-  const recent = timestamps.filter((ts) => nowMs - ts < RATE_LIMIT_WINDOW_MS);
-
-  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
-    rateLimitMap.set(ip, recent);
-    return true;
-  }
-
-  recent.push(nowMs);
-  rateLimitMap.set(ip, recent);
-  return false;
-}
-
-function generateReferenceCode(now: Date): string {
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-  let suffix = '';
-  for (let i = 0; i < 6; i++) {
-    suffix += alphabet[randomInt(0, alphabet.length)];
-  }
-  return `TI-${year}${month}${day}-${suffix}`;
-}
-
-function isValidEmail(raw: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw);
-}
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   if (req.method !== 'POST') {
@@ -134,16 +81,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   const notes = typeof body.notes === 'string' ? body.notes.trim().slice(0, 1200) : '';
   const privacyAccepted = body.privacyAccepted === true;
   const contactRef2 = typeof body.contact_ref_2 === 'string' ? body.contact_ref_2.trim() : '';
-  const startedAt =
-    typeof body.startedAt === 'number' && Number.isFinite(body.startedAt)
-      ? body.startedAt
+  const elapsedMs =
+    typeof body.elapsedMs === 'number' && Number.isFinite(body.elapsedMs)
+      ? body.elapsedMs
       : undefined;
 
   const spamReasons: string[] = [];
   if (contactRef2.length > 0) {
     spamReasons.push('honeypot_filled');
   }
-  if (startedAt !== undefined && Date.now() - startedAt < 3000) {
+  if (elapsedMs === undefined || elapsedMs < 1500) {
     spamReasons.push('submitted_too_fast');
   }
 
@@ -221,11 +168,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         token: appsScriptToken,
         ref: referenceCode,
         serviceType,
-        fullName,
+        fullName: sanitizeForSheet(fullName),
         phone,
         cityZip,
         email,
-        notes,
+        notes: sanitizeForSheet(notes),
       }),
       signal: AbortSignal.timeout(8000),
     });

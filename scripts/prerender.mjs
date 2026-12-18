@@ -99,7 +99,37 @@ function replaceMetaTag(html, regex, replacement, label, route) {
   return html.replace(regex, replacement);
 }
 
-function buildRouteHtml(baseHtml, { title, description, url, route }) {
+function updateWebPageJsonLd(html, updates, route) {
+  let updated = false;
+  const result = html.replace(
+    /(<script\s+type="application\/ld\+json">)([\s\S]*?)(<\/script>)/gi,
+    (fullMatch, openTag, jsonContent, closeTag) => {
+      try {
+        const parsed = JSON.parse(jsonContent);
+        if (parsed && parsed['@type'] === 'WebPage') {
+          if (updates.url !== undefined) parsed.url = updates.url;
+          if (updates.name !== undefined) parsed.name = updates.name;
+          if (updates.dateModified !== undefined) parsed.dateModified = updates.dateModified;
+          updated = true;
+          const indented = JSON.stringify(parsed, null, 2)
+            .split('\n')
+            .map((line) => `      ${line}`)
+            .join('\n');
+          return `${openTag}\n${indented}\n    ${closeTag}`;
+        }
+      } catch {
+        // Ignore non-WebPage or unparseable blocks
+      }
+      return fullMatch;
+    }
+  );
+  if (!updated) {
+    throw new Error(`JSON-LD WebPage non trovato per ${route}`);
+  }
+  return result;
+}
+
+function buildRouteHtml(baseHtml, { title, description, url, route, dateModified }) {
   let output = baseHtml;
 
   output = replaceMetaTag(
@@ -150,6 +180,28 @@ function buildRouteHtml(baseHtml, { title, description, url, route }) {
     route
   );
 
+  output = replaceMetaTag(
+    output,
+    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="twitter:title" content="${escapeHtmlAttr(title)}" />`,
+    'twitter:title',
+    route
+  );
+
+  output = replaceMetaTag(
+    output,
+    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="twitter:description" content="${escapeHtmlAttr(description)}" />`,
+    'twitter:description',
+    route
+  );
+
+  output = updateWebPageJsonLd(
+    output,
+    { url, name: title, dateModified },
+    route
+  );
+
   return output;
 }
 
@@ -160,6 +212,7 @@ function main() {
   }
 
   const baseHtml = fs.readFileSync(baseHtmlPath, 'utf8');
+  const today = new Date().toISOString().slice(0, 10);
   const siteUrl = readSiteUrl();
   const cityRoutes = readCityRoutes();
   const staticRoutes = readStaticRoutesFromApp();
@@ -177,6 +230,7 @@ function main() {
       description: meta.description,
       url: pageUrl,
       route,
+      dateModified: today,
     });
 
     const routeSlug = route.replace(/^\/+/, '');
@@ -184,6 +238,24 @@ function main() {
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.join(outDir, 'index.html'), routeHtml, 'utf8');
     console.log(`Prerendered ${path.relative(ROOT_DIR, path.join(outDir, 'index.html'))}`);
+  }
+
+  const updatedBaseHtml = updateWebPageJsonLd(
+    baseHtml,
+    { dateModified: today },
+    '/'
+  );
+  fs.writeFileSync(baseHtmlPath, updatedBaseHtml, 'utf8');
+
+  const sitemapPath = path.join(DIST_DIR, 'sitemap.xml');
+  if (fs.existsSync(sitemapPath)) {
+    const sitemap = fs.readFileSync(sitemapPath, 'utf8');
+    const updatedSitemap = sitemap.replace(
+      /<lastmod>[^<]*<\/lastmod>/g,
+      `<lastmod>${today}</lastmod>`
+    );
+    fs.writeFileSync(sitemapPath, updatedSitemap, 'utf8');
+    console.log(`Updated ${path.relative(ROOT_DIR, sitemapPath)} lastmod to ${today}`);
   }
 }
 

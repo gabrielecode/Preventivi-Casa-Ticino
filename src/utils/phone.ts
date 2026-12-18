@@ -6,10 +6,13 @@ export function normalizeSwissPhone(raw: string): string {
   if (cleaned.startsWith('+410')) {
     cleaned = `+41${cleaned.slice(4)}`;
   }
+  if (/^0(?!0)\d{9}$/.test(cleaned)) {
+    cleaned = `+41${cleaned.slice(1)}`;
+  }
   return cleaned;
 }
 
 export function isValidPhone(raw: string): boolean {
   const normalized = normalizeSwissPhone(raw);
-  return /^\+?\d{9,15}$/.test(normalized);
+  return /^\+41\d{9}$|^\+39\d{9,10}$/.test(normalized);
 }

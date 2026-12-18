@@ -1,5 +1,12 @@
-import { randomInt } from 'node:crypto';
 import { isValidPhone, normalizeSwissPhone } from '../src/utils/phone.ts';
+import {
+  RATE_LIMIT_WINDOW_MS,
+  getClientIp,
+  isRateLimited,
+  generateReferenceCode,
+  normalizeOptionalWebsite,
+  sanitizeForSheet,
+} from './_lib/shared.ts';
 
 interface VercelRequest {
   method?: string;
@@ -23,104 +30,7 @@ interface InstallerRequestPayload {
   website?: string;
   privacyAccepted: boolean;
   contact_ref_2?: string;
-  startedAt?: number;
-}
-
-const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
-const RATE_LIMIT_MAX_REQUESTS = 5;
-const rateLimitMap = new Map<string, number[]>();
-
-function getClientIp(req: VercelRequest): string {
-  const forwarded = req.headers?.['x-forwarded-for'];
-  if (typeof forwarded === 'string' && forwarded.trim().length > 0) {
-    return forwarded.split(',')[0].trim();
-  }
-  if (Array.isArray(forwarded) && forwarded.length > 0 && forwarded[0].trim().length > 0) {
-    return forwarded[0].split(',')[0].trim();
-  }
-  const realIp = req.headers?.['x-real-ip'];
-  if (typeof realIp === 'string' && realIp.trim().length > 0) {
-    return realIp.trim();
-  }
-  return req.socket?.remoteAddress || 'unknown';
-}
-
-function isRateLimited(ip: string, nowMs: number): boolean {
-  if (rateLimitMap.size > 1000) {
-    for (const [key, timestamps] of rateLimitMap.entries()) {
-      const valid = timestamps.filter((ts) => nowMs - ts < RATE_LIMIT_WINDOW_MS);
-      if (valid.length === 0) {
-        rateLimitMap.delete(key);
-      } else {
-        rateLimitMap.set(key, valid);
-      }
-    }
-  }
-
-  const timestamps = rateLimitMap.get(ip) ?? [];
-  const recent = timestamps.filter((ts) => nowMs - ts < RATE_LIMIT_WINDOW_MS);
-
-  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
-    rateLimitMap.set(ip, recent);
-    return true;
-  }
-
-  recent.push(nowMs);
-  rateLimitMap.set(ip, recent);
-  return false;
-}
-
-function generateReferenceCode(now: Date): string {
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-  let suffix = '';
-  for (let i = 0; i < 6; i++) {
-    suffix += alphabet[randomInt(0, alphabet.length)];
-  }
-  return `TI-${year}${month}${day}-${suffix}`;
-}
-
-function normalizeOptionalWebsite(raw: string): { valid: boolean; value: string } {
-  const trimmed = raw.trim();
-  if (!trimmed) {
-    return { valid: true, value: '' };
-  }
-  if (/\s/.test(trimmed)) {
-    return { valid: false, value: '' };
-  }
-  const lower = trimmed.toLowerCase();
-  if (
-    lower.startsWith('javascript:') ||
-    lower.startsWith('data:') ||
-    lower.startsWith('vbscript:') ||
-    lower.startsWith('file:')
-  ) {
-    return { valid: false, value: '' };
-  }
-  const candidate = /^https?:\/\//i.test(trimmed)
-    ? trimmed
-    : trimmed.includes('://')
-      ? ''
-      : `https://${trimmed}`;
-  if (!candidate) {
-    return { valid: false, value: '' };
-  }
-  try {
-    const parsed = new URL(candidate);
-    if (
-      (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') ||
-      !parsed.hostname.includes('.') ||
-      parsed.username ||
-      parsed.password
-    ) {
-      return { valid: false, value: '' };
-    }
-    return { valid: true, value: parsed.toString() };
-  } catch {
-    return { valid: false, value: '' };
-  }
+  elapsedMs?: number;
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
@@ -169,16 +79,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   const websiteCheck = normalizeOptionalWebsite(rawWebsite);
   const privacyAccepted = body.privacyAccepted === true;
   const contactRef2 = typeof body.contact_ref_2 === 'string' ? body.contact_ref_2.trim() : '';
-  const startedAt =
-    typeof body.startedAt === 'number' && Number.isFinite(body.startedAt)
-      ? body.startedAt
+  const elapsedMs =
+    typeof body.elapsedMs === 'number' && Number.isFinite(body.elapsedMs)
+      ? body.elapsedMs
       : undefined;
 
   const spamReasons: string[] = [];
   if (contactRef2.length > 0) {
     spamReasons.push('honeypot_filled');
   }
-  if (startedAt !== undefined && Date.now() - startedAt < 3000) {
+  if (elapsedMs === undefined || elapsedMs < 1500) {
     spamReasons.push('submitted_too_fast');
   }
 
@@ -258,12 +168,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         type: 'installatore',
         token: appsScriptToken,
         ref: referenceCode,
-        companyName,
-        contactName,
+        companyName: sanitizeForSheet(companyName),
+        contactName: sanitizeForSheet(contactName),
         phone,
-        zones,
-        services,
-        website: websiteCheck.value,
+        zones: sanitizeForSheet(zones),
+        services: sanitizeForSheet(services),
+        website: sanitizeForSheet(websiteCheck.value),
       }),
       signal: AbortSignal.timeout(8000),
     });

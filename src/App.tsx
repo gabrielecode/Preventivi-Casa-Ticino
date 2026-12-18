@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { MotionConfig } from 'motion/react';
 import { type ServiceOptionId } from './data/landingData';
 import { TICINO_CITIES } from './data/localPagesData';
@@ -15,8 +15,6 @@ import { ServicesBand } from './components/ServicesBand';
 import { HowItWorksSection } from './components/HowItWorksSection';
 import { TrustAndZonesSection } from './components/TrustAndZonesSection';
 import { FaqSection } from './components/FaqSection';
-import { SubPageView } from './components/SubPageView';
-import { InstallerPage } from './components/InstallerPage';
 import { FooterSection } from './components/FooterSection';
 import { PrivacyModal } from './components/PrivacyModal';
 import {
@@ -24,6 +22,13 @@ import {
   readStoredCookieConsent,
   type CookieConsentPreferences,
 } from './components/CookieBanner';
+
+const SubPageView = lazy(() =>
+  import('./components/SubPageView').then((m) => ({ default: m.SubPageView }))
+);
+const InstallerPage = lazy(() =>
+  import('./components/InstallerPage').then((m) => ({ default: m.InstallerPage }))
+);
 
 const SUB_ROUTES = new Set([
   '/chi-siamo',
@@ -64,6 +69,7 @@ export default function App() {
   const [cookieBannerOpen, setCookieBannerOpen] = useState<boolean>(
     () => readStoredCookieConsent() === null
   );
+  const isFirstRenderRef = useRef(true);
 
   useEffect(() => {
     const onPopState = () => {
@@ -182,6 +188,12 @@ export default function App() {
     } else if (existingScript) {
       existingScript.remove();
     }
+
+    if (isFirstRenderRef.current) {
+      isFirstRenderRef.current = false;
+    } else {
+      document.getElementById('contenuto-principale')?.focus({ preventScroll: true });
+    }
   }, [currentPath]);
 
   const navigate = (path: string, scrollTop = true) => {
@@ -244,16 +256,20 @@ export default function App() {
 
         <main id="contenuto-principale" tabIndex={-1}>
           {currentPath === '/per-installatori' ? (
-            <InstallerPage
-              onNavigate={navigate}
-              onOpenPrivacy={() => setPrivacyOpen(true)}
-            />
+            <Suspense fallback={null}>
+              <InstallerPage
+                onNavigate={navigate}
+                onOpenPrivacy={() => setPrivacyOpen(true)}
+              />
+            </Suspense>
           ) : isSubPage ? (
-            <SubPageView
-              path={currentPath}
-              onNavigate={navigate}
-              onJumpToFormFromSubpage={(city) => scrollToForm(false, city)}
-            />
+            <Suspense fallback={null}>
+              <SubPageView
+                path={currentPath}
+                onNavigate={navigate}
+                onJumpToFormFromSubpage={(city) => scrollToForm(false, city)}
+              />
+            </Suspense>
           ) : (
             <>
               <HeroSection

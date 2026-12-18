@@ -74,7 +74,7 @@ export function QuoteForm({
   const cityZipInputRef = useRef<HTMLInputElement>(null);
   const emailInputRef = useRef<HTMLInputElement>(null);
   const privacyInputRef = useRef<HTMLInputElement>(null);
-  const startedAtRef = useRef<number>(Date.now());
+  const startedAtRef = useRef<number | null>(null);
   const shakeTimeoutRef = useRef<number | null>(null);
 
   const [fields, setFields] = useState<FormFields>({
@@ -195,17 +195,24 @@ export function QuoteForm({
           notes: fields.notes.trim(),
           privacyAccepted: fields.privacyAccepted,
           contact_ref_2: fields.contact_ref_2,
-          startedAt: startedAtRef.current,
+          elapsedMs: startedAtRef.current === null ? 0 : Date.now() - startedAtRef.current,
         }),
       });
 
-      const data = (await response.json()) as {
+      let data: {
         error?: string;
         fieldErrors?: Record<string, string>;
         referenceCode?: string;
         serviceType?: string;
         cityZip?: string;
       };
+      try {
+        data = (await response.json()) as typeof data;
+      } catch {
+        setServerError('Il server ha risposto in modo inatteso. Riprova tra qualche istante.');
+        triggerShake();
+        return;
+      }
 
       if (!response.ok) {
         if (data.fieldErrors) {
@@ -239,7 +246,7 @@ export function QuoteForm({
     setSubmitted(null);
     setFieldErrors({});
     setServerError(null);
-    startedAtRef.current = Date.now();
+    startedAtRef.current = null;
     setFields({
       serviceType: selectedService,
       fullName: '',
@@ -255,6 +262,7 @@ export function QuoteForm({
   if (submitted) {
     return (
       <motion.div
+        id="modulo-preventivo"
         initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 10 }}
         animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.35, ease: [0.2, 0, 0, 1] }}
@@ -311,6 +319,11 @@ export function QuoteForm({
   return (
     <form
       onSubmit={handleSubmit}
+      onFocus={() => {
+        if (startedAtRef.current === null) {
+          startedAtRef.current = Date.now();
+        }
+      }}
       noValidate
       id="modulo-preventivo"
       className={`rounded-[6px] bg-[#fefdfc] p-4 min-[390px]:p-5 sm:p-7 text-[#1a190e] shadow-[0_12px_32px_rgba(26,25,14,0.28)] ${

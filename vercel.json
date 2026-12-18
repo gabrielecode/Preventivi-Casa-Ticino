@@ -37,10 +37,6 @@
     {
       "source": "/:route(lugano|bellinzona|locarno|mendrisio|chiasso|chi-siamo|contatti|termini-di-servizio|per-installatori)",
       "destination": "/:route/index.html"
-    },
-    {
-      "source": "/((?!api(?:/|$)|assets/|fonts/|favicon\\.svg|favicon\\.ico|llms\\.txt|robots\\.txt|sitemap\\.xml|lugano(?:/|$)|bellinzona(?:/|$)|locarno(?:/|$)|mendrisio(?:/|$)|chiasso(?:/|$)|chi-siamo(?:/|$)|contatti(?:/|$)|termini-di-servizio(?:/|$)|per-installatori(?:/|$)).*)",
-      "destination": "/index.html"
     }
   ]
 }
